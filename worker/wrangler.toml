@@ -1,0 +1,7 @@
+name = "vocab-sync"
+main = "worker.js"
+compatibility_date = "2025-11-01"
+
+[[kv_namespaces]]
+binding = "VOCAB"
+id = "a1b62562254e4592bef5b79965dbb4ef"
