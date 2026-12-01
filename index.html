@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vocab Trainer — Unit 7</title>
+<title>Vocab Lab</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--muted:#6b7280;--line:#e5e7eb;--accent:#4f46e5;--accent2:#4338ca;--ok:#16a34a;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--warn:#d97706;--warnbg:#fef3c7;--r:14px}
@@ -12,7 +12,14 @@
   header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
   header h1{font-size:18px;margin:0;font-weight:800}
   header h1 span{color:var(--muted);font-weight:600;font-size:14px;margin-left:8px}
-  .students{display:flex;gap:6px}
+  .students{display:flex;gap:6px;align-items:center}
+  #unitSel{font:inherit;font-weight:700;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;margin-right:6px}
+  .units{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .units button{font:inherit;font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
+  .units button.cur{border-color:var(--accent);color:var(--accent)}
+  .units button.done{background:var(--okbg);border-color:#86efac;color:#166534}
+  textarea.json{width:100%;min-height:220px;font:13px/1.4 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:10px}
+  input.key{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;width:100%}
   .students button{border:2px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
   .students button.on{border-color:var(--accent);background:var(--accent);color:#fff}
   main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
@@ -69,7 +76,7 @@
 </head>
 <body>
 <header>
-  <h1 id="title">Vocab Trainer <span>Unit 7</span></h1>
+  <h1 id="title">Vocab Lab</h1>
   <div class="students" id="students"></div>
 </header>
 <main id="app"></main>
@@ -80,8 +87,8 @@
    pos: part of speech; def: definition; syn/ant: lists (ant may be []);
    ctx: original example sentences with ___ where the word goes.
    ============================================================ */
-const UNITS = {
-  7: { name:"Unit 7", words:[
+const BUILTIN_UNITS = {
+  7: { unit:7, name:"Unit 7", words:[
     {w:"adieu", pos:"int./n.", def:"\"Farewell!\"; a farewell", syn:["so long","good-bye","goodbye"], ant:["hello","greeting"],
       ctx:["Before leaving the party, she waved and called out a cheerful ___ to everyone.","With a quick ___, the traveler stepped onto the train."]},
     {w:"advent", pos:"n.", def:"an arrival; a coming into place or view", syn:["approach","arrival","beginning"], ant:["departure","going away","end"],
@@ -126,9 +133,14 @@ const UNITS = {
 };
 
 const STUDENTS = ["Avi","Raya"];
-const UNIT = 7;
-const W = UNITS[UNIT].words;
-document.getElementById('title').innerHTML = 'Vocab Trainer <span>'+UNITS[UNIT].name+'</span>';
+let UNITS = Object.assign({}, BUILTIN_UNITS);   // units from the server are merged in at startup
+let UNIT = 7;
+let W = UNITS[UNIT].words;
+try{const u=+localStorage.getItem('vocab_unit');if(u&&UNITS[u])UNIT=u;W=UNITS[UNIT].words;}catch(e){}
+function unitName(){return UNITS[UNIT].name||('Unit '+UNIT);}
+function setUnit(n){n=+n;if(!UNITS[n])return;UNIT=n;W=UNITS[n].words;try{localStorage.setItem('vocab_unit',n);}catch(e){}state={screen:'home'};render();}
+function unitList(){return Object.keys(UNITS).map(Number).sort((a,b)=>a-b);}
+function isMastered(n){try{const d=JSON.parse(localStorage.getItem('vocab_u'+n+'_'+student));return !!(d&&d.tests.some(t=>t.kind==='full'&&t.score===t.total));}catch(e){return false;}}
 
 /* ---------- storage ---------- */
 let student = STUDENTS[0];
@@ -145,15 +157,18 @@ async function pushProgress(s,d){if(!SYNC_URL)return;try{const r=await fetch(SYN
   SYNC.state=r.ok||r.status===409?'synced':'error';}catch(e){SYNC.state='error';SYNC.err=String(e);}}
 async function pullProgress(){if(!SYNC_URL)return false;let changed=false;
   try{const r=await fetch(SYNC_URL+'/c/progress',{cache:'no-store'});if(!r.ok)throw new Error(r.status);const rows=await r.json();
-    for(const row of rows){const m=/^(.+)_u(\d+)$/.exec(row.id);if(!m||+m[2]!==UNIT||!STUDENTS.includes(m[1]))continue;
-      const k='vocab_u'+UNIT+'_'+m[1];let loc=null;try{loc=JSON.parse(localStorage.getItem(k));}catch(e){}
+    for(const row of rows){const m=/^(.+)_u(\d+)$/.exec(row.id);if(!m||!STUDENTS.includes(m[1]))continue;
+      const k='vocab_u'+m[2]+'_'+m[1];let loc=null;try{loc=JSON.parse(localStorage.getItem(k));}catch(e){}
       if(!loc||(row.data.updatedAt||0)>(loc.updatedAt||0)){try{localStorage.setItem(k,JSON.stringify(row.data));}catch(e){}changed=true;}
       else if((loc.updatedAt||0)>(row.data.updatedAt||0))pushProgress(m[1],loc);}
     // local progress the server has never seen
     for(const s of STUDENTS){if(rows.some(x=>x.id===docId(s)))continue;let loc=null;try{loc=JSON.parse(localStorage.getItem('vocab_u'+UNIT+'_'+s));}catch(e){}if(loc&&loc.tests&&loc.tests.length)pushProgress(s,loc);}
     SYNC.state='synced';}catch(e){SYNC.state='error';SYNC.err=String(e);}
   return changed;}
-(async()=>{if(await pullProgress()&&state.screen==='home')render();
+async function loadUnits(){if(!SYNC_URL)return false;try{const r=await fetch(SYNC_URL+'/c/units',{cache:'no-store'});if(!r.ok)return false;const rows=await r.json();let n=0;
+  for(const row of rows){const u=row.data;if(u&&u.unit&&Array.isArray(u.words)&&u.words.length){UNITS[u.unit]=u;n++;}}
+  if(UNITS[UNIT])W=UNITS[UNIT].words;return n>0;}catch(e){return false;}}
+(async()=>{const u=await loadUnits();const p=await pullProgress();if((u||p)&&state.screen==='home')render();
   document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&state.screen==='home'&&await pullProgress())render();});})();
 try{const s=localStorage.getItem('vocab_student'); if(s&&STUDENTS.includes(s)) student=s;}catch(e){}
 
@@ -205,7 +220,7 @@ let state={screen:'home'};
 /* ---------- render ---------- */
 const app=document.getElementById('app');
 function renderStudents(){
-  document.getElementById('students').innerHTML=STUDENTS.map(s=>'<button class="'+(s===student?'on':'')+'" onclick="setStudent(\''+s+'\')">'+s+'</button>').join('');
+  document.getElementById('students').innerHTML='<select id="unitSel" onchange="setUnit(this.value)">'+unitList().map(n=>'<option value="'+n+'" '+(n===UNIT?'selected':'')+'>'+(UNITS[n].name||'Unit '+n)+'</option>').join('')+'</select>'+STUDENTS.map(s=>'<button class="'+(s===student?'on':'')+'" onclick="setStudent(\''+s+'\')">'+s+'</button>').join('');
 }
 function setStudent(s){student=s;try{localStorage.setItem('vocab_student',s);}catch(e){}state={screen:'home'};render();}
 
@@ -227,11 +242,12 @@ function home(){
   if(last&&last.kind==='full'&&last.score<last.total){next='<div class="banner warn">Last full test: '+last.score+'/'+last.total+'. Retest the '+(last.total-last.score)+' missed word'+(last.total-last.score>1?'s':'')+' first, then take Version '+(d.version+1)+'.</div><button class="btn big" onclick="startRetest()">Retest my missed words ('+last.missed.length+')</button><button class="btn secondary big" onclick="startFull()">Skip to Version '+(d.version+1)+' full test</button>';}
   else if(last&&last.kind==='retest'&&last.score<last.total){next='<div class="banner warn">Still missed '+(last.total-last.score)+' on the retest. Go again until it\'s clean.</div><button class="btn big" onclick="startRetest()">Retest again ('+last.missed.length+')</button><button class="btn secondary big" onclick="startFull()">Take Version '+(d.version+1)+' full test</button>';}
   else if(last&&last.kind==='retest'){next='<div class="banner ok">Retest was clean! Now the real check: Version '+(d.version+1)+', aiming for 100% first try.</div><button class="btn big" onclick="startFull()">Start Version '+(d.version+1)+' full test</button>';}
-  else if(mastered){next='<div class="banner ok">🏆 '+student+' scored 100% on a full test. Unit 7 is mastered! Take another version anytime to stay sharp.</div><button class="btn big" onclick="startFull()">Take Version '+(d.version+1)+' (practice)</button>';}
-  else next='<button class="btn big" onclick="startFull()">Start Version '+(d.version+1)+' full test (20 questions)</button>';
+  else if(mastered){next='<div class="banner ok">🏆 '+student+' scored 100% on a full test. '+unitName()+' is mastered! Take another version anytime to stay sharp.</div><button class="btn big" onclick="startFull()">Take Version '+(d.version+1)+' (practice)</button>';}
+  else next='<button class="btn big" onclick="startFull()">Start Version '+(d.version+1)+' full test ('+W.length+' questions)</button>';
 
-  app.innerHTML='<div class="card"><h2>Hi '+student+'! 👋</h2><p class="muted">Goal: score <b>100% on a full test on the first try</b>. Each version mixes new question types, synonyms, antonyms, definitions and sentences for all 20 words.</p>'+next+
-    '<button class="btn ghost" onclick="study()">📖 Study all 20 words</button><div class="muted" style="font-size:12px;margin-top:10px">'+(SYNC.state==='synced'?'☁️ Progress synced across devices':SYNC.state==='error'?'⚠️ Offline — progress saved on this device only':'Saving on this device')+'</div></div>'+
+  app.innerHTML='<div class="card"><h2>Hi '+student+'! <span class="muted" style="font-size:16px;font-weight:600">— '+unitName()+'</span></h2><p class="muted">Goal: score <b>100% on a full test on the first try</b>. Each version mixes new question types, synonyms, antonyms, definitions and sentences for all '+W.length+' words.</p>'+next+
+    '<button class="btn ghost" onclick="study()">📖 Study all '+W.length+' words</button><div class="muted" style="font-size:12px;margin-top:10px">'+(SYNC.state==='synced'?'☁️ Progress synced across devices':SYNC.state==='error'?'⚠️ Offline — progress saved on this device only':'Saving on this device')+'</div></div>'+
+    '<div class="card"><h3>Units</h3><div class="units">'+unitList().map(n=>'<button class="'+(n===UNIT?'cur ':'')+(isMastered(n)?'done':'')+'" onclick="setUnit('+n+')">'+(UNITS[n].name||'Unit '+n)+(isMastered(n)?' ✓':'')+'</button>').join('')+'</div></div>'+
     '<div class="card"><h3>Progress</h3><div class="stats"><div class="stat"><b>'+full.length+'</b><small>full tests</small></div><div class="stat"><b>'+(full.length?Math.max(...full.map(t=>Math.round(100*t.score/t.total)))+'%':'—')+'</b><small>best score</small></div><div class="stat"><b>'+missedWords.length+'</b><small>words to fix</small></div></div>'+
     (missedWords.length?'<p class="muted" style="margin-top:12px">Words missed (most to least):</p><div class="chips">'+missedWords.map(([w,c])=>'<span class="chip">'+w+' ×'+c+'</span>').join('')+'</div>':'')+
     (d.tests.length?'<h3 style="margin-top:16px">History</h3><table class="hist"><tr><th>Test</th><th>Score</th><th>Missed</th></tr>'+d.tests.slice().reverse().map(t=>'<tr><td>'+(t.kind==='full'?'Version '+t.version:'Retest')+'<br><small class="muted">'+t.date+'</small></td><td><span class="pill '+(t.score===t.total?'ok':(t.score/t.total>=.8?'warn':'bad'))+'">'+t.score+'/'+t.total+'</span></td><td><small>'+(t.missed.map(m=>m.word).join(', ')||'—')+'</small></td></tr>').join('')+'</table>':'')+
@@ -242,7 +258,7 @@ function resetStudent(){if(state.confirmReset){save({tests:[],miss:{},version:0}
 function alertBox(msg){const b=document.createElement('div');b.className='banner warn';b.textContent=msg;app.prepend(b);setTimeout(()=>b.remove(),3000);}
 
 function study(){
-  app.innerHTML='<div class="card"><h2>Unit 7 — all 20 words</h2><p class="muted">Read each card out loud: word, meaning, synonyms, antonyms.</p><div class="grid">'+W.map(wordCard).join('')+'</div><p style="margin-top:14px"><button class="btn" onclick="startFull()">I\'m ready — start the test</button><button class="btn ghost" onclick="goHome()">Back</button></p></div>';
+  app.innerHTML='<div class="card"><h2>'+unitName()+' — all '+W.length+' words</h2><p class="muted">Read each card out loud: word, meaning, synonyms, antonyms.</p><div class="grid">'+W.map(wordCard).join('')+'</div><p style="margin-top:14px"><button class="btn" onclick="startFull()">I\'m ready — start the test</button><button class="btn ghost" onclick="goHome()">Back</button></p></div>';
   window.scrollTo(0,0);
 }
 function goHome(){state={screen:'home'};render();}
@@ -278,7 +294,7 @@ function finish(){
 function results(){
   const r=state.rec;const pct=Math.round(100*r.score/r.total);
   let banner,actions;
-  if(r.score===r.total&&r.kind==='full'){banner='<div class="banner ok">🏆 100% on Version '+r.version+' — first try! '+student+' has mastered Unit 7.</div>';actions='<button class="btn" onclick="startFull()">Take another version for practice</button><button class="btn ghost" onclick="goHome()">Home</button>';}
+  if(r.score===r.total&&r.kind==='full'){banner='<div class="banner ok">🏆 100% on Version '+r.version+' — first try! '+student+' has mastered '+unitName()+'.</div>';actions='<button class="btn" onclick="startFull()">Take another version for practice</button><button class="btn ghost" onclick="goHome()">Home</button>';}
   else if(r.score===r.total){banner='<div class="banner ok">✅ Clean retest! Now take Version '+(state.d.version+1)+' — the goal is 100% on the first try.</div>';actions='<button class="btn" onclick="startFull()">Start Version '+(state.d.version+1)+' full test</button><button class="btn ghost" onclick="goHome()">Home</button>';}
   else{banner='<div class="banner '+(pct>=80?'warn':'bad')+'">'+(r.kind==='full'?'Version '+r.version:'Retest')+': '+r.score+'/'+r.total+'. Review the '+r.missed.length+' below, then retest just those.</div>';actions='<button class="btn" onclick="startRetest()">Retest the '+r.missed.length+' I missed</button><button class="btn secondary" onclick="startFull()">New full test instead</button><button class="btn ghost" onclick="goHome()">Home</button>';}
   app.innerHTML='<div class="card" style="text-align:center"><div class="muted">'+(r.kind==='full'?'Version '+r.version:'Retest')+'</div><div class="score">'+pct+'%</div><div class="muted">'+r.score+' of '+r.total+' correct</div>'+banner+'<div>'+actions+'</div></div>'+
@@ -286,7 +302,30 @@ function results(){
   window.scrollTo(0,0);
 }
 
-function render(){renderStudents();({home,test,results})[state.screen]();}
+/* ---------- admin: add / replace a unit (needs the Worker's admin key) ---------- */
+function admin(){
+  let key='';try{key=localStorage.getItem('vocab_admin_key')||'';}catch(e){}
+  app.innerHTML='<div class="card"><h2>Add or update a unit</h2><p class="muted">Paste a unit as JSON: <code>{"unit":8,"name":"Unit 8","words":[{"w":"...","pos":"adj.","def":"...","syn":["..."],"ant":["..."],"ctx":["... ___ ...","..."]}]}</code>. Saving replaces that unit for every device.</p>'+
+    '<p><input class="key" id="adminKey" type="password" placeholder="Admin key" value="'+key.replace(/"/g,'&quot;')+'"></p>'+
+    '<textarea class="json" id="unitJson" placeholder="Unit JSON">'+(state.prefill?JSON.stringify(UNITS[UNIT],null,1).replace(/</g,'&lt;'):'')+'</textarea>'+
+    '<p><button class="btn" onclick="saveUnit()">Save unit</button><button class="btn secondary" onclick="state.prefill=true;admin()">Load '+unitName()+' for editing</button><button class="btn ghost" onclick="location.hash=\'\';goHome()">Back</button></p><div id="adminMsg"></div></div>';
+}
+async function saveUnit(){
+  const key=document.getElementById('adminKey').value.trim();const txt=document.getElementById('unitJson').value;const msg=document.getElementById('adminMsg');
+  let u;try{u=JSON.parse(txt);}catch(e){msg.innerHTML='<div class="banner bad">That is not valid JSON: '+e.message+'</div>';return;}
+  if(!u.unit||!Array.isArray(u.words)||!u.words.length){msg.innerHTML='<div class="banner bad">Needs "unit" (number) and a non-empty "words" list.</div>';return;}
+  const bad=u.words.find(w=>!w.w||!w.def||!Array.isArray(w.syn)||!Array.isArray(w.ctx)||!w.ctx.length||!w.ctx.every(c=>c.includes('___')));
+  if(bad){msg.innerHTML='<div class="banner bad">Word "'+(bad.w||'?')+'" is missing w/def/syn or a ctx sentence with ___.</div>';return;}
+  u.words.forEach(w=>{w.ant=w.ant||[];w.pos=w.pos||'';});u.name=u.name||('Unit '+u.unit);
+  try{const r=await fetch(SYNC_URL+'/d/units/u'+u.unit,{method:'PUT',headers:{'Content-Type':'application/json','X-Admin-Key':key},body:JSON.stringify(u)});
+    if(!r.ok){msg.innerHTML='<div class="banner bad">Server said '+r.status+(r.status===403?' — wrong admin key':'')+'</div>';return;}
+    try{localStorage.setItem('vocab_admin_key',key);}catch(e){}
+    UNITS[u.unit]=u;msg.innerHTML='<div class="banner ok">Saved '+u.name+' ('+u.words.length+' words).</div>';renderStudents();
+  }catch(e){msg.innerHTML='<div class="banner bad">Could not reach the sync server.</div>';}
+}
+function render(){renderStudents();({home,test,results,admin})[state.screen]();}
+if(location.hash==='#admin')state={screen:'admin'};
+window.addEventListener('hashchange',()=>{if(location.hash==='#admin'){state={screen:'admin'};render();}});
 render();
 </script>
 </body>
