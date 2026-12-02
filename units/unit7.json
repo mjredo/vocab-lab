@@ -1,1 +1,433 @@
-{"unit": 7, "name": "Unit 7", "words": [{"w": "adieu", "pos": "int./n.", "def": "\"Farewell!\"; a farewell", "syn": ["so long", "good-bye", "goodbye"], "ant": ["hello", "greeting"], "ctx": ["Before leaving the party, she waved and called out a cheerful ___ to everyone.", "With a quick ___, the traveler stepped onto the train."]}, {"w": "advent", "pos": "n.", "def": "an arrival; a coming into place or view", "syn": ["approach", "arrival", "beginning"], "ant": ["departure", "going away", "end"], "ctx": ["The ___ of smartphones changed how people communicate.", "Farmers welcomed the ___ of the rainy season."]}, {"w": "apex", "pos": "n.", "def": "the highest point, tip", "syn": ["peak", "summit", "acme"], "ant": ["nadir", "lowest point", "depth"], "ctx": ["The climbers finally reached the ___ of the mountain at dawn.", "Winning the championship was the ___ of her career."]}, {"w": "assimilate", "pos": "v.", "def": "to absorb fully; to adopt as one's own; to adapt fully", "syn": ["digest", "blend in", "absorb"], "ant": [], "ctx": ["It took the new student a few weeks to ___ into the class.", "Good readers ___ new ideas quickly."]}, {"w": "bogus", "pos": "adj.", "def": "false, counterfeit", "syn": ["phony", "fake", "spurious"], "ant": ["genuine", "authentic", "real"], "ctx": ["The website was selling ___ concert tickets.", "His excuse for being late was completely ___."]}, {"w": "exorbitant", "pos": "adj.", "def": "unreasonably high; excessive", "syn": ["extreme", "inordinate", "overpriced", "excessive"], "ant": ["inexpensive", "affordable", "reasonable"], "ctx": ["The hotel charged an ___ price for a bottle of water.", "Fans complained about the ___ cost of tickets."]}, {"w": "interim", "pos": "n./adj.", "def": "the time between; temporary, coming between two points in time", "syn": ["interval", "interlude", "provisional", "stopgap", "temporary"], "ant": [], "ctx": ["An ___ principal ran the school until a permanent one was hired.", "In the ___ between classes, students chatted in the hall."]}, {"w": "inundate", "pos": "v.", "def": "to flood, overflow; to overwhelm by numbers or size", "syn": ["submerge", "deluge", "swamp", "flood"], "ant": [], "ctx": ["Heavy rain began to ___ the low-lying fields.", "Fans continue to ___ the singer with letters after every concert."]}, {"w": "malign", "pos": "v./adj.", "def": "to speak evil of, slander; evil", "syn": ["defame", "vilify", "badmouth", "wicked"], "ant": ["praise", "commend", "kind", "benevolent"], "ctx": ["It is unfair to ___ someone who is not there to defend himself.", "The villain's ___ plan was finally revealed."]}, {"w": "meander", "pos": "v./n.", "def": "to wander about, wind about; a sharp turn or twist", "syn": ["ramble", "zigzag", "twist", "wander"], "ant": [], "ctx": ["We like to ___ along the river trail on Sunday afternoons.", "The stream will ___ through the valley before reaching the lake."]}, {"w": "metropolis", "pos": "n.", "def": "a large city; the chief city of an area", "syn": ["large urban center", "big city"], "ant": ["hamlet", "village"], "ctx": ["Tokyo is a bustling ___ with millions of residents.", "After growing up in a tiny town, he was amazed by the ___."]}, {"w": "momentous", "pos": "adj.", "def": "very important", "syn": ["consequential", "weighty", "important"], "ant": ["inconsequential", "trivial", "slight", "unimportant"], "ctx": ["Graduation day is a ___ occasion for every family.", "The signing of the treaty was a ___ event in history."]}, {"w": "obstreperous", "pos": "adj.", "def": "noisy; unruly, disorderly", "syn": ["wild", "uncontrolled", "riotous", "rowdy"], "ant": ["quiet", "well-behaved", "docile"], "ctx": ["The ___ puppies knocked over every chair in the room.", "The substitute teacher struggled with the ___ class."]}, {"w": "pensive", "pos": "adj.", "def": "thoughtful; melancholy", "syn": ["dreamy", "contemplative", "reflective"], "ant": [], "ctx": ["She sat by the window in a ___ mood, thinking about her future.", "His ___ expression told us he was deep in thought."]}, {"w": "perilous", "pos": "adj.", "def": "dangerous", "syn": ["risky", "chancy", "hazardous", "unsafe"], "ant": ["safe", "secure", "harmless"], "ctx": ["The sailors faced a ___ journey through the storm.", "Crossing the icy bridge was ___."]}, {"w": "shoddy", "pos": "adj.", "def": "of poor quality; characterized by inferior workmanship", "syn": ["cheap", "tacky", "imitative", "flimsy"], "ant": ["well-made", "solid", "durable", "superior"], "ctx": ["The ___ bookshelf collapsed the first time we used it.", "The contractor was fired for his ___ work."]}, {"w": "sprightly", "pos": "adj.", "def": "lively, full of life; spicy, flavorful", "syn": ["frisky", "peppy", "spirited", "buoyant"], "ant": ["sullen", "spiritless", "dull", "morose", "sluggish"], "ctx": ["Despite his age, the ___ old man danced all night.", "The ___ music made everyone want to move."]}, {"w": "surly", "pos": "adj.", "def": "angry and bad-tempered; rude", "syn": ["gruff", "sullen", "cranky", "grouchy", "hostile", "rude"], "ant": ["polite", "gracious", "civil", "friendly", "genial"], "ctx": ["The ___ clerk refused to answer our questions.", "After losing the game, the coach was in a ___ mood."]}, {"w": "tirade", "pos": "n.", "def": "a long, angry speech, usually very critical", "syn": ["diatribe", "tongue-lashing", "rant"], "ant": [], "ctx": ["The coach launched into a ___ about sloppy practice habits.", "Instead of a calm discussion, we got a twenty-minute ___."]}, {"w": "vagrant", "pos": "n./adj.", "def": "an idle wanderer, tramp; wandering aimlessly", "syn": ["vagabond", "hobo", "nomad", "wanderer"], "ant": ["stay-at-home", "resident"], "ctx": ["The ___ slept on a bench in the park.", "A ___ breeze carried the leaves aimlessly across the yard."]}]}
+{
+ "unit": 7,
+ "name": "Unit 7",
+ "words": [
+  {
+   "w": "adieu",
+   "pos": "int./n.",
+   "def": "\"Farewell!\"; a farewell",
+   "syn": [
+    "so long",
+    "good-bye",
+    "goodbye"
+   ],
+   "ant": [
+    "hello",
+    "greeting"
+   ],
+   "ctx": [
+    "Before leaving the party, she waved and called out a cheerful ___ to everyone.",
+    "With a quick ___, the traveler stepped onto the train."
+   ],
+   "phr": "bid her adieu"
+  },
+  {
+   "w": "advent",
+   "pos": "n.",
+   "def": "an arrival; a coming into place or view",
+   "syn": [
+    "approach",
+    "arrival",
+    "beginning"
+   ],
+   "ant": [
+    "departure",
+    "going away",
+    "end"
+   ],
+   "ctx": [
+    "The ___ of smartphones changed how people communicate.",
+    "Farmers welcomed the ___ of the rainy season."
+   ],
+   "phr": "the advent of spring"
+  },
+  {
+   "w": "apex",
+   "pos": "n.",
+   "def": "the highest point, tip",
+   "syn": [
+    "peak",
+    "summit",
+    "acme"
+   ],
+   "ant": [
+    "nadir",
+    "lowest point",
+    "depth"
+   ],
+   "ctx": [
+    "The climbers finally reached the ___ of the mountain at dawn.",
+    "Winning the championship was the ___ of her career."
+   ],
+   "phr": "the apex of the tower"
+  },
+  {
+   "w": "assimilate",
+   "pos": "v.",
+   "def": "to absorb fully; to adopt as one's own; to adapt fully",
+   "syn": [
+    "digest",
+    "blend in",
+    "absorb"
+   ],
+   "ant": [],
+   "ctx": [
+    "It took the new student a few weeks to ___ into the class.",
+    "Good readers ___ new ideas quickly."
+   ],
+   "phr": "assimilate the lesson"
+  },
+  {
+   "w": "bogus",
+   "pos": "adj.",
+   "def": "false, counterfeit",
+   "syn": [
+    "phony",
+    "fake",
+    "spurious"
+   ],
+   "ant": [
+    "genuine",
+    "authentic",
+    "real"
+   ],
+   "ctx": [
+    "The website was selling ___ concert tickets.",
+    "His excuse for being late was completely ___."
+   ],
+   "phr": "a bogus signature"
+  },
+  {
+   "w": "exorbitant",
+   "pos": "adj.",
+   "def": "unreasonably high; excessive",
+   "syn": [
+    "extreme",
+    "inordinate",
+    "overpriced",
+    "excessive"
+   ],
+   "ant": [
+    "inexpensive",
+    "affordable",
+    "reasonable"
+   ],
+   "ctx": [
+    "The hotel charged an ___ price for a bottle of water.",
+    "Fans complained about the ___ cost of tickets."
+   ],
+   "phr": "an exorbitant fee"
+  },
+  {
+   "w": "interim",
+   "pos": "n./adj.",
+   "def": "the time between; temporary, coming between two points in time",
+   "syn": [
+    "interval",
+    "interlude",
+    "provisional",
+    "stopgap",
+    "temporary"
+   ],
+   "ant": [],
+   "ctx": [
+    "An ___ principal ran the school until a permanent one was hired.",
+    "In the ___ between classes, students chatted in the hall."
+   ],
+   "phr": "the interim manager"
+  },
+  {
+   "w": "inundate",
+   "pos": "v.",
+   "def": "to flood, overflow; to overwhelm by numbers or size",
+   "syn": [
+    "submerge",
+    "deluge",
+    "swamp",
+    "flood"
+   ],
+   "ant": [],
+   "ctx": [
+    "Heavy rain began to ___ the low-lying fields.",
+    "Fans continue to ___ the singer with letters after every concert."
+   ],
+   "phr": "inundate the office with calls"
+  },
+  {
+   "w": "malign",
+   "pos": "v./adj.",
+   "def": "to speak evil of, slander; evil",
+   "syn": [
+    "defame",
+    "vilify",
+    "badmouth",
+    "wicked"
+   ],
+   "ant": [
+    "praise",
+    "commend",
+    "kind",
+    "benevolent"
+   ],
+   "ctx": [
+    "It is unfair to ___ someone who is not there to defend himself.",
+    "The villain's ___ plan was finally revealed."
+   ],
+   "phr": "malign a rival"
+  },
+  {
+   "w": "meander",
+   "pos": "v./n.",
+   "def": "to wander about, wind about; a sharp turn or twist",
+   "syn": [
+    "ramble",
+    "zigzag",
+    "twist",
+    "wander"
+   ],
+   "ant": [],
+   "ctx": [
+    "We like to ___ along the river trail on Sunday afternoons.",
+    "The stream will ___ through the valley before reaching the lake."
+   ],
+   "phr": "meander through the park"
+  },
+  {
+   "w": "metropolis",
+   "pos": "n.",
+   "def": "a large city; the chief city of an area",
+   "syn": [
+    "large urban center",
+    "big city"
+   ],
+   "ant": [
+    "hamlet",
+    "village"
+   ],
+   "ctx": [
+    "Tokyo is a bustling ___ with millions of residents.",
+    "After growing up in a tiny town, he was amazed by the ___."
+   ],
+   "phr": "a crowded metropolis"
+  },
+  {
+   "w": "momentous",
+   "pos": "adj.",
+   "def": "very important",
+   "syn": [
+    "consequential",
+    "weighty",
+    "important"
+   ],
+   "ant": [
+    "inconsequential",
+    "trivial",
+    "slight",
+    "unimportant"
+   ],
+   "ctx": [
+    "Graduation day is a ___ occasion for every family.",
+    "The signing of the treaty was a ___ event in history."
+   ],
+   "phr": "a momentous announcement"
+  },
+  {
+   "w": "obstreperous",
+   "pos": "adj.",
+   "def": "noisy; unruly, disorderly",
+   "syn": [
+    "wild",
+    "uncontrolled",
+    "riotous",
+    "rowdy"
+   ],
+   "ant": [
+    "quiet",
+    "well-behaved",
+    "docile"
+   ],
+   "ctx": [
+    "The ___ puppies knocked over every chair in the room.",
+    "The substitute teacher struggled with the ___ class."
+   ],
+   "phr": "an obstreperous toddler"
+  },
+  {
+   "w": "pensive",
+   "pos": "adj.",
+   "def": "thoughtful; melancholy",
+   "syn": [
+    "dreamy",
+    "contemplative",
+    "reflective"
+   ],
+   "ant": [],
+   "ctx": [
+    "She sat by the window in a ___ mood, thinking about her future.",
+    "His ___ expression told us he was deep in thought."
+   ],
+   "phr": "a pensive silence"
+  },
+  {
+   "w": "perilous",
+   "pos": "adj.",
+   "def": "dangerous",
+   "syn": [
+    "risky",
+    "chancy",
+    "hazardous",
+    "unsafe"
+   ],
+   "ant": [
+    "safe",
+    "secure",
+    "harmless"
+   ],
+   "ctx": [
+    "The sailors faced a ___ journey through the storm.",
+    "Crossing the icy bridge was ___."
+   ],
+   "phr": "a perilous climb"
+  },
+  {
+   "w": "shoddy",
+   "pos": "adj.",
+   "def": "of poor quality; characterized by inferior workmanship",
+   "syn": [
+    "cheap",
+    "tacky",
+    "imitative",
+    "flimsy"
+   ],
+   "ant": [
+    "well-made",
+    "solid",
+    "durable",
+    "superior"
+   ],
+   "ctx": [
+    "The ___ bookshelf collapsed the first time we used it.",
+    "The contractor was fired for his ___ work."
+   ],
+   "phr": "shoddy repairs"
+  },
+  {
+   "w": "sprightly",
+   "pos": "adj.",
+   "def": "lively, full of life; spicy, flavorful",
+   "syn": [
+    "frisky",
+    "peppy",
+    "spirited",
+    "buoyant"
+   ],
+   "ant": [
+    "sullen",
+    "spiritless",
+    "dull",
+    "morose",
+    "sluggish"
+   ],
+   "ctx": [
+    "Despite his age, the ___ old man danced all night.",
+    "The ___ music made everyone want to move."
+   ],
+   "phr": "a sprightly dance"
+  },
+  {
+   "w": "surly",
+   "pos": "adj.",
+   "def": "angry and bad-tempered; rude",
+   "syn": [
+    "gruff",
+    "sullen",
+    "cranky",
+    "grouchy",
+    "hostile",
+    "rude"
+   ],
+   "ant": [
+    "polite",
+    "gracious",
+    "civil",
+    "friendly",
+    "genial"
+   ],
+   "ctx": [
+    "The ___ clerk refused to answer our questions.",
+    "After losing the game, the coach was in a ___ mood."
+   ],
+   "phr": "a surly reply"
+  },
+  {
+   "w": "tirade",
+   "pos": "n.",
+   "def": "a long, angry speech, usually very critical",
+   "syn": [
+    "diatribe",
+    "tongue-lashing",
+    "rant"
+   ],
+   "ant": [],
+   "ctx": [
+    "The coach launched into a ___ about sloppy practice habits.",
+    "Instead of a calm discussion, we got a twenty-minute ___."
+   ],
+   "phr": "an angry tirade"
+  },
+  {
+   "w": "vagrant",
+   "pos": "n./adj.",
+   "def": "an idle wanderer, tramp; wandering aimlessly",
+   "syn": [
+    "vagabond",
+    "hobo",
+    "nomad",
+    "wanderer"
+   ],
+   "ant": [
+    "stay-at-home",
+    "resident"
+   ],
+   "ctx": [
+    "The ___ slept on a bench in the park.",
+    "A ___ breeze carried the leaves aimlessly across the yard."
+   ],
+   "phr": "a vagrant on the corner"
+  }
+ ],
+ "passages": [
+  {
+   "title": "A Walk to the Old Mill",
+   "paras": [
+    "Last spring, my cousin and I decided to hike to the abandoned mill at the far end of the valley. The trail was not a straight line; it would **meander** along the creek, loop around boulders, and double back on itself before finally climbing the ridge. Our map warned that the last stretch, a narrow ledge above the water, could be **perilous** after rain.",
+    "Halfway up, we stopped at a small stand where an old man sold lemonade. He was **surly** at first, grumbling that hikers never cleaned up after themselves, but he softened when we offered to carry down a bag of trash. The lemonade, however, cost an **exorbitant** six dollars a cup.",
+    "When we reached the mill, the ruined wheel still stood in the stream. A faded sign explained that the **advent** of electric power in the 1920s had put the mill out of business within a few years. We sat on the stone wall for a long time before heading back."
+   ]
+  },
+  {
+   "title": "The Night the River Rose",
+   "paras": [
+    "In 1998, the small town where my grandmother grew up became, for one week, the busiest place in the state. Days of heavy rain caused the river to **inundate** the lower streets, and television crews arrived from the **metropolis** two hours away to report on the flood.",
+    "My grandmother says the most **momentous** moment came on the third night, when volunteers formed a chain to pass sandbags to the levee. She still grows **pensive** when she talks about it, staring out the window as if she can see the water again.",
+    "Not everyone behaved well. A man selling \"flood insurance\" door to door turned out to be a fraud, and his **bogus** policies were worth nothing. But the town rebuilt, and every year it holds a picnic on the levee to remember the week the river rose."
+   ]
+  },
+  {
+   "title": "The Substitute",
+   "paras": [
+    "When Mr. Ortiz broke his leg in October, the school hired an **interim** music teacher named Ms. Bell to lead the band until he returned. The class had a reputation for being **obstreperous**, and on her first day the trumpets were so loud and disorganized that the principal came down the hall to check.",
+    "Ms. Bell did not launch into a **tirade**. Instead, she stood quietly until the room went silent, then asked the band to play the piece again, slowly. By the end of the week the music sounded **sprightly** and alive, and even the drummers were smiling.",
+    "The only problem was the equipment. Several of the school's music stands were so **shoddy** that they collapsed when anyone bumped them. Ms. Bell wrote a letter to the district, and by the time Mr. Ortiz came back, the band had new stands and a new attitude."
+   ]
+  },
+  {
+   "title": "Letters from the Road",
+   "paras": [
+    "My uncle spent one summer traveling the country by bus, and he wrote to us every week. In his first letter he described saying **adieu** to his roommates at the station and feeling, for the first time, completely free. He had no plan, and he admitted that some people would call him a **vagrant**.",
+    "The letters got longer as he went. He wrote about standing at the **apex** of a lookout tower in the Rockies, and about how long it took him to **assimilate** into a small town in Kansas where everyone already knew everyone else.",
+    "Not every story was happy. In one town a shopkeeper tried to **malign** him to the police, claiming he had stolen from the store, until a customer spoke up for him. By September he was home, thinner, sunburned, and full of stories that we still hear at every holiday dinner."
+   ]
+  }
+ ]
+}

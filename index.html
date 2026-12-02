@@ -11,17 +11,16 @@
   body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
   header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
   header h1{font-size:18px;margin:0;font-weight:800}
-  header h1 span{color:var(--muted);font-weight:600;font-size:14px;margin-left:8px}
   .students{display:flex;gap:6px;align-items:center}
   #unitSel{font:inherit;font-weight:700;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;margin-right:6px}
+  .students button{border:2px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+  .students button.on{border-color:var(--accent);background:var(--accent);color:#fff}
   .units{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .units button{font:inherit;font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
   .units button.cur{border-color:var(--accent);color:var(--accent)}
   .units button.done{background:var(--okbg);border-color:#86efac;color:#166534}
   textarea.json{width:100%;min-height:220px;font:13px/1.4 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:10px}
   input.key{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;width:100%}
-  .students button{border:2px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
-  .students button.on{border-color:var(--accent);background:var(--accent);color:#fff}
   main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px}
   h2{margin:0 0 10px;font-size:22px}
@@ -40,6 +39,7 @@
   .progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0 16px}
   .progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
   .qtype{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent);background:#eef2ff;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .instr{font-size:14px;color:var(--muted);font-style:italic;margin:0 0 10px}
   .question{font-size:20px;font-weight:700;margin:6px 0 16px}
   .question b{color:var(--accent)}
   .blank{display:inline-block;min-width:110px;border-bottom:2px solid var(--ink);vertical-align:bottom}
@@ -49,8 +49,16 @@
   .choice.sel{border-color:var(--accent);background:#eef2ff}
   .choice .k{width:28px;height:28px;border-radius:50%;background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
   .choice.sel .k{background:var(--accent);color:#fff}
-  .choice.right{border-color:var(--ok);background:var(--okbg)}
-  .choice.wrong{border-color:var(--bad);background:var(--badbg)}
+  .passage{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;margin:0 0 16px;font-size:16px;line-height:1.55}
+  .passage h4{margin:0 0 8px;font-size:17px;text-align:center}
+  .passage p{margin:8px 0}
+  .passage .pn{color:var(--muted);font-weight:800;font-size:12px;margin-right:6px;vertical-align:super}
+  .passage b{font-weight:800}
+  .passage summary{cursor:pointer;font-weight:800;list-style:none}
+  .match{display:grid;gap:10px}
+  .match .row{display:grid;grid-template-columns:1fr 170px;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+  .match .row.sel{border-color:var(--accent);background:#eef2ff}
+  .match select{font:inherit;font-weight:700;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
   .nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
   .score{font-size:56px;font-weight:800;line-height:1}
   .banner{border-radius:12px;padding:14px 16px;font-weight:700;margin:10px 0}
@@ -70,8 +78,10 @@
   .pill.ok{background:var(--okbg);color:#166534}.pill.bad{background:var(--badbg);color:#991b1b}.pill.warn{background:var(--warnbg);color:#92400e}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
   .chip{background:var(--badbg);color:#991b1b;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
-  .chip.ok{background:var(--okbg);color:#166534}
-  @media(max-width:480px){.question{font-size:18px}.choice{font-size:16px;padding:12px}}
+  .parts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+  .parts div{background:var(--bg);border-radius:8px;padding:8px;font-size:12px;text-align:center}
+  .parts b{display:block;font-size:14px}
+  @media(max-width:480px){.question{font-size:18px}.choice{font-size:16px;padding:12px}.match .row{grid-template-columns:1fr}.parts{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -82,73 +92,29 @@
 <main id="app"></main>
 
 <script>
-/* ============================================================
-   UNIT DATA — add more units to this object (same shape) to reuse.
-   pos: part of speech; def: definition; syn/ant: lists (ant may be []);
-   ctx: original example sentences with ___ where the word goes.
-   ============================================================ */
-const BUILTIN_UNITS = {
-  7: { unit:7, name:"Unit 7", words:[
-    {w:"adieu", pos:"int./n.", def:"\"Farewell!\"; a farewell", syn:["so long","good-bye","goodbye"], ant:["hello","greeting"],
-      ctx:["Before leaving the party, she waved and called out a cheerful ___ to everyone.","With a quick ___, the traveler stepped onto the train."]},
-    {w:"advent", pos:"n.", def:"an arrival; a coming into place or view", syn:["approach","arrival","beginning"], ant:["departure","going away","end"],
-      ctx:["The ___ of smartphones changed how people communicate.","Farmers welcomed the ___ of the rainy season."]},
-    {w:"apex", pos:"n.", def:"the highest point, tip", syn:["peak","summit","acme"], ant:["nadir","lowest point","depth"],
-      ctx:["The climbers finally reached the ___ of the mountain at dawn.","Winning the championship was the ___ of her career."]},
-    {w:"assimilate", pos:"v.", def:"to absorb fully; to adopt as one's own; to adapt fully", syn:["digest","blend in","absorb"], ant:[],
-      ctx:["It took the new student a few weeks to ___ into the class.","Good readers ___ new ideas quickly."]},
-    {w:"bogus", pos:"adj.", def:"false, counterfeit", syn:["phony","fake","spurious"], ant:["genuine","authentic","real"],
-      ctx:["The website was selling ___ concert tickets.","His excuse for being late was completely ___."]},
-    {w:"exorbitant", pos:"adj.", def:"unreasonably high; excessive", syn:["extreme","inordinate","overpriced","excessive"], ant:["inexpensive","affordable","reasonable"],
-      ctx:["The hotel charged an ___ price for a bottle of water.","Fans complained about the ___ cost of tickets."]},
-    {w:"interim", pos:"n./adj.", def:"the time between; temporary, coming between two points in time", syn:["interval","interlude","provisional","stopgap","temporary"], ant:[],
-      ctx:["An ___ principal ran the school until a permanent one was hired.","In the ___ between classes, students chatted in the hall."]},
-    {w:"inundate", pos:"v.", def:"to flood, overflow; to overwhelm by numbers or size", syn:["submerge","deluge","swamp","flood"], ant:[],
-      ctx:["Heavy rain began to ___ the low-lying fields.","Fans continue to ___ the singer with letters after every concert."]},
-    {w:"malign", pos:"v./adj.", def:"to speak evil of, slander; evil", syn:["defame","vilify","badmouth","wicked"], ant:["praise","commend","kind","benevolent"],
-      ctx:["It is unfair to ___ someone who is not there to defend himself.","The villain's ___ plan was finally revealed."]},
-    {w:"meander", pos:"v./n.", def:"to wander about, wind about; a sharp turn or twist", syn:["ramble","zigzag","twist","wander"], ant:[],
-      ctx:["We like to ___ along the river trail on Sunday afternoons.","The stream will ___ through the valley before reaching the lake."]},
-    {w:"metropolis", pos:"n.", def:"a large city; the chief city of an area", syn:["large urban center","big city"], ant:["hamlet","village"],
-      ctx:["Tokyo is a bustling ___ with millions of residents.","After growing up in a tiny town, he was amazed by the ___."]},
-    {w:"momentous", pos:"adj.", def:"very important", syn:["consequential","weighty","important"], ant:["inconsequential","trivial","slight","unimportant"],
-      ctx:["Graduation day is a ___ occasion for every family.","The signing of the treaty was a ___ event in history."]},
-    {w:"obstreperous", pos:"adj.", def:"noisy; unruly, disorderly", syn:["wild","uncontrolled","riotous","rowdy"], ant:["quiet","well-behaved","docile"],
-      ctx:["The ___ puppies knocked over every chair in the room.","The substitute teacher struggled with the ___ class."]},
-    {w:"pensive", pos:"adj.", def:"thoughtful; melancholy", syn:["dreamy","contemplative","reflective"], ant:[],
-      ctx:["She sat by the window in a ___ mood, thinking about her future.","His ___ expression told us he was deep in thought."]},
-    {w:"perilous", pos:"adj.", def:"dangerous", syn:["risky","chancy","hazardous","unsafe"], ant:["safe","secure","harmless"],
-      ctx:["The sailors faced a ___ journey through the storm.","Crossing the icy bridge was ___."]},
-    {w:"shoddy", pos:"adj.", def:"of poor quality; characterized by inferior workmanship", syn:["cheap","tacky","imitative","flimsy"], ant:["well-made","solid","durable","superior"],
-      ctx:["The ___ bookshelf collapsed the first time we used it.","The contractor was fired for his ___ work."]},
-    {w:"sprightly", pos:"adj.", def:"lively, full of life; spicy, flavorful", syn:["frisky","peppy","spirited","buoyant"], ant:["sullen","spiritless","dull","morose","sluggish"],
-      ctx:["Despite his age, the ___ old man danced all night.","The ___ music made everyone want to move."]},
-    {w:"surly", pos:"adj.", def:"angry and bad-tempered; rude", syn:["gruff","sullen","cranky","grouchy","hostile","rude"], ant:["polite","gracious","civil","friendly","genial"],
-      ctx:["The ___ clerk refused to answer our questions.","After losing the game, the coach was in a ___ mood."]},
-    {w:"tirade", pos:"n.", def:"a long, angry speech, usually very critical", syn:["diatribe","tongue-lashing","rant"], ant:[],
-      ctx:["The coach launched into a ___ about sloppy practice habits.","Instead of a calm discussion, we got a twenty-minute ___."]},
-    {w:"vagrant", pos:"n./adj.", def:"an idle wanderer, tramp; wandering aimlessly", syn:["vagabond","hobo","nomad","wanderer"], ant:["stay-at-home","resident"],
-      ctx:["The ___ slept on a bench in the park.","A ___ breeze carried the leaves aimlessly across the yard."]}
-  ]}
-};
+/* Unit data shape (one doc per unit in KV; Unit 7 is baked in as an offline fallback):
+   {unit, name, words:[{w,pos,def,syn[],ant[],phr,ctx[]}], passages:[{title,paras:["... **word** ..."]}]}
+   phr = short phrase using the word ("a surly reply"), used for the Synonyms/Antonyms parts.
+   passages = original reading passages with unit words in **bold**, used for Part I. */
+const BUILTIN_UNITS = {"7":{"unit":7,"name":"Unit 7","words":[{"w":"adieu","pos":"int./n.","def":"\"Farewell!\"; a farewell","syn":["so long","good-bye","goodbye"],"ant":["hello","greeting"],"ctx":["Before leaving the party, she waved and called out a cheerful ___ to everyone.","With a quick ___, the traveler stepped onto the train."],"phr":"bid her adieu"},{"w":"advent","pos":"n.","def":"an arrival; a coming into place or view","syn":["approach","arrival","beginning"],"ant":["departure","going away","end"],"ctx":["The ___ of smartphones changed how people communicate.","Farmers welcomed the ___ of the rainy season."],"phr":"the advent of spring"},{"w":"apex","pos":"n.","def":"the highest point, tip","syn":["peak","summit","acme"],"ant":["nadir","lowest point","depth"],"ctx":["The climbers finally reached the ___ of the mountain at dawn.","Winning the championship was the ___ of her career."],"phr":"the apex of the tower"},{"w":"assimilate","pos":"v.","def":"to absorb fully; to adopt as one's own; to adapt fully","syn":["digest","blend in","absorb"],"ant":[],"ctx":["It took the new student a few weeks to ___ into the class.","Good readers ___ new ideas quickly."],"phr":"assimilate the lesson"},{"w":"bogus","pos":"adj.","def":"false, counterfeit","syn":["phony","fake","spurious"],"ant":["genuine","authentic","real"],"ctx":["The website was selling ___ concert tickets.","His excuse for being late was completely ___."],"phr":"a bogus signature"},{"w":"exorbitant","pos":"adj.","def":"unreasonably high; excessive","syn":["extreme","inordinate","overpriced","excessive"],"ant":["inexpensive","affordable","reasonable"],"ctx":["The hotel charged an ___ price for a bottle of water.","Fans complained about the ___ cost of tickets."],"phr":"an exorbitant fee"},{"w":"interim","pos":"n./adj.","def":"the time between; temporary, coming between two points in time","syn":["interval","interlude","provisional","stopgap","temporary"],"ant":[],"ctx":["An ___ principal ran the school until a permanent one was hired.","In the ___ between classes, students chatted in the hall."],"phr":"the interim manager"},{"w":"inundate","pos":"v.","def":"to flood, overflow; to overwhelm by numbers or size","syn":["submerge","deluge","swamp","flood"],"ant":[],"ctx":["Heavy rain began to ___ the low-lying fields.","Fans continue to ___ the singer with letters after every concert."],"phr":"inundate the office with calls"},{"w":"malign","pos":"v./adj.","def":"to speak evil of, slander; evil","syn":["defame","vilify","badmouth","wicked"],"ant":["praise","commend","kind","benevolent"],"ctx":["It is unfair to ___ someone who is not there to defend himself.","The villain's ___ plan was finally revealed."],"phr":"malign a rival"},{"w":"meander","pos":"v./n.","def":"to wander about, wind about; a sharp turn or twist","syn":["ramble","zigzag","twist","wander"],"ant":[],"ctx":["We like to ___ along the river trail on Sunday afternoons.","The stream will ___ through the valley before reaching the lake."],"phr":"meander through the park"},{"w":"metropolis","pos":"n.","def":"a large city; the chief city of an area","syn":["large urban center","big city"],"ant":["hamlet","village"],"ctx":["Tokyo is a bustling ___ with millions of residents.","After growing up in a tiny town, he was amazed by the ___."],"phr":"a crowded metropolis"},{"w":"momentous","pos":"adj.","def":"very important","syn":["consequential","weighty","important"],"ant":["inconsequential","trivial","slight","unimportant"],"ctx":["Graduation day is a ___ occasion for every family.","The signing of the treaty was a ___ event in history."],"phr":"a momentous announcement"},{"w":"obstreperous","pos":"adj.","def":"noisy; unruly, disorderly","syn":["wild","uncontrolled","riotous","rowdy"],"ant":["quiet","well-behaved","docile"],"ctx":["The ___ puppies knocked over every chair in the room.","The substitute teacher struggled with the ___ class."],"phr":"an obstreperous toddler"},{"w":"pensive","pos":"adj.","def":"thoughtful; melancholy","syn":["dreamy","contemplative","reflective"],"ant":[],"ctx":["She sat by the window in a ___ mood, thinking about her future.","His ___ expression told us he was deep in thought."],"phr":"a pensive silence"},{"w":"perilous","pos":"adj.","def":"dangerous","syn":["risky","chancy","hazardous","unsafe"],"ant":["safe","secure","harmless"],"ctx":["The sailors faced a ___ journey through the storm.","Crossing the icy bridge was ___."],"phr":"a perilous climb"},{"w":"shoddy","pos":"adj.","def":"of poor quality; characterized by inferior workmanship","syn":["cheap","tacky","imitative","flimsy"],"ant":["well-made","solid","durable","superior"],"ctx":["The ___ bookshelf collapsed the first time we used it.","The contractor was fired for his ___ work."],"phr":"shoddy repairs"},{"w":"sprightly","pos":"adj.","def":"lively, full of life; spicy, flavorful","syn":["frisky","peppy","spirited","buoyant"],"ant":["sullen","spiritless","dull","morose","sluggish"],"ctx":["Despite his age, the ___ old man danced all night.","The ___ music made everyone want to move."],"phr":"a sprightly dance"},{"w":"surly","pos":"adj.","def":"angry and bad-tempered; rude","syn":["gruff","sullen","cranky","grouchy","hostile","rude"],"ant":["polite","gracious","civil","friendly","genial"],"ctx":["The ___ clerk refused to answer our questions.","After losing the game, the coach was in a ___ mood."],"phr":"a surly reply"},{"w":"tirade","pos":"n.","def":"a long, angry speech, usually very critical","syn":["diatribe","tongue-lashing","rant"],"ant":[],"ctx":["The coach launched into a ___ about sloppy practice habits.","Instead of a calm discussion, we got a twenty-minute ___."],"phr":"an angry tirade"},{"w":"vagrant","pos":"n./adj.","def":"an idle wanderer, tramp; wandering aimlessly","syn":["vagabond","hobo","nomad","wanderer"],"ant":["stay-at-home","resident"],"ctx":["The ___ slept on a bench in the park.","A ___ breeze carried the leaves aimlessly across the yard."],"phr":"a vagrant on the corner"}],"passages":[{"title":"A Walk to the Old Mill","paras":["Last spring, my cousin and I decided to hike to the abandoned mill at the far end of the valley. The trail was not a straight line; it would **meander** along the creek, loop around boulders, and double back on itself before finally climbing the ridge. Our map warned that the last stretch, a narrow ledge above the water, could be **perilous** after rain.","Halfway up, we stopped at a small stand where an old man sold lemonade. He was **surly** at first, grumbling that hikers never cleaned up after themselves, but he softened when we offered to carry down a bag of trash. The lemonade, however, cost an **exorbitant** six dollars a cup.","When we reached the mill, the ruined wheel still stood in the stream. A faded sign explained that the **advent** of electric power in the 1920s had put the mill out of business within a few years. We sat on the stone wall for a long time before heading back."]},{"title":"The Night the River Rose","paras":["In 1998, the small town where my grandmother grew up became, for one week, the busiest place in the state. Days of heavy rain caused the river to **inundate** the lower streets, and television crews arrived from the **metropolis** two hours away to report on the flood.","My grandmother says the most **momentous** moment came on the third night, when volunteers formed a chain to pass sandbags to the levee. She still grows **pensive** when she talks about it, staring out the window as if she can see the water again.","Not everyone behaved well. A man selling \"flood insurance\" door to door turned out to be a fraud, and his **bogus** policies were worth nothing. But the town rebuilt, and every year it holds a picnic on the levee to remember the week the river rose."]},{"title":"The Substitute","paras":["When Mr. Ortiz broke his leg in October, the school hired an **interim** music teacher named Ms. Bell to lead the band until he returned. The class had a reputation for being **obstreperous**, and on her first day the trumpets were so loud and disorganized that the principal came down the hall to check.","Ms. Bell did not launch into a **tirade**. Instead, she stood quietly until the room went silent, then asked the band to play the piece again, slowly. By the end of the week the music sounded **sprightly** and alive, and even the drummers were smiling.","The only problem was the equipment. Several of the school's music stands were so **shoddy** that they collapsed when anyone bumped them. Ms. Bell wrote a letter to the district, and by the time Mr. Ortiz came back, the band had new stands and a new attitude."]},{"title":"Letters from the Road","paras":["My uncle spent one summer traveling the country by bus, and he wrote to us every week. In his first letter he described saying **adieu** to his roommates at the station and feeling, for the first time, completely free. He had no plan, and he admitted that some people would call him a **vagrant**.","The letters got longer as he went. He wrote about standing at the **apex** of a lookout tower in the Rockies, and about how long it took him to **assimilate** into a small town in Kansas where everyone already knew everyone else.","Not every story was happy. In one town a shopkeeper tried to **malign** him to the police, claiming he had stolen from the store, until a customer spoke up for him. By September he was home, thinner, sunburned, and full of stories that we still hear at every holiday dinner."]}]}};
 
 const STUDENTS = ["Avi","Raya"];
-let UNITS = Object.assign({}, BUILTIN_UNITS);   // units from the server are merged in at startup
+let UNITS = Object.assign({}, BUILTIN_UNITS);
 let UNIT = 7;
+try{const u=+localStorage.getItem('vocab_unit');if(u&&UNITS[u])UNIT=u;}catch(e){}
 let W = UNITS[UNIT].words;
-try{const u=+localStorage.getItem('vocab_unit');if(u&&UNITS[u])UNIT=u;W=UNITS[UNIT].words;}catch(e){}
 function unitName(){return UNITS[UNIT].name||('Unit '+UNIT);}
 function setUnit(n){n=+n;if(!UNITS[n])return;UNIT=n;W=UNITS[n].words;try{localStorage.setItem('vocab_unit',n);}catch(e){}state={screen:'home'};render();}
 function unitList(){return Object.keys(UNITS).map(Number).sort((a,b)=>a-b);}
 function isMastered(n){try{const d=JSON.parse(localStorage.getItem('vocab_u'+n+'_'+student));return !!(d&&d.tests.some(t=>t.kind==='full'&&t.score===t.total));}catch(e){return false;}}
 
-/* ---------- storage ---------- */
+/* ---------- storage + sync ---------- */
 let student = STUDENTS[0];
+try{const s=localStorage.getItem('vocab_student'); if(s&&STUDENTS.includes(s)) student=s;}catch(e){}
 function key(){return 'vocab_u'+UNIT+'_'+student;}
 function load(){try{return JSON.parse(localStorage.getItem(key()))||{tests:[],miss:{},version:0};}catch(e){return {tests:[],miss:{},version:0};}}
 function save(d){d.updatedAt=Date.now();try{localStorage.setItem(key(),JSON.stringify(d));}catch(e){}pushProgress(student,d);}
 
-/* ---------- cross-device sync (Cloudflare Worker + KV, same pattern as the Math Lab) ---------- */
 const SYNC_URL="https://vocab-sync.mrnarang.workers.dev";
 let SYNC={state:'local',err:null};
 function docId(s){return s+'_u'+UNIT;}
@@ -161,7 +127,6 @@ async function pullProgress(){if(!SYNC_URL)return false;let changed=false;
       const k='vocab_u'+m[2]+'_'+m[1];let loc=null;try{loc=JSON.parse(localStorage.getItem(k));}catch(e){}
       if(!loc||(row.data.updatedAt||0)>(loc.updatedAt||0)){try{localStorage.setItem(k,JSON.stringify(row.data));}catch(e){}changed=true;}
       else if((loc.updatedAt||0)>(row.data.updatedAt||0))pushProgress(m[1],loc);}
-    // local progress the server has never seen
     for(const s of STUDENTS){if(rows.some(x=>x.id===docId(s)))continue;let loc=null;try{loc=JSON.parse(localStorage.getItem('vocab_u'+UNIT+'_'+s));}catch(e){}if(loc&&loc.tests&&loc.tests.length)pushProgress(s,loc);}
     SYNC.state='synced';}catch(e){SYNC.state='error';SYNC.err=String(e);}
   return changed;}
@@ -170,159 +135,182 @@ async function loadUnits(){if(!SYNC_URL)return false;try{const r=await fetch(SYN
   if(UNITS[UNIT])W=UNITS[UNIT].words;return n>0;}catch(e){return false;}}
 (async()=>{const u=await loadUnits();const p=await pullProgress();if((u||p)&&state.screen==='home')render();
   document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&state.screen==='home'&&await pullProgress())render();});})();
-try{const s=localStorage.getItem('vocab_student'); if(s&&STUDENTS.includes(s)) student=s;}catch(e){}
 
 /* ---------- helpers ---------- */
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function wordByName(n){return W.find(x=>x.w===n);}
+function boldWord(text,w){return text.replace(new RegExp('\\b('+w+')\\b','i'),'<b>$1</b>');}
+function phrase(w){return w.phr||w.w;}
 
-/* ---------- question generation ---------- */
-// types: def (definition→word), rdef (word→definition), syn, ant, ctx (sentence→word)
-function typesFor(word){const t=['def','rdef','syn','ctx'];if(word.ant.length)t.push('ant');return t;}
-
-function pickDistractorTerms(word,count){
+/* ---------- distractors ---------- */
+function distractorTerms(word,count){
   const banned=new Set([...word.syn,...word.ant,word.w].map(s=>s.toLowerCase()));
-  const pool=[];
-  W.forEach(o=>{if(o===word)return;[...o.syn,...o.ant].forEach(t=>{if(!banned.has(t.toLowerCase()))pool.push(t);});});
-  const out=[];const seen=new Set();
-  for(const t of shuffle(pool)){if(seen.has(t.toLowerCase()))continue;seen.add(t.toLowerCase());out.push(t);if(out.length===count)break;}
-  return out;
-}
+  const pool=[];W.forEach(o=>{if(o===word)return;[...o.syn,...o.ant].forEach(t=>{if(!banned.has(t.toLowerCase()))pool.push(t);});});
+  const out=[],seen=new Set();for(const t of shuffle(pool)){const k=t.toLowerCase();if(seen.has(k))continue;seen.add(k);out.push(t);if(out.length===count)break;}return out;}
 function otherWords(word,count){return shuffle(W.filter(x=>x!==word)).slice(0,count).map(x=>x.w);}
 function otherDefs(word,count){return shuffle(W.filter(x=>x!==word)).slice(0,count).map(x=>x.def);}
 
+/* ---------- single questions (retests + fallback) ---------- */
+function typesFor(word){const t=['def','rdef','syn','ctx'];if(word.ant.length)t.push('ant');return t;}
 function makeQ(word,type){
-  let q={word:word.w,type};
-  if(type==='def'){q.label='Definition';q.text='Which word means: <b>'+word.def+'</b>?';q.answer=word.w;q.choices=shuffle([word.w,...otherWords(word,3)]);}
+  let q={kind:'mc',word:word.w,type};
+  if(type==='def'){q.label='Definition';q.text='Which word means: <b>'+esc(word.def)+'</b>?';q.answer=word.w;q.choices=shuffle([word.w,...otherWords(word,3)]);}
   else if(type==='rdef'){q.label='Meaning';q.text='What does <b>'+word.w+'</b> mean?';q.answer=word.def;q.choices=shuffle([word.def,...otherDefs(word,3)]);}
-  else if(type==='syn'){const a=rnd(word.syn);q.label='Synonym';q.text='Which word means the <u>same</u> as <b>'+word.w+'</b>?';q.answer=a;q.choices=shuffle([a,...pickDistractorTerms(word,3)]);}
-  else if(type==='ant'){const a=rnd(word.ant);q.label='Antonym';q.text='Which word means the <u>opposite</u> of <b>'+word.w+'</b>?';q.answer=a;q.choices=shuffle([a,...pickDistractorTerms(word,3)]);}
-  else {const s=rnd(word.ctx);q.label='Vocabulary in context';q.text='Choose the word that best completes the sentence:<br><span style="font-weight:600">'+s.replace('___','<span class="blank"></span>')+'</span>';q.answer=word.w;q.choices=shuffle([word.w,...otherWords(word,3)]);}
-  return q;
-}
+  else if(type==='syn'){const a=rnd(word.syn);q.label='Synonym';q.instr='Choose the item that means the same as the boldface word.';q.text=boldWord(esc(phrase(word)),word.w);q.answer=a;q.choices=shuffle([a,...distractorTerms(word,3)]);}
+  else if(type==='ant'){const a=rnd(word.ant);q.label='Antonym';q.instr='Choose the item that means the opposite of the boldface word.';q.text=boldWord(esc(phrase(word)),word.w);q.answer=a;q.choices=shuffle([a,...distractorTerms(word,3)]);}
+  else {const s=rnd(word.ctx);q.label='Vocabulary in context';q.text='Choose the word that best completes the sentence:<br><span style="font-weight:600">'+esc(s).replace('___','<span class="blank"></span>')+'</span>';q.answer=word.w;q.choices=shuffle([word.w,...otherWords(word,3)]);}
+  return q;}
 
-// Full test: every word once, mixed types, spread like the real test
+/* ---------- the full test, in the format of the real unit test ----------
+   Part I   Vocabulary in Context: a passage with unit words in bold; meaning/opposite "as used in paragraph N"
+   Part II  Definitions: match 4 phrases to 4 boldface words
+   Part III Synonyms: short phrase, pick the item that means the same
+   Part IV  Antonyms: short phrase, pick the item that means the opposite
+   Every word in the unit appears exactly once across the four parts. */
 function buildFullTest(){
-  const pattern=['ctx','syn','def','ant','syn','rdef','ctx','ant','syn','def'];
-  const words=shuffle(W);
-  return words.map((w,i)=>{let t=pattern[i%pattern.length];if(!typesFor(w).includes(t))t=rnd(typesFor(w));return makeQ(w,t);});
-}
-// Retest: only missed words, a different question type than the one missed when possible
+  const unit=UNITS[UNIT];const items=[];
+  let used=new Set();
+  if(unit.passages&&unit.passages.length){
+    const pg=rnd(unit.passages);
+    const paras=pg.paras.map(p=>esc(p).replace(/\*\*(\w+)\*\*/g,'<b>$1</b>'));
+    const pw=[];pg.paras.forEach((p,i)=>{for(const m of p.matchAll(/\*\*(\w+)\*\*/g)){const w=wordByName(m[1]);if(w&&!pw.some(x=>x.w===w))pw.push({w,para:i+1});}});
+    pw.forEach(({w,para})=>{used.add(w.w);
+      const opp=w.ant.length&&Math.random()<0.35;const a=opp?rnd(w.ant):rnd(w.syn);
+      items.push({kind:'mc',section:'I',label:'Part I · Vocabulary in Context',passage:{title:pg.title,paras},word:w.w,type:opp?'pant':'pmean',
+        text:(opp?'Which word means the <u>opposite</u> of <b>'+w.w+'</b> as it is used in paragraph '+para+'?':'What is the meaning of <b>'+w.w+'</b> as it is used in paragraph '+para+'?'),
+        answer:a,choices:shuffle([a,...distractorTerms(w,3)])});});
+  }
+  let rest=shuffle(W.filter(w=>!used.has(w.w)));
+  // Part IV first so antonym-capable words are reserved for it
+  const antW=[];for(const w of rest){if(w.ant.length&&antW.length<4)antW.push(w);}
+  rest=rest.filter(w=>!antW.includes(w));
+  const matchW=rest.slice(0,4);rest=rest.slice(4);
+  const synW=rest;
+  if(matchW.length)items.push({kind:'match',section:'II',label:'Part II · Definitions',instr:'Match each phrase to the boldface word it defines.',
+    pairs:shuffle(matchW.map(w=>({def:w.def,word:w.w}))),options:shuffle(matchW.map(w=>w.w))});
+  synW.forEach(w=>{const a=rnd(w.syn);items.push({kind:'mc',section:'III',label:'Part III · Synonyms',instr:'Choose the item that means the same as the boldface word.',word:w.w,type:'syn',text:boldWord(esc(phrase(w)),w.w),answer:a,choices:shuffle([a,...distractorTerms(w,3)])});});
+  antW.forEach(w=>{const a=rnd(w.ant);items.push({kind:'mc',section:'IV',label:'Part IV · Antonyms',instr:'Choose the item that means the opposite of the boldface word.',word:w.w,type:'ant',text:boldWord(esc(phrase(w)),w.w),answer:a,choices:shuffle([a,...distractorTerms(w,3)])});});
+  return items;}
 function buildRetest(missed){
-  return shuffle(missed).map(m=>{const w=wordByName(m.word);const opts=typesFor(w).filter(t=>t!==m.type);return makeQ(w,rnd(opts.length?opts:typesFor(w)));});
-}
+  const seen=new Set();const ws=missed.filter(m=>{if(seen.has(m.word))return false;seen.add(m.word);return true;});
+  return shuffle(ws).map(m=>{const w=wordByName(m.word);if(!w)return null;const base={pmean:'syn',pant:'ant',match:'def'}[m.type]||m.type;const opts=typesFor(w).filter(t=>t!==base);return makeQ(w,rnd(opts.length?opts:typesFor(w)));}).filter(Boolean);}
+const countOf=it=>it.kind==='match'?it.pairs.length:1;
+const totalOf=qs=>qs.reduce((n,it)=>n+countOf(it),0);
 
-/* ---------- state ---------- */
+/* ---------- state + screens ---------- */
 let state={screen:'home'};
-
-/* ---------- render ---------- */
 const app=document.getElementById('app');
 function renderStudents(){
-  document.getElementById('students').innerHTML='<select id="unitSel" onchange="setUnit(this.value)">'+unitList().map(n=>'<option value="'+n+'" '+(n===UNIT?'selected':'')+'>'+(UNITS[n].name||'Unit '+n)+'</option>').join('')+'</select>'+STUDENTS.map(s=>'<button class="'+(s===student?'on':'')+'" onclick="setStudent(\''+s+'\')">'+s+'</button>').join('');
-}
+  document.getElementById('students').innerHTML='<select id="unitSel" onchange="setUnit(this.value)">'+unitList().map(n=>'<option value="'+n+'" '+(n===UNIT?'selected':'')+'>'+esc(UNITS[n].name||'Unit '+n)+'</option>').join('')+'</select>'+STUDENTS.map(s=>'<button class="'+(s===student?'on':'')+'" onclick="setStudent(\''+s+'\')">'+s+'</button>').join('');}
 function setStudent(s){student=s;try{localStorage.setItem('vocab_student',s);}catch(e){}state={screen:'home'};render();}
+function goHome(){state={screen:'home'};render();}
 
 function wordCard(w){
-  return '<div class="word"><div><span class="w">'+w.w+'</span><span class="pos">('+w.pos+')</span></div>'+
-    '<div class="row"><b>Means</b>'+w.def+'</div>'+
-    '<div class="row"><b>Synonyms</b>'+w.syn.join(', ')+'</div>'+
-    (w.ant.length?'<div class="row"><b>Antonyms</b>'+w.ant.join(', ')+'</div>':'')+
-    '<div class="row"><b>Example</b>'+w.ctx[0].replace('___','<b style="color:var(--accent);font-size:15px;text-transform:none;letter-spacing:0">'+w.w+'</b>')+'</div></div>';
-}
+  return '<div class="word"><div><span class="w">'+esc(w.w)+'</span><span class="pos">('+esc(w.pos)+')</span></div>'+
+    '<div class="row"><b>Means</b>'+esc(w.def)+'</div>'+
+    '<div class="row"><b>Synonyms</b>'+esc(w.syn.join(', '))+'</div>'+
+    (w.ant.length?'<div class="row"><b>Antonyms</b>'+esc(w.ant.join(', '))+'</div>':'')+
+    (w.ctx&&w.ctx.length?'<div class="row"><b>Example</b>'+esc(w.ctx[0]).replace('___','<b style="color:var(--accent);font-size:15px;text-transform:none;letter-spacing:0">'+esc(w.w)+'</b>')+'</div>':'')+'</div>';}
 
 function home(){
-  const d=load();
-  const full=d.tests.filter(t=>t.kind==='full');
-  const mastered=full.some(t=>t.score===t.total);
-  const last=d.tests[d.tests.length-1];
+  const d=load();const full=d.tests.filter(t=>t.kind==='full');const masteredNow=full.some(t=>t.score===t.total);const last=d.tests[d.tests.length-1];
   const missedWords=Object.entries(d.miss).filter(([w,c])=>c>0).sort((a,b)=>b[1]-a[1]);
+  const hasPassages=!!(UNITS[UNIT].passages&&UNITS[UNIT].passages.length);
   let next='';
-  if(last&&last.kind==='full'&&last.score<last.total){next='<div class="banner warn">Last full test: '+last.score+'/'+last.total+'. Retest the '+(last.total-last.score)+' missed word'+(last.total-last.score>1?'s':'')+' first, then take Version '+(d.version+1)+'.</div><button class="btn big" onclick="startRetest()">Retest my missed words ('+last.missed.length+')</button><button class="btn secondary big" onclick="startFull()">Skip to Version '+(d.version+1)+' full test</button>';}
-  else if(last&&last.kind==='retest'&&last.score<last.total){next='<div class="banner warn">Still missed '+(last.total-last.score)+' on the retest. Go again until it\'s clean.</div><button class="btn big" onclick="startRetest()">Retest again ('+last.missed.length+')</button><button class="btn secondary big" onclick="startFull()">Take Version '+(d.version+1)+' full test</button>';}
+  if(last&&last.kind==='full'&&last.score<last.total){next='<div class="banner warn">Last full test: '+last.score+'/'+last.total+'. Retest the '+(last.total-last.score)+' missed first, then take Version '+(d.version+1)+'.</div><button class="btn big" onclick="startRetest()">Retest my missed words ('+new Set(last.missed.map(m=>m.word)).size+')</button><button class="btn secondary big" onclick="startFull()">Skip to Version '+(d.version+1)+' full test</button>';}
+  else if(last&&last.kind==='retest'&&last.score<last.total){next='<div class="banner warn">Still missed '+(last.total-last.score)+' on the retest. Go again until it\'s clean.</div><button class="btn big" onclick="startRetest()">Retest again ('+new Set(last.missed.map(m=>m.word)).size+')</button><button class="btn secondary big" onclick="startFull()">Take Version '+(d.version+1)+' full test</button>';}
   else if(last&&last.kind==='retest'){next='<div class="banner ok">Retest was clean! Now the real check: Version '+(d.version+1)+', aiming for 100% first try.</div><button class="btn big" onclick="startFull()">Start Version '+(d.version+1)+' full test</button>';}
-  else if(mastered){next='<div class="banner ok">🏆 '+student+' scored 100% on a full test. '+unitName()+' is mastered! Take another version anytime to stay sharp.</div><button class="btn big" onclick="startFull()">Take Version '+(d.version+1)+' (practice)</button>';}
+  else if(masteredNow){next='<div class="banner ok">🏆 '+student+' scored 100% on a full test. '+esc(unitName())+' is mastered! Take another version anytime to stay sharp.</div><button class="btn big" onclick="startFull()">Take Version '+(d.version+1)+' (practice)</button>';}
   else next='<button class="btn big" onclick="startFull()">Start Version '+(d.version+1)+' full test ('+W.length+' questions)</button>';
-
-  app.innerHTML='<div class="card"><h2>Hi '+student+'! <span class="muted" style="font-size:16px;font-weight:600">— '+unitName()+'</span></h2><p class="muted">Goal: score <b>100% on a full test on the first try</b>. Each version mixes new question types, synonyms, antonyms, definitions and sentences for all '+W.length+' words.</p>'+next+
-    '<button class="btn ghost" onclick="study()">📖 Study all '+W.length+' words</button><div class="muted" style="font-size:12px;margin-top:10px">'+(SYNC.state==='synced'?'☁️ Progress synced across devices':SYNC.state==='error'?'⚠️ Offline — progress saved on this device only':'Saving on this device')+'</div></div>'+
-    '<div class="card"><h3>Units</h3><div class="units">'+unitList().map(n=>'<button class="'+(n===UNIT?'cur ':'')+(isMastered(n)?'done':'')+'" onclick="setUnit('+n+')">'+(UNITS[n].name||'Unit '+n)+(isMastered(n)?' ✓':'')+'</button>').join('')+'</div></div>'+
+  app.innerHTML='<div class="card"><h2>Hi '+student+'! <span class="muted" style="font-size:16px;font-weight:600">— '+esc(unitName())+'</span></h2>'+
+    '<p class="muted">Goal: score <b>100% on a full test on the first try</b>. Each version is laid out like the real unit test:</p>'+
+    (hasPassages?'<div class="parts"><div><b>Part I</b>Vocabulary in Context<br>reading passage · 5 Qs</div><div><b>Part II</b>Definitions<br>match 4 words</div><div><b>Part III</b>Synonyms<br>7 Qs</div><div><b>Part IV</b>Antonyms<br>4 Qs</div></div>':'')+
+    next+'<button class="btn ghost" onclick="study()">📖 Study all '+W.length+' words</button><div class="muted" style="font-size:12px;margin-top:10px">'+(SYNC.state==='synced'?'☁️ Progress synced across devices':SYNC.state==='error'?'⚠️ Offline — progress saved on this device only':'Saving on this device')+'</div></div>'+
+    '<div class="card"><h3>Units</h3><div class="units">'+unitList().map(n=>'<button class="'+(n===UNIT?'cur ':'')+(isMastered(n)?'done':'')+'" onclick="setUnit('+n+')">'+esc(UNITS[n].name||'Unit '+n)+(isMastered(n)?' ✓':'')+'</button>').join('')+'</div></div>'+
     '<div class="card"><h3>Progress</h3><div class="stats"><div class="stat"><b>'+full.length+'</b><small>full tests</small></div><div class="stat"><b>'+(full.length?Math.max(...full.map(t=>Math.round(100*t.score/t.total)))+'%':'—')+'</b><small>best score</small></div><div class="stat"><b>'+missedWords.length+'</b><small>words to fix</small></div></div>'+
-    (missedWords.length?'<p class="muted" style="margin-top:12px">Words missed (most to least):</p><div class="chips">'+missedWords.map(([w,c])=>'<span class="chip">'+w+' ×'+c+'</span>').join('')+'</div>':'')+
-    (d.tests.length?'<h3 style="margin-top:16px">History</h3><table class="hist"><tr><th>Test</th><th>Score</th><th>Missed</th></tr>'+d.tests.slice().reverse().map(t=>'<tr><td>'+(t.kind==='full'?'Version '+t.version:'Retest')+'<br><small class="muted">'+t.date+'</small></td><td><span class="pill '+(t.score===t.total?'ok':(t.score/t.total>=.8?'warn':'bad'))+'">'+t.score+'/'+t.total+'</span></td><td><small>'+(t.missed.map(m=>m.word).join(', ')||'—')+'</small></td></tr>').join('')+'</table>':'')+
-    (d.tests.length?'<p style="margin-top:12px"><button class="btn ghost" onclick="resetStudent()">Reset '+student+'\'s progress</button></p>':'')+'</div>';
-  window.scrollTo(0,0);
-}
-function resetStudent(){if(state.confirmReset){save({tests:[],miss:{},version:0});state={screen:'home'};render();}else{state.confirmReset=true;alertBox('Tap "Reset" again to confirm clearing '+student+'\'s history.');}}
+    (missedWords.length?'<p class="muted" style="margin-top:12px">Words missed (most to least):</p><div class="chips">'+missedWords.map(([w,c])=>'<span class="chip">'+esc(w)+' ×'+c+'</span>').join('')+'</div>':'')+
+    (d.tests.length?'<h3 style="margin-top:16px">History</h3><table class="hist"><tr><th>Test</th><th>Score</th><th>Missed</th></tr>'+d.tests.slice().reverse().map(t=>'<tr><td>'+(t.kind==='full'?'Version '+t.version:'Retest')+'<br><small class="muted">'+t.date+'</small></td><td><span class="pill '+(t.score===t.total?'ok':(t.score/t.total>=.8?'warn':'bad'))+'">'+t.score+'/'+t.total+'</span></td><td><small>'+esc([...new Set(t.missed.map(m=>m.word))].join(', ')||'—')+'</small></td></tr>').join('')+'</table>':'')+
+    (d.tests.length?'<p style="margin-top:12px"><button class="btn ghost" onclick="resetStudent()">Reset '+student+'\'s '+esc(unitName())+' progress</button></p>':'')+'</div>';
+  window.scrollTo(0,0);}
+function resetStudent(){if(state.confirmReset){save({tests:[],miss:{},version:0});state={screen:'home'};render();}else{state.confirmReset=true;alertBox('Tap "Reset" again to confirm clearing '+student+'\'s history for this unit.');}}
 function alertBox(msg){const b=document.createElement('div');b.className='banner warn';b.textContent=msg;app.prepend(b);setTimeout(()=>b.remove(),3000);}
 
 function study(){
-  app.innerHTML='<div class="card"><h2>'+unitName()+' — all '+W.length+' words</h2><p class="muted">Read each card out loud: word, meaning, synonyms, antonyms.</p><div class="grid">'+W.map(wordCard).join('')+'</div><p style="margin-top:14px"><button class="btn" onclick="startFull()">I\'m ready — start the test</button><button class="btn ghost" onclick="goHome()">Back</button></p></div>';
-  window.scrollTo(0,0);
-}
-function goHome(){state={screen:'home'};render();}
+  const u=UNITS[UNIT];
+  app.innerHTML='<div class="card"><h2>'+esc(unitName())+' — all '+W.length+' words</h2><p class="muted">Read each card out loud: word, meaning, synonyms, antonyms.</p><div class="grid">'+W.map(wordCard).join('')+'</div>'+
+    (u.passages&&u.passages.length?'<h3 style="margin-top:18px">Reading passages</h3><p class="muted">One of these appears in Part I of each test. Read them once; the bold words are from this unit.</p>'+u.passages.map(p=>passageHtml({title:p.title,paras:p.paras.map(x=>esc(x).replace(/\*\*(\w+)\*\*/g,'<b>$1</b>'))},true)).join(''):'')+
+    '<p style="margin-top:14px"><button class="btn" onclick="startFull()">I\'m ready — start the test</button><button class="btn ghost" onclick="goHome()">Back</button></p></div>';
+  window.scrollTo(0,0);}
+function passageHtml(p,open){return '<details class="passage" '+(open?'open':'')+'><summary>📖 '+esc(p.title)+' <span class="muted" style="font-weight:600;font-size:13px">(tap to show / hide)</span></summary>'+p.paras.map((t,i)=>'<p><span class="pn">'+(i+1)+'</span>'+t+'</p>').join('')+'</details>';}
 
 function startFull(){const d=load();state={screen:'test',kind:'full',version:d.version+1,qs:buildFullTest(),i:0,answers:[]};render();}
-function startRetest(){const d=load();const last=d.tests[d.tests.length-1];if(!last||!last.missed.length){startFull();return;}state={screen:'test',kind:'retest',version:d.version,qs:buildRetest(last.missed),i:0,answers:[]};render();}
+function startRetest(){const d=load();const last=d.tests[d.tests.length-1];if(!last||!last.missed.length){startFull();return;}const qs=buildRetest(last.missed);if(!qs.length){startFull();return;}state={screen:'test',kind:'retest',version:d.version,qs,i:0,answers:[]};render();}
 
+function answered(it,a){if(it.kind==='match')return !!a&&it.pairs.every((p,k)=>a[k]);return a!==undefined;}
 function test(){
-  const q=state.qs[state.i];const n=state.qs.length;const sel=state.answers[state.i];
-  app.innerHTML='<div class="card"><div class="muted" style="display:flex;justify-content:space-between"><span>'+(state.kind==='full'?'Version '+state.version+' — full test':'Retest of missed words')+'</span><span>'+(state.i+1)+' / '+n+'</span></div><div class="progress"><i style="width:'+(100*state.i/n)+'%"></i></div>'+
-    '<span class="qtype">'+q.label+'</span><div class="question">'+q.text+'</div><div class="choices">'+
-    q.choices.map((c,k)=>'<button class="choice '+(sel===c?'sel':'')+'" onclick="choose('+k+')"><span class="k">'+'abcd'[k]+'</span><span>'+cap(c)+'</span></button>').join('')+'</div>'+
-    '<div class="nav"><button class="btn ghost" onclick="prevQ()" '+(state.i===0?'disabled style="opacity:.4"':'')+'>← Back</button><button class="btn" id="nextBtn" onclick="nextQ()" '+(sel===undefined?'disabled style="opacity:.4"':'')+'>'+(state.i===n-1?'Finish test ✓':'Next →')+'</button></div></div>';
-  window.scrollTo(0,0);
-}
+  const it=state.qs[state.i];const n=state.qs.length;const a=state.answers[state.i];
+  const done=state.qs.slice(0,state.i).reduce((s,q)=>s+countOf(q),0);const tot=totalOf(state.qs);
+  const firstOfSection=state.i===0||state.qs[state.i-1].section!==it.section;
+  let body='';
+  if(it.kind==='match'){
+    body='<div class="match">'+it.pairs.map((p,k)=>'<div class="row '+(a&&a[k]?'sel':'')+'"><div>'+(k+1)+'. '+esc(p.def)+'</div><select onchange="chooseMatch('+k+',this.value)"><option value="">— choose —</option>'+it.options.map(o=>'<option value="'+esc(o)+'" '+(a&&a[k]===o?'selected':'')+'>'+esc(o)+'</option>').join('')+'</select></div>').join('')+'</div>';
+  } else {
+    body='<div class="choices">'+it.choices.map((c,k)=>'<button class="choice '+(a===c?'sel':'')+'" onclick="choose('+k+')"><span class="k">'+'abcd'[k]+'</span><span>'+esc(cap(c))+'</span></button>').join('')+'</div>';
+  }
+  app.innerHTML='<div class="card"><div class="muted" style="display:flex;justify-content:space-between"><span>'+(state.kind==='full'?'Version '+state.version+' — full test':'Retest of missed words')+'</span><span>'+(done+1)+(it.kind==='match'?'–'+(done+countOf(it)):'')+' / '+tot+'</span></div><div class="progress"><i style="width:'+(100*done/tot)+'%"></i></div>'+
+    '<span class="qtype">'+esc(it.label)+'</span>'+(it.instr?'<p class="instr">'+esc(it.instr)+'</p>':'')+
+    (it.passage?passageHtml(it.passage,firstOfSection):'')+
+    (it.text?'<div class="question">'+it.text+'</div>':'')+body+
+    '<div class="nav"><button class="btn ghost" onclick="prevQ()" '+(state.i===0?'disabled style="opacity:.4"':'')+'>← Back</button><button class="btn" onclick="nextQ()" '+(answered(it,a)?'':'disabled style="opacity:.4"')+'>'+(state.i===n-1?'Finish test ✓':'Next →')+'</button></div></div>';
+  if(firstOfSection)window.scrollTo(0,0);}
 function choose(k){state.answers[state.i]=state.qs[state.i].choices[k];test();}
+function chooseMatch(k,v){const it=state.qs[state.i];const a=state.answers[state.i]||(state.answers[state.i]=new Array(it.pairs.length).fill(''));a[k]=v;test();}
 function prevQ(){if(state.i>0){state.i--;test();}}
-function nextQ(){if(state.answers[state.i]===undefined)return;if(state.i<state.qs.length-1){state.i++;test();}else finish();}
+function nextQ(){const it=state.qs[state.i];if(!answered(it,state.answers[state.i]))return;if(state.i<state.qs.length-1){state.i++;test();}else finish();}
 
 function finish(){
-  const d=load();
-  const missed=[];let score=0;
-  state.qs.forEach((q,i)=>{if(state.answers[i]===q.answer)score++;else missed.push({word:q.word,type:q.type,you:state.answers[i],ans:q.answer,text:q.text});});
-  if(state.kind==='full'){d.version=state.version;missed.forEach(m=>d.miss[m.word]=(d.miss[m.word]||0)+1);}
-  else{state.qs.forEach((q,i)=>{if(state.answers[i]===q.answer&&d.miss[q.word]){/* keep count as history; cleared only when a full test gets it right */}});}
-  // a correct answer on a full test clears that word's "to fix" flag
-  if(state.kind==='full'){state.qs.forEach((q,i)=>{if(state.answers[i]===q.answer)d.miss[q.word]=0;});}
-  const rec={kind:state.kind,version:state.version,score,total:state.qs.length,missed,date:new Date().toLocaleDateString()+' '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})};
-  d.tests.push(rec);save(d);
-  state={screen:'results',rec,d};render();
-}
+  const d=load();const missed=[];let score=0;
+  state.qs.forEach((it,i)=>{const a=state.answers[i];
+    if(it.kind==='match'){it.pairs.forEach((p,k)=>{if(a[k]===p.word)score++;else missed.push({word:p.word,type:'match',you:a[k]||'—',ans:p.word,text:'Part II · Definitions: <i>'+esc(p.def)+'</i>'});});}
+    else{if(a===it.answer)score++;else missed.push({word:it.word,type:it.type,you:a,ans:it.answer,text:(it.section?it.label.replace(' · ',' · ')+': ':'')+it.text});}});
+  const total=totalOf(state.qs);
+  if(state.kind==='full'){d.version=state.version;const hit=new Set(missed.map(m=>m.word));W.forEach(w=>{if(hit.has(w.w))d.miss[w.w]=(d.miss[w.w]||0)+1;else d.miss[w.w]=0;});}
+  const rec={kind:state.kind,version:state.version,score,total,missed,date:new Date().toLocaleDateString()+' '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+  d.tests.push(rec);save(d);state={screen:'results',rec,d};render();}
 
 function results(){
-  const r=state.rec;const pct=Math.round(100*r.score/r.total);
+  const r=state.rec;const pct=Math.round(100*r.score/r.total);const nMissed=new Set(r.missed.map(m=>m.word)).size;
   let banner,actions;
-  if(r.score===r.total&&r.kind==='full'){banner='<div class="banner ok">🏆 100% on Version '+r.version+' — first try! '+student+' has mastered '+unitName()+'.</div>';actions='<button class="btn" onclick="startFull()">Take another version for practice</button><button class="btn ghost" onclick="goHome()">Home</button>';}
+  if(r.score===r.total&&r.kind==='full'){banner='<div class="banner ok">🏆 100% on Version '+r.version+' — first try! '+student+' has mastered '+esc(unitName())+'.</div>';actions='<button class="btn" onclick="startFull()">Take another version for practice</button><button class="btn ghost" onclick="goHome()">Home</button>';}
   else if(r.score===r.total){banner='<div class="banner ok">✅ Clean retest! Now take Version '+(state.d.version+1)+' — the goal is 100% on the first try.</div>';actions='<button class="btn" onclick="startFull()">Start Version '+(state.d.version+1)+' full test</button><button class="btn ghost" onclick="goHome()">Home</button>';}
-  else{banner='<div class="banner '+(pct>=80?'warn':'bad')+'">'+(r.kind==='full'?'Version '+r.version:'Retest')+': '+r.score+'/'+r.total+'. Review the '+r.missed.length+' below, then retest just those.</div>';actions='<button class="btn" onclick="startRetest()">Retest the '+r.missed.length+' I missed</button><button class="btn secondary" onclick="startFull()">New full test instead</button><button class="btn ghost" onclick="goHome()">Home</button>';}
+  else{banner='<div class="banner '+(pct>=80?'warn':'bad')+'">'+(r.kind==='full'?'Version '+r.version:'Retest')+': '+r.score+'/'+r.total+'. Review the '+nMissed+' word'+(nMissed>1?'s':'')+' below, then retest just those.</div>';actions='<button class="btn" onclick="startRetest()">Retest the '+nMissed+' I missed</button><button class="btn secondary" onclick="startFull()">New full test instead</button><button class="btn ghost" onclick="goHome()">Home</button>';}
   app.innerHTML='<div class="card" style="text-align:center"><div class="muted">'+(r.kind==='full'?'Version '+r.version:'Retest')+'</div><div class="score">'+pct+'%</div><div class="muted">'+r.score+' of '+r.total+' correct</div>'+banner+'<div>'+actions+'</div></div>'+
-    (r.missed.length?'<div class="card"><h3>Review what you missed</h3>'+r.missed.map(m=>'<div class="miss"><div class="q">'+m.text+'<br><span class="you">You said: '+cap(m.you)+'</span> &nbsp;·&nbsp; <span class="ans">Answer: '+cap(m.ans)+'</span></div>'+wordCard(wordByName(m.word))+'</div>').join('')+'</div>':'');
-  window.scrollTo(0,0);
-}
+    (r.missed.length?'<div class="card"><h3>Review what you missed</h3>'+r.missed.map(m=>'<div class="miss"><div class="q">'+m.text+'<br><span class="you">You said: '+esc(cap(String(m.you)))+'</span> &nbsp;·&nbsp; <span class="ans">Answer: '+esc(cap(m.ans))+'</span></div>'+(wordByName(m.word)?wordCard(wordByName(m.word)):'')+'</div>').join('')+'</div>':'');
+  window.scrollTo(0,0);}
 
 /* ---------- admin: add / replace a unit (needs the Worker's admin key) ---------- */
 function admin(){
   let key='';try{key=localStorage.getItem('vocab_admin_key')||'';}catch(e){}
-  app.innerHTML='<div class="card"><h2>Add or update a unit</h2><p class="muted">Paste a unit as JSON: <code>{"unit":8,"name":"Unit 8","words":[{"w":"...","pos":"adj.","def":"...","syn":["..."],"ant":["..."],"ctx":["... ___ ...","..."]}]}</code>. Saving replaces that unit for every device.</p>'+
+  app.innerHTML='<div class="card"><h2>Add or update a unit</h2><p class="muted">Paste a unit as JSON: <code>{"unit":8,"name":"Unit 8","words":[{"w":"...","pos":"adj.","def":"...","syn":["..."],"ant":["..."],"phr":"a ... phrase","ctx":["... ___ ..."]}],"passages":[{"title":"...","paras":["... **word** ..."]}]}</code>. Saving replaces that unit for every device.</p>'+
     '<p><input class="key" id="adminKey" type="password" placeholder="Admin key" value="'+key.replace(/"/g,'&quot;')+'"></p>'+
-    '<textarea class="json" id="unitJson" placeholder="Unit JSON">'+(state.prefill?JSON.stringify(UNITS[UNIT],null,1).replace(/</g,'&lt;'):'')+'</textarea>'+
-    '<p><button class="btn" onclick="saveUnit()">Save unit</button><button class="btn secondary" onclick="state.prefill=true;admin()">Load '+unitName()+' for editing</button><button class="btn ghost" onclick="location.hash=\'\';goHome()">Back</button></p><div id="adminMsg"></div></div>';
-}
+    '<textarea class="json" id="unitJson" placeholder="Unit JSON">'+(state.prefill?esc(JSON.stringify(UNITS[UNIT],null,1)):'')+'</textarea>'+
+    '<p><button class="btn" onclick="saveUnit()">Save unit</button><button class="btn secondary" onclick="state.prefill=true;admin()">Load '+esc(unitName())+' for editing</button><button class="btn ghost" onclick="location.hash=\'\';goHome()">Back</button></p><div id="adminMsg"></div></div>';}
 async function saveUnit(){
   const key=document.getElementById('adminKey').value.trim();const txt=document.getElementById('unitJson').value;const msg=document.getElementById('adminMsg');
-  let u;try{u=JSON.parse(txt);}catch(e){msg.innerHTML='<div class="banner bad">That is not valid JSON: '+e.message+'</div>';return;}
+  let u;try{u=JSON.parse(txt);}catch(e){msg.innerHTML='<div class="banner bad">That is not valid JSON: '+esc(e.message)+'</div>';return;}
   if(!u.unit||!Array.isArray(u.words)||!u.words.length){msg.innerHTML='<div class="banner bad">Needs "unit" (number) and a non-empty "words" list.</div>';return;}
-  const bad=u.words.find(w=>!w.w||!w.def||!Array.isArray(w.syn)||!Array.isArray(w.ctx)||!w.ctx.length||!w.ctx.every(c=>c.includes('___')));
-  if(bad){msg.innerHTML='<div class="banner bad">Word "'+(bad.w||'?')+'" is missing w/def/syn or a ctx sentence with ___.</div>';return;}
-  u.words.forEach(w=>{w.ant=w.ant||[];w.pos=w.pos||'';});u.name=u.name||('Unit '+u.unit);
+  const bad=u.words.find(w=>!w.w||!w.def||!Array.isArray(w.syn)||!w.syn.length);
+  if(bad){msg.innerHTML='<div class="banner bad">Word "'+esc(bad.w||'?')+'" is missing w, def or syn.</div>';return;}
+  u.words.forEach(w=>{w.ant=w.ant||[];w.pos=w.pos||'';w.ctx=w.ctx||[];});u.name=u.name||('Unit '+u.unit);u.passages=u.passages||[];
   try{const r=await fetch(SYNC_URL+'/d/units/u'+u.unit,{method:'PUT',headers:{'Content-Type':'application/json','X-Admin-Key':key},body:JSON.stringify(u)});
     if(!r.ok){msg.innerHTML='<div class="banner bad">Server said '+r.status+(r.status===403?' — wrong admin key':'')+'</div>';return;}
     try{localStorage.setItem('vocab_admin_key',key);}catch(e){}
-    UNITS[u.unit]=u;msg.innerHTML='<div class="banner ok">Saved '+u.name+' ('+u.words.length+' words).</div>';renderStudents();
-  }catch(e){msg.innerHTML='<div class="banner bad">Could not reach the sync server.</div>';}
-}
+    UNITS[u.unit]=u;if(u.unit===UNIT)W=u.words;msg.innerHTML='<div class="banner ok">Saved '+esc(u.name)+' ('+u.words.length+' words, '+u.passages.length+' passages).</div>';renderStudents();
+  }catch(e){msg.innerHTML='<div class="banner bad">Could not reach the sync server.</div>';}}
+
 function render(){renderStudents();({home,test,results,admin})[state.screen]();}
 if(location.hash==='#admin')state={screen:'admin'};
 window.addEventListener('hashchange',()=>{if(location.hash==='#admin'){state={screen:'admin'};render();}});

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocab Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--muted:#6b7280;--line:#e5e7eb;--accent:#4f46e5;--accent2:#4338ca;--ok:#16a34a;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--warn:#d97706;--warnbg:#fef3c7;--r:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+  header h1{font-size:18px;margin:0;font-weight:800}
+  .students{display:flex;gap:6px;align-items:center}
+  #unitSel{font:inherit;font-weight:700;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;margin-right:6px}
+  .students button{border:2px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+  .students button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+  .units{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .units button{font:inherit;font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
+  .units button.cur{border-color:var(--accent);color:var(--accent)}
+  .units button.done{background:var(--okbg);border-color:#86efac;color:#166534}
+  textarea.json{width:100%;min-height:220px;font:13px/1.4 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:10px}
+  input.key{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;width:100%}
+  main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px}
+  h2{margin:0 0 10px;font-size:22px}
+  h3{margin:0 0 8px;font-size:16px}
+  p{margin:6px 0}
+  .muted{color:var(--muted)}
+  .btn{display:inline-block;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:800;font-size:16px;padding:12px 20px;border-radius:12px;cursor:pointer;margin:6px 6px 0 0}
+  .btn:hover{background:var(--accent2)}
+  .btn.secondary{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+  .btn.ghost{background:transparent;color:var(--muted);border:2px solid var(--line)}
+  .btn.big{font-size:18px;padding:16px 26px;width:100%;text-align:center;margin-right:0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+  .stat{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:26px}
+  .stat small{color:var(--muted)}
+  .progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0 16px}
+  .progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
+  .qtype{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent);background:#eef2ff;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .instr{font-size:14px;color:var(--muted);font-style:italic;margin:0 0 10px}
+  .question{font-size:20px;font-weight:700;margin:6px 0 16px}
+  .question b{color:var(--accent)}
+  .blank{display:inline-block;min-width:110px;border-bottom:2px solid var(--ink);vertical-align:bottom}
+  .choices{display:grid;gap:10px}
+  .choice{display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:14px 16px;font:inherit;font-size:17px;text-align:left;cursor:pointer}
+  .choice:hover{border-color:#c7d2fe}
+  .choice.sel{border-color:var(--accent);background:#eef2ff}
+  .choice .k{width:28px;height:28px;border-radius:50%;background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+  .choice.sel .k{background:var(--accent);color:#fff}
+  .passage{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;margin:0 0 16px;font-size:16px;line-height:1.55}
+  .passage h4{margin:0 0 8px;font-size:17px;text-align:center}
+  .passage p{margin:8px 0}
+  .passage .pn{color:var(--muted);font-weight:800;font-size:12px;margin-right:6px;vertical-align:super}
+  .passage b{font-weight:800}
+  .passage summary{cursor:pointer;font-weight:800;list-style:none}
+  .match{display:grid;gap:10px}
+  .match .row{display:grid;grid-template-columns:1fr 170px;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+  .match .row.sel{border-color:var(--accent);background:#eef2ff}
+  .match select{font:inherit;font-weight:700;padding:8px;border-radius:8px;border:2px solid var(--line);background:#fff}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+  .score{font-size:56px;font-weight:800;line-height:1}
+  .banner{border-radius:12px;padding:14px 16px;font-weight:700;margin:10px 0}
+  .banner.ok{background:var(--okbg);color:#166534}.banner.warn{background:var(--warnbg);color:#92400e}.banner.bad{background:var(--badbg);color:#991b1b}
+  .word{border-left:4px solid var(--accent);padding:10px 14px;background:var(--bg);border-radius:0 10px 10px 0;margin:10px 0}
+  .word .w{font-size:19px;font-weight:800}
+  .word .pos{color:var(--muted);font-style:italic;font-weight:600;margin-left:6px;font-size:14px}
+  .word .row{font-size:15px;margin-top:3px}
+  .word .row b{color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.4px;margin-right:4px}
+  .miss .q{font-size:15px;margin:4px 0 6px}
+  .miss .q .you{color:var(--bad);font-weight:700}.miss .q .ans{color:var(--ok);font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+  .grid .word{margin:0}
+  .hist{width:100%;border-collapse:collapse;font-size:14px}
+  .hist td,.hist th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800}
+  .pill.ok{background:var(--okbg);color:#166534}.pill.bad{background:var(--badbg);color:#991b1b}.pill.warn{background:var(--warnbg);color:#92400e}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{background:var(--badbg);color:#991b1b;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+  .parts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+  .parts div{background:var(--bg);border-radius:8px;padding:8px;font-size:12px;text-align:center}
+  .parts b{display:block;font-size:14px}
+  @media(max-width:480px){.question{font-size:18px}.choice{font-size:16px;padding:12px}.match .row{grid-template-columns:1fr}.parts{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Vocab Lab</h1>
+  <div class="students" id="students"></div>
+</header>
+<main id="app"></main>
+
+<script>
+/* Unit data shape (one doc per unit in KV; Unit 7 is baked in as an offline fallback):
+   {unit, name, words:[{w,pos,def,syn[],ant[],phr,ctx[]}], passages:[{title,paras:["... **word** ..."]}]}
+   phr = short phrase using the word ("a surly reply"), used for the Synonyms/Antonyms parts.
+   passages = original reading passages with unit words in **bold**, used for Part I. */
+const BUILTIN_UNITS = /*__BUILTIN_UNITS__*/;
+
+const STUDENTS = ["Avi","Raya"];
+let UNITS = Object.assign({}, BUILTIN_UNITS);
+let UNIT = 7;
+try{const u=+localStorage.getItem('vocab_unit');if(u&&UNITS[u])UNIT=u;}catch(e){}
+let W = UNITS[UNIT].words;
+function unitName(){return UNITS[UNIT].name||('Unit '+UNIT);}
+function setUnit(n){n=+n;if(!UNITS[n])return;UNIT=n;W=UNITS[n].words;try{localStorage.setItem('vocab_unit',n);}catch(e){}state={screen:'home'};render();}
+function unitList(){return Object.keys(UNITS).map(Number).sort((a,b)=>a-b);}
+function isMastered(n){try{const d=JSON.parse(localStorage.getItem('vocab_u'+n+'_'+student));return !!(d&&d.tests.some(t=>t.kind==='full'&&t.score===t.total));}catch(e){return false;}}
+
+/* ---------- storage + sync ---------- */
+let student = STUDENTS[0];
+try{const s=localStorage.getItem('vocab_student'); if(s&&STUDENTS.includes(s)) student=s;}catch(e){}
+function key(){return 'vocab_u'+UNIT+'_'+student;}
+function load(){try{return JSON.parse(localStorage.getItem(key()))||{tests:[],miss:{},version:0};}catch(e){return {tests:[],miss:{},version:0};}}
+function save(d){d.updatedAt=Date.now();try{localStorage.setItem(key(),JSON.stringify(d));}catch(e){}pushProgress(student,d);}
+
+const SYNC_URL="https://vocab-sync.mrnarang.workers.dev";
+let SYNC={state:'local',err:null};
+function docId(s){return s+'_u'+UNIT;}
+async function pushProgress(s,d){if(!SYNC_URL)return;try{const r=await fetch(SYNC_URL+'/d/progress/'+docId(s),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),cache:'no-store'});
+  if(r.status===409){const j=await r.json();if(j.current){try{localStorage.setItem('vocab_u'+UNIT+'_'+s,JSON.stringify(j.current));}catch(e){}}}
+  SYNC.state=r.ok||r.status===409?'synced':'error';}catch(e){SYNC.state='error';SYNC.err=String(e);}}
+async function pullProgress(){if(!SYNC_URL)return false;let changed=false;
+  try{const r=await fetch(SYNC_URL+'/c/progress',{cache:'no-store'});if(!r.ok)throw new Error(r.status);const rows=await r.json();
+    for(const row of rows){const m=/^(.+)_u(\d+)$/.exec(row.id);if(!m||!STUDENTS.includes(m[1]))continue;
+      const k='vocab_u'+m[2]+'_'+m[1];let loc=null;try{loc=JSON.parse(localStorage.getItem(k));}catch(e){}
+      if(!loc||(row.data.updatedAt||0)>(loc.updatedAt||0)){try{localStorage.setItem(k,JSON.stringify(row.data));}catch(e){}changed=true;}
+      else if((loc.updatedAt||0)>(row.data.updatedAt||0))pushProgress(m[1],loc);}
+    for(const s of STUDENTS){if(rows.some(x=>x.id===docId(s)))continue;let loc=null;try{loc=JSON.parse(localStorage.getItem('vocab_u'+UNIT+'_'+s));}catch(e){}if(loc&&loc.tests&&loc.tests.length)pushProgress(s,loc);}
+    SYNC.state='synced';}catch(e){SYNC.state='error';SYNC.err=String(e);}
+  return changed;}
+async function loadUnits(){if(!SYNC_URL)return false;try{const r=await fetch(SYNC_URL+'/c/units',{cache:'no-store'});if(!r.ok)return false;const rows=await r.json();let n=0;
+  for(const row of rows){const u=row.data;if(u&&u.unit&&Array.isArray(u.words)&&u.words.length){UNITS[u.unit]=u;n++;}}
+  if(UNITS[UNIT])W=UNITS[UNIT].words;return n>0;}catch(e){return false;}}
+(async()=>{const u=await loadUnits();const p=await pullProgress();if((u||p)&&state.screen==='home')render();
+  document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&state.screen==='home'&&await pullProgress())render();});})();
+
+/* ---------- helpers ---------- */
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function wordByName(n){return W.find(x=>x.w===n);}
+function boldWord(text,w){return text.replace(new RegExp('\\b('+w+')\\b','i'),'<b>$1</b>');}
+function phrase(w){return w.phr||w.w;}
+
+/* ---------- distractors ---------- */
+function distractorTerms(word,count){
+  const banned=new Set([...word.syn,...word.ant,word.w].map(s=>s.toLowerCase()));
+  const pool=[];W.forEach(o=>{if(o===word)return;[...o.syn,...o.ant].forEach(t=>{if(!banned.has(t.toLowerCase()))pool.push(t);});});
+  const out=[],seen=new Set();for(const t of shuffle(pool)){const k=t.toLowerCase();if(seen.has(k))continue;seen.add(k);out.push(t);if(out.length===count)break;}return out;}
+function otherWords(word,count){return shuffle(W.filter(x=>x!==word)).slice(0,count).map(x=>x.w);}
+function otherDefs(word,count){return shuffle(W.filter(x=>x!==word)).slice(0,count).map(x=>x.def);}
+
+/* ---------- single questions (retests + fallback) ---------- */
+function typesFor(word){const t=['def','rdef','syn','ctx'];if(word.ant.length)t.push('ant');return t;}
+function makeQ(word,type){
+  let q={kind:'mc',word:word.w,type};
+  if(type==='def'){q.label='Definition';q.text='Which word means: <b>'+esc(word.def)+'</b>?';q.answer=word.w;q.choices=shuffle([word.w,...otherWords(word,3)]);}
+  else if(type==='rdef'){q.label='Meaning';q.text='What does <b>'+word.w+'</b> mean?';q.answer=word.def;q.choices=shuffle([word.def,...otherDefs(word,3)]);}
+  else if(type==='syn'){const a=rnd(word.syn);q.label='Synonym';q.instr='Choose the item that means the same as the boldface word.';q.text=boldWord(esc(phrase(word)),word.w);q.answer=a;q.choices=shuffle([a,...distractorTerms(word,3)]);}
+  else if(type==='ant'){const a=rnd(word.ant);q.label='Antonym';q.instr='Choose the item that means the opposite of the boldface word.';q.text=boldWord(esc(phrase(word)),word.w);q.answer=a;q.choices=shuffle([a,...distractorTerms(word,3)]);}
+  else {const s=rnd(word.ctx);q.label='Vocabulary in context';q.text='Choose the word that best completes the sentence:<br><span style="font-weight:600">'+esc(s).replace('___','<span class="blank"></span>')+'</span>';q.answer=word.w;q.choices=shuffle([word.w,...otherWords(word,3)]);}
+  return q;}
+
+/* ---------- the full test, in the format of the real unit test ----------
+   Part I   Vocabulary in Context: a passage with unit words in bold; meaning/opposite "as used in paragraph N"
+   Part II  Definitions: match 4 phrases to 4 boldface words
+   Part III Synonyms: short phrase, pick the item that means the same
+   Part IV  Antonyms: short phrase, pick the item that means the opposite
+   Every word in the unit appears exactly once across the four parts. */
+function buildFullTest(){
+  const unit=UNITS[UNIT];const items=[];
+  let used=new Set();
+  if(unit.passages&&unit.passages.length){
+    const pg=rnd(unit.passages);
+    const paras=pg.paras.map(p=>esc(p).replace(/\*\*(\w+)\*\*/g,'<b>$1</b>'));
+    const pw=[];pg.paras.forEach((p,i)=>{for(const m of p.matchAll(/\*\*(\w+)\*\*/g)){const w=wordByName(m[1]);if(w&&!pw.some(x=>x.w===w))pw.push({w,para:i+1});}});
+    pw.forEach(({w,para})=>{used.add(w.w);
+      const opp=w.ant.length&&Math.random()<0.35;const a=opp?rnd(w.ant):rnd(w.syn);
+      items.push({kind:'mc',section:'I',label:'Part I · Vocabulary in Context',passage:{title:pg.title,paras},word:w.w,type:opp?'pant':'pmean',
+        text:(opp?'Which word means the <u>opposite</u> of <b>'+w.w+'</b> as it is used in paragraph '+para+'?':'What is the meaning of <b>'+w.w+'</b> as it is used in paragraph '+para+'?'),
+        answer:a,choices:shuffle([a,...distractorTerms(w,3)])});});
+  }
+  let rest=shuffle(W.filter(w=>!used.has(w.w)));
+  // Part IV first so antonym-capable words are reserved for it
+  const antW=[];for(const w of rest){if(w.ant.length&&antW.length<4)antW.push(w);}
+  rest=rest.filter(w=>!antW.includes(w));
+  const matchW=rest.slice(0,4);rest=rest.slice(4);
+  const synW=rest;
+  if(matchW.length)items.push({kind:'match',section:'II',label:'Part II · Definitions',instr:'Match each phrase to the boldface word it defines.',
+    pairs:shuffle(matchW.map(w=>({def:w.def,word:w.w}))),options:shuffle(matchW.map(w=>w.w))});
+  synW.forEach(w=>{const a=rnd(w.syn);items.push({kind:'mc',section:'III',label:'Part III · Synonyms',instr:'Choose the item that means the same as the boldface word.',word:w.w,type:'syn',text:boldWord(esc(phrase(w)),w.w),answer:a,choices:shuffle([a,...distractorTerms(w,3)])});});
+  antW.forEach(w=>{const a=rnd(w.ant);items.push({kind:'mc',section:'IV',label:'Part IV · Antonyms',instr:'Choose the item that means the opposite of the boldface word.',word:w.w,type:'ant',text:boldWord(esc(phrase(w)),w.w),answer:a,choices:shuffle([a,...distractorTerms(w,3)])});});
+  return items;}
+function buildRetest(missed){
+  const seen=new Set();const ws=missed.filter(m=>{if(seen.has(m.word))return false;seen.add(m.word);return true;});
+  return shuffle(ws).map(m=>{const w=wordByName(m.word);if(!w)return null;const base={pmean:'syn',pant:'ant',match:'def'}[m.type]||m.type;const opts=typesFor(w).filter(t=>t!==base);return makeQ(w,rnd(opts.length?opts:typesFor(w)));}).filter(Boolean);}
+const countOf=it=>it.kind==='match'?it.pairs.length:1;
+const totalOf=qs=>qs.reduce((n,it)=>n+countOf(it),0);
+
+/* ---------- state + screens ---------- */
+let state={screen:'home'};
+const app=document.getElementById('app');
+function renderStudents(){
+  document.getElementById('students').innerHTML='<select id="unitSel" onchange="setUnit(this.value)">'+unitList().map(n=>'<option value="'+n+'" '+(n===UNIT?'selected':'')+'>'+esc(UNITS[n].name||'Unit '+n)+'</option>').join('')+'</select>'+STUDENTS.map(s=>'<button class="'+(s===student?'on':'')+'" onclick="setStudent(\''+s+'\')">'+s+'</button>').join('');}
+function setStudent(s){student=s;try{localStorage.setItem('vocab_student',s);}catch(e){}state={screen:'home'};render();}
+function goHome(){state={screen:'home'};render();}
+
+function wordCard(w){
+  return '<div class="word"><div><span class="w">'+esc(w.w)+'</span><span class="pos">('+esc(w.pos)+')</span></div>'+
+    '<div class="row"><b>Means</b>'+esc(w.def)+'</div>'+
+    '<div class="row"><b>Synonyms</b>'+esc(w.syn.join(', '))+'</div>'+
+    (w.ant.length?'<div class="row"><b>Antonyms</b>'+esc(w.ant.join(', '))+'</div>':'')+
+    (w.ctx&&w.ctx.length?'<div class="row"><b>Example</b>'+esc(w.ctx[0]).replace('___','<b style="color:var(--accent);font-size:15px;text-transform:none;letter-spacing:0">'+esc(w.w)+'</b>')+'</div>':'')+'</div>';}
+
+function home(){
+  const d=load();const full=d.tests.filter(t=>t.kind==='full');const masteredNow=full.some(t=>t.score===t.total);const last=d.tests[d.tests.length-1];
+  const missedWords=Object.entries(d.miss).filter(([w,c])=>c>0).sort((a,b)=>b[1]-a[1]);
+  const hasPassages=!!(UNITS[UNIT].passages&&UNITS[UNIT].passages.length);
+  let next='';
+  if(last&&last.kind==='full'&&last.score<last.total){next='<div class="banner warn">Last full test: '+last.score+'/'+last.total+'. Retest the '+(last.total-last.score)+' missed first, then take Version '+(d.version+1)+'.</div><button class="btn big" onclick="startRetest()">Retest my missed words ('+new Set(last.missed.map(m=>m.word)).size+')</button><button class="btn secondary big" onclick="startFull()">Skip to Version '+(d.version+1)+' full test</button>';}
+  else if(last&&last.kind==='retest'&&last.score<last.total){next='<div class="banner warn">Still missed '+(last.total-last.score)+' on the retest. Go again until it\'s clean.</div><button class="btn big" onclick="startRetest()">Retest again ('+new Set(last.missed.map(m=>m.word)).size+')</button><button class="btn secondary big" onclick="startFull()">Take Version '+(d.version+1)+' full test</button>';}
+  else if(last&&last.kind==='retest'){next='<div class="banner ok">Retest was clean! Now the real check: Version '+(d.version+1)+', aiming for 100% first try.</div><button class="btn big" onclick="startFull()">Start Version '+(d.version+1)+' full test</button>';}
+  else if(masteredNow){next='<div class="banner ok">🏆 '+student+' scored 100% on a full test. '+esc(unitName())+' is mastered! Take another version anytime to stay sharp.</div><button class="btn big" onclick="startFull()">Take Version '+(d.version+1)+' (practice)</button>';}
+  else next='<button class="btn big" onclick="startFull()">Start Version '+(d.version+1)+' full test ('+W.length+' questions)</button>';
+  app.innerHTML='<div class="card"><h2>Hi '+student+'! <span class="muted" style="font-size:16px;font-weight:600">— '+esc(unitName())+'</span></h2>'+
+    '<p class="muted">Goal: score <b>100% on a full test on the first try</b>. Each version is laid out like the real unit test:</p>'+
+    (hasPassages?'<div class="parts"><div><b>Part I</b>Vocabulary in Context<br>reading passage · 5 Qs</div><div><b>Part II</b>Definitions<br>match 4 words</div><div><b>Part III</b>Synonyms<br>7 Qs</div><div><b>Part IV</b>Antonyms<br>4 Qs</div></div>':'')+
+    next+'<button class="btn ghost" onclick="study()">📖 Study all '+W.length+' words</button><div class="muted" style="font-size:12px;margin-top:10px">'+(SYNC.state==='synced'?'☁️ Progress synced across devices':SYNC.state==='error'?'⚠️ Offline — progress saved on this device only':'Saving on this device')+'</div></div>'+
+    '<div class="card"><h3>Units</h3><div class="units">'+unitList().map(n=>'<button class="'+(n===UNIT?'cur ':'')+(isMastered(n)?'done':'')+'" onclick="setUnit('+n+')">'+esc(UNITS[n].name||'Unit '+n)+(isMastered(n)?' ✓':'')+'</button>').join('')+'</div></div>'+
+    '<div class="card"><h3>Progress</h3><div class="stats"><div class="stat"><b>'+full.length+'</b><small>full tests</small></div><div class="stat"><b>'+(full.length?Math.max(...full.map(t=>Math.round(100*t.score/t.total)))+'%':'—')+'</b><small>best score</small></div><div class="stat"><b>'+missedWords.length+'</b><small>words to fix</small></div></div>'+
+    (missedWords.length?'<p class="muted" style="margin-top:12px">Words missed (most to least):</p><div class="chips">'+missedWords.map(([w,c])=>'<span class="chip">'+esc(w)+' ×'+c+'</span>').join('')+'</div>':'')+
+    (d.tests.length?'<h3 style="margin-top:16px">History</h3><table class="hist"><tr><th>Test</th><th>Score</th><th>Missed</th></tr>'+d.tests.slice().reverse().map(t=>'<tr><td>'+(t.kind==='full'?'Version '+t.version:'Retest')+'<br><small class="muted">'+t.date+'</small></td><td><span class="pill '+(t.score===t.total?'ok':(t.score/t.total>=.8?'warn':'bad'))+'">'+t.score+'/'+t.total+'</span></td><td><small>'+esc([...new Set(t.missed.map(m=>m.word))].join(', ')||'—')+'</small></td></tr>').join('')+'</table>':'')+
+    (d.tests.length?'<p style="margin-top:12px"><button class="btn ghost" onclick="resetStudent()">Reset '+student+'\'s '+esc(unitName())+' progress</button></p>':'')+'</div>';
+  window.scrollTo(0,0);}
+function resetStudent(){if(state.confirmReset){save({tests:[],miss:{},version:0});state={screen:'home'};render();}else{state.confirmReset=true;alertBox('Tap "Reset" again to confirm clearing '+student+'\'s history for this unit.');}}
+function alertBox(msg){const b=document.createElement('div');b.className='banner warn';b.textContent=msg;app.prepend(b);setTimeout(()=>b.remove(),3000);}
+
+function study(){
+  const u=UNITS[UNIT];
+  app.innerHTML='<div class="card"><h2>'+esc(unitName())+' — all '+W.length+' words</h2><p class="muted">Read each card out loud: word, meaning, synonyms, antonyms.</p><div class="grid">'+W.map(wordCard).join('')+'</div>'+
+    (u.passages&&u.passages.length?'<h3 style="margin-top:18px">Reading passages</h3><p class="muted">One of these appears in Part I of each test. Read them once; the bold words are from this unit.</p>'+u.passages.map(p=>passageHtml({title:p.title,paras:p.paras.map(x=>esc(x).replace(/\*\*(\w+)\*\*/g,'<b>$1</b>'))},true)).join(''):'')+
+    '<p style="margin-top:14px"><button class="btn" onclick="startFull()">I\'m ready — start the test</button><button class="btn ghost" onclick="goHome()">Back</button></p></div>';
+  window.scrollTo(0,0);}
+function passageHtml(p,open){return '<details class="passage" '+(open?'open':'')+'><summary>📖 '+esc(p.title)+' <span class="muted" style="font-weight:600;font-size:13px">(tap to show / hide)</span></summary>'+p.paras.map((t,i)=>'<p><span class="pn">'+(i+1)+'</span>'+t+'</p>').join('')+'</details>';}
+
+function startFull(){const d=load();state={screen:'test',kind:'full',version:d.version+1,qs:buildFullTest(),i:0,answers:[]};render();}
+function startRetest(){const d=load();const last=d.tests[d.tests.length-1];if(!last||!last.missed.length){startFull();return;}const qs=buildRetest(last.missed);if(!qs.length){startFull();return;}state={screen:'test',kind:'retest',version:d.version,qs,i:0,answers:[]};render();}
+
+function answered(it,a){if(it.kind==='match')return !!a&&it.pairs.every((p,k)=>a[k]);return a!==undefined;}
+function test(){
+  const it=state.qs[state.i];const n=state.qs.length;const a=state.answers[state.i];
+  const done=state.qs.slice(0,state.i).reduce((s,q)=>s+countOf(q),0);const tot=totalOf(state.qs);
+  const firstOfSection=state.i===0||state.qs[state.i-1].section!==it.section;
+  let body='';
+  if(it.kind==='match'){
+    body='<div class="match">'+it.pairs.map((p,k)=>'<div class="row '+(a&&a[k]?'sel':'')+'"><div>'+(k+1)+'. '+esc(p.def)+'</div><select onchange="chooseMatch('+k+',this.value)"><option value="">— choose —</option>'+it.options.map(o=>'<option value="'+esc(o)+'" '+(a&&a[k]===o?'selected':'')+'>'+esc(o)+'</option>').join('')+'</select></div>').join('')+'</div>';
+  } else {
+    body='<div class="choices">'+it.choices.map((c,k)=>'<button class="choice '+(a===c?'sel':'')+'" onclick="choose('+k+')"><span class="k">'+'abcd'[k]+'</span><span>'+esc(cap(c))+'</span></button>').join('')+'</div>';
+  }
+  app.innerHTML='<div class="card"><div class="muted" style="display:flex;justify-content:space-between"><span>'+(state.kind==='full'?'Version '+state.version+' — full test':'Retest of missed words')+'</span><span>'+(done+1)+(it.kind==='match'?'–'+(done+countOf(it)):'')+' / '+tot+'</span></div><div class="progress"><i style="width:'+(100*done/tot)+'%"></i></div>'+
+    '<span class="qtype">'+esc(it.label)+'</span>'+(it.instr?'<p class="instr">'+esc(it.instr)+'</p>':'')+
+    (it.passage?passageHtml(it.passage,firstOfSection):'')+
+    (it.text?'<div class="question">'+it.text+'</div>':'')+body+
+    '<div class="nav"><button class="btn ghost" onclick="prevQ()" '+(state.i===0?'disabled style="opacity:.4"':'')+'>← Back</button><button class="btn" onclick="nextQ()" '+(answered(it,a)?'':'disabled style="opacity:.4"')+'>'+(state.i===n-1?'Finish test ✓':'Next →')+'</button></div></div>';
+  if(firstOfSection)window.scrollTo(0,0);}
+function choose(k){state.answers[state.i]=state.qs[state.i].choices[k];test();}
+function chooseMatch(k,v){const it=state.qs[state.i];const a=state.answers[state.i]||(state.answers[state.i]=new Array(it.pairs.length).fill(''));a[k]=v;test();}
+function prevQ(){if(state.i>0){state.i--;test();}}
+function nextQ(){const it=state.qs[state.i];if(!answered(it,state.answers[state.i]))return;if(state.i<state.qs.length-1){state.i++;test();}else finish();}
+
+function finish(){
+  const d=load();const missed=[];let score=0;
+  state.qs.forEach((it,i)=>{const a=state.answers[i];
+    if(it.kind==='match'){it.pairs.forEach((p,k)=>{if(a[k]===p.word)score++;else missed.push({word:p.word,type:'match',you:a[k]||'—',ans:p.word,text:'Part II · Definitions: <i>'+esc(p.def)+'</i>'});});}
+    else{if(a===it.answer)score++;else missed.push({word:it.word,type:it.type,you:a,ans:it.answer,text:(it.section?it.label.replace(' · ',' · ')+': ':'')+it.text});}});
+  const total=totalOf(state.qs);
+  if(state.kind==='full'){d.version=state.version;const hit=new Set(missed.map(m=>m.word));W.forEach(w=>{if(hit.has(w.w))d.miss[w.w]=(d.miss[w.w]||0)+1;else d.miss[w.w]=0;});}
+  const rec={kind:state.kind,version:state.version,score,total,missed,date:new Date().toLocaleDateString()+' '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+  d.tests.push(rec);save(d);state={screen:'results',rec,d};render();}
+
+function results(){
+  const r=state.rec;const pct=Math.round(100*r.score/r.total);const nMissed=new Set(r.missed.map(m=>m.word)).size;
+  let banner,actions;
+  if(r.score===r.total&&r.kind==='full'){banner='<div class="banner ok">🏆 100% on Version '+r.version+' — first try! '+student+' has mastered '+esc(unitName())+'.</div>';actions='<button class="btn" onclick="startFull()">Take another version for practice</button><button class="btn ghost" onclick="goHome()">Home</button>';}
+  else if(r.score===r.total){banner='<div class="banner ok">✅ Clean retest! Now take Version '+(state.d.version+1)+' — the goal is 100% on the first try.</div>';actions='<button class="btn" onclick="startFull()">Start Version '+(state.d.version+1)+' full test</button><button class="btn ghost" onclick="goHome()">Home</button>';}
+  else{banner='<div class="banner '+(pct>=80?'warn':'bad')+'">'+(r.kind==='full'?'Version '+r.version:'Retest')+': '+r.score+'/'+r.total+'. Review the '+nMissed+' word'+(nMissed>1?'s':'')+' below, then retest just those.</div>';actions='<button class="btn" onclick="startRetest()">Retest the '+nMissed+' I missed</button><button class="btn secondary" onclick="startFull()">New full test instead</button><button class="btn ghost" onclick="goHome()">Home</button>';}
+  app.innerHTML='<div class="card" style="text-align:center"><div class="muted">'+(r.kind==='full'?'Version '+r.version:'Retest')+'</div><div class="score">'+pct+'%</div><div class="muted">'+r.score+' of '+r.total+' correct</div>'+banner+'<div>'+actions+'</div></div>'+
+    (r.missed.length?'<div class="card"><h3>Review what you missed</h3>'+r.missed.map(m=>'<div class="miss"><div class="q">'+m.text+'<br><span class="you">You said: '+esc(cap(String(m.you)))+'</span> &nbsp;·&nbsp; <span class="ans">Answer: '+esc(cap(m.ans))+'</span></div>'+(wordByName(m.word)?wordCard(wordByName(m.word)):'')+'</div>').join('')+'</div>':'');
+  window.scrollTo(0,0);}
+
+/* ---------- admin: add / replace a unit (needs the Worker's admin key) ---------- */
+function admin(){
+  let key='';try{key=localStorage.getItem('vocab_admin_key')||'';}catch(e){}
+  app.innerHTML='<div class="card"><h2>Add or update a unit</h2><p class="muted">Paste a unit as JSON: <code>{"unit":8,"name":"Unit 8","words":[{"w":"...","pos":"adj.","def":"...","syn":["..."],"ant":["..."],"phr":"a ... phrase","ctx":["... ___ ..."]}],"passages":[{"title":"...","paras":["... **word** ..."]}]}</code>. Saving replaces that unit for every device.</p>'+
+    '<p><input class="key" id="adminKey" type="password" placeholder="Admin key" value="'+key.replace(/"/g,'&quot;')+'"></p>'+
+    '<textarea class="json" id="unitJson" placeholder="Unit JSON">'+(state.prefill?esc(JSON.stringify(UNITS[UNIT],null,1)):'')+'</textarea>'+
+    '<p><button class="btn" onclick="saveUnit()">Save unit</button><button class="btn secondary" onclick="state.prefill=true;admin()">Load '+esc(unitName())+' for editing</button><button class="btn ghost" onclick="location.hash=\'\';goHome()">Back</button></p><div id="adminMsg"></div></div>';}
+async function saveUnit(){
+  const key=document.getElementById('adminKey').value.trim();const txt=document.getElementById('unitJson').value;const msg=document.getElementById('adminMsg');
+  let u;try{u=JSON.parse(txt);}catch(e){msg.innerHTML='<div class="banner bad">That is not valid JSON: '+esc(e.message)+'</div>';return;}
+  if(!u.unit||!Array.isArray(u.words)||!u.words.length){msg.innerHTML='<div class="banner bad">Needs "unit" (number) and a non-empty "words" list.</div>';return;}
+  const bad=u.words.find(w=>!w.w||!w.def||!Array.isArray(w.syn)||!w.syn.length);
+  if(bad){msg.innerHTML='<div class="banner bad">Word "'+esc(bad.w||'?')+'" is missing w, def or syn.</div>';return;}
+  u.words.forEach(w=>{w.ant=w.ant||[];w.pos=w.pos||'';w.ctx=w.ctx||[];});u.name=u.name||('Unit '+u.unit);u.passages=u.passages||[];
+  try{const r=await fetch(SYNC_URL+'/d/units/u'+u.unit,{method:'PUT',headers:{'Content-Type':'application/json','X-Admin-Key':key},body:JSON.stringify(u)});
+    if(!r.ok){msg.innerHTML='<div class="banner bad">Server said '+r.status+(r.status===403?' — wrong admin key':'')+'</div>';return;}
+    try{localStorage.setItem('vocab_admin_key',key);}catch(e){}
+    UNITS[u.unit]=u;if(u.unit===UNIT)W=u.words;msg.innerHTML='<div class="banner ok">Saved '+esc(u.name)+' ('+u.words.length+' words, '+u.passages.length+' passages).</div>';renderStudents();
+  }catch(e){msg.innerHTML='<div class="banner bad">Could not reach the sync server.</div>';}}
+
+function render(){renderStudents();({home,test,results,admin})[state.screen]();}
+if(location.hash==='#admin')state={screen:'admin'};
+window.addEventListener('hashchange',()=>{if(location.hash==='#admin'){state={screen:'admin'};render();}});
+render();
+</script>
+</body>
+</html>
