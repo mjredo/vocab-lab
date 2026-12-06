@@ -5,57 +5,58 @@
   {
    "w": "annex",
    "pos": "v./n.",
-   "def": "(v.) to add or attach; to take possession of; (n.) an addition to a building",
+   "def": "(v.) to add to, attach; to incorporate; (n.) an attachment or addition",
    "syn": [
-    "add",
-    "attach",
+    "join",
     "acquire",
-    "take over"
+    "procure"
    ],
-   "ant": [
-    "detach",
-    "give up"
-   ],
+   "ant": [],
    "phr": "annex the territory",
    "ctx": [
     "The city voted to ___ the small village next to it.",
     "The school built an ___ to hold the new science labs."
+   ],
+   "psyn": [
+    "acquire",
+    "take over"
    ]
   },
   {
    "w": "cleave",
    "pos": "v.",
-   "def": "to split or cut apart; to cling to",
+   "def": "to cut or split open; to cling to",
    "syn": [
-    "split",
-    "chop",
-    "cut apart",
-    "divide"
+    "sever",
+    "halve",
+    "adhere",
+    "clasp"
    ],
-   "ant": [
-    "join",
-    "unite"
-   ],
+   "ant": [],
    "phr": "cleave the log",
    "ctx": [
     "The butcher used a heavy knife to ___ the bone.",
     "Lightning can ___ a tree right down the middle."
+   ],
+   "psyn": [
+    "halve",
+    "split"
    ]
   },
   {
    "w": "cordial",
    "pos": "adj./n.",
-   "def": "(adj.) warm and friendly, sincere; (n.) a fruit-flavored drink",
+   "def": "(adj.) in a friendly manner, hearty; cheery; (n.) a liqueur",
    "syn": [
-    "friendly",
+    "hospitable",
+    "affable",
     "warm",
-    "gracious",
-    "hearty"
+    "convivial"
    ],
    "ant": [
-    "cold",
+    "gruff",
     "unfriendly",
-    "hostile"
+    "unsociable"
    ],
    "phr": "a cordial welcome",
    "ctx": [
@@ -66,12 +67,11 @@
   {
    "w": "cornerstone",
    "pos": "n.",
-   "def": "the starting point or foundation; a basic principle",
+   "def": "the starting point of a building; a fundamental principle or element",
    "syn": [
-    "foundation",
-    "basis",
-    "keystone",
-    "bedrock"
+    "base",
+    "underpinning",
+    "support"
    ],
    "ant": [],
    "phr": "the cornerstone of democracy",
@@ -83,17 +83,15 @@
   {
    "w": "debacle",
    "pos": "n.",
-   "def": "a complete failure, disaster",
+   "def": "an overwhelming defeat, rout; a complete collapse or failure",
    "syn": [
     "disaster",
-    "fiasco",
-    "catastrophe",
-    "flop"
+    "calamity"
    ],
    "ant": [
     "success",
-    "triumph",
-    "victory"
+    "victory",
+    "coup"
    ],
    "phr": "the opening-night debacle",
    "ctx": [
@@ -106,15 +104,13 @@
    "pos": "v.",
    "def": "to make weak or lifeless",
    "syn": [
-    "weaken",
-    "exhaust",
-    "drain",
-    "sap"
+    "sap",
+    "enervate"
    ],
    "ant": [
-    "energize",
-    "invigorate",
-    "revitalize"
+    "enliven",
+    "stimulate",
+    "excite"
    ],
    "phr": "devitalize the team",
    "ctx": [
@@ -125,16 +121,15 @@
   {
    "w": "embroil",
    "pos": "v.",
-   "def": "to involve in conflict or difficulties; to throw into confusion",
+   "def": "to involve in a conflict or difficulty; to throw into confusion",
    "syn": [
     "entangle",
-    "involve",
-    "mix up",
-    "drag into"
+    "ensnarl"
    ],
    "ant": [
-    "extricate",
-    "disentangle"
+    "disentangle",
+    "separate",
+    "disconnect"
    ],
    "phr": "embroil the class in a fight",
    "ctx": [
@@ -145,17 +140,15 @@
   {
    "w": "exonerate",
    "pos": "v.",
-   "def": "to free from blame",
+   "def": "to clear from a charge or accusation",
    "syn": [
-    "clear",
+    "absolve",
     "acquit",
-    "pardon",
-    "absolve"
+    "vindicate"
    ],
    "ant": [
-    "blame",
-    "convict",
-    "accuse"
+    "incriminate",
+    "inculpate"
    ],
    "phr": "exonerate the suspect",
    "ctx": [
@@ -166,17 +159,17 @@
   {
    "w": "glib",
    "pos": "adj.",
-   "def": "ready and smooth but insincere or shallow",
+   "def": "ready and fluent in speech; thoughtless, insincere",
    "syn": [
-    "slick",
-    "smooth-talking",
     "superficial",
-    "shallow"
+    "pat",
+    "oily",
+    "unctuous"
    ],
    "ant": [
-    "sincere",
-    "thoughtful",
-    "earnest"
+    "halting",
+    "tongue-tied",
+    "speechless"
    ],
    "phr": "a glib salesman",
    "ctx": [
@@ -187,77 +180,74 @@
   {
    "w": "haphazard",
    "pos": "adj.",
-   "def": "by chance, unplanned, random",
+   "def": "by chance, not planned; lacking order",
    "syn": [
     "random",
-    "careless",
-    "disorganized",
-    "aimless"
+    "slapdash"
    ],
    "ant": [
-    "planned",
-    "organized",
-    "systematic"
+    "deliberate",
+    "purposeful",
+    "orderly"
    ],
    "phr": "a haphazard pile",
-   "avoid": [
-    "ad-lib",
-    "invent",
-    "make do",
-    "wing it",
-    "plan",
-    "rehearse",
-    "prepare"
-   ],
    "ctx": [
     "Books were stacked in a ___ way all over the floor.",
     "His ___ study habits led to poor grades."
+   ],
+   "avoid": [
+    "ad-lib",
+    "play it by ear",
+    "wing it",
+    "extemporize",
+    "plan",
+    "rehearse"
    ]
   },
   {
    "w": "improvise",
    "pos": "v.",
-   "def": "to make up on the spot",
+   "def": "to compose or perform without preparation; to construct from available materials",
    "syn": [
     "ad-lib",
-    "invent",
-    "make do",
-    "wing it"
+    "play it by ear",
+    "wing it",
+    "extemporize"
    ],
    "ant": [
     "plan",
-    "rehearse",
-    "prepare"
+    "rehearse"
    ],
    "phr": "improvise a song",
-   "avoid": [
-    "random",
-    "careless",
-    "disorganized",
-    "aimless",
-    "planned",
-    "organized",
-    "systematic"
-   ],
    "ctx": [
     "When the lights went out, we had to ___ with flashlights.",
     "Jazz musicians often ___ solos during a performance."
+   ],
+   "avoid": [
+    "random",
+    "slapdash",
+    "deliberate",
+    "purposeful",
+    "orderly"
    ]
   },
   {
    "w": "incite",
    "pos": "v.",
-   "def": "to stir up, provoke",
+   "def": "to rouse, stir up, urge on",
    "syn": [
+    "spur",
+    "kindle",
     "provoke",
-    "stir up",
-    "arouse",
+    "instigate",
     "prompt"
    ],
    "ant": [
-    "calm",
-    "discourage",
-    "deter"
+    "check",
+    "curb",
+    "impede",
+    "restrain",
+    "smother"
    ],
    "phr": "incite a riot",
    "ctx": [
@@ -268,16 +258,15 @@
   {
    "w": "influx",
    "pos": "n.",
-   "def": "a flowing in",
+   "def": "a coming in, inflow",
    "syn": [
-    "inflow",
-    "inrush",
-    "flood",
-    "arrival"
+    "inpouring",
+    "inrush"
    ],
    "ant": [
+    "outpouring",
     "exodus",
-    "outflow"
+    "departure"
    ],
    "phr": "an influx of tourists",
    "ctx": [
@@ -288,16 +277,17 @@
   {
    "w": "pallor",
    "pos": "n.",
-   "def": "lack of color, paleness",
+   "def": "an extreme or unnatural paleness",
    "syn": [
-    "paleness",
-    "whiteness",
-    "wanness"
+    "wanness",
+    "lividness",
+    "bloodlessness"
    ],
    "ant": [
+    "flush",
+    "blush",
     "rosiness",
-    "ruddiness",
-    "flush"
+    "bloom"
    ],
    "phr": "a sickly pallor",
    "ctx": [
@@ -308,12 +298,11 @@
   {
    "w": "pedigree",
    "pos": "n.",
-   "def": "a line of ancestors; a record of ancestry",
+   "def": "a list of ancestors, family tree; the history or origins of something",
    "syn": [
-    "ancestry",
     "lineage",
-    "family tree",
-    "background"
+    "ancestry",
+    "genealogy"
    ],
    "ant": [],
    "phr": "a dog with a fine pedigree",
@@ -325,17 +314,15 @@
   {
    "w": "precipitous",
    "pos": "adj.",
-   "def": "extremely steep; hasty",
+   "def": "very steep",
    "syn": [
-    "steep",
-    "sheer",
     "abrupt",
-    "perpendicular"
+    "sharp"
    ],
    "ant": [
-    "gradual",
-    "gentle",
-    "slow"
+    "shallow",
+    "graded",
+    "incremental"
    ],
    "phr": "a precipitous cliff",
    "ctx": [
@@ -346,17 +333,18 @@
   {
    "w": "profuse",
    "pos": "adj.",
-   "def": "plentiful, abundant; generous",
+   "def": "very abundant; given or flowing freely",
    "syn": [
-    "abundant",
-    "plentiful",
+    "extravagant",
     "lavish",
-    "generous"
+    "bounteous",
+    "plenteous"
    ],
    "ant": [
+    "sparse",
     "scanty",
     "meager",
-    "skimpy"
+    "insufficient"
    ],
    "phr": "profuse apologies",
    "ctx": [
@@ -367,17 +355,15 @@
   {
    "w": "reconcile",
    "pos": "v.",
-   "def": "to restore to friendship; to settle; to make agree",
+   "def": "to restore to friendship; to settle; to resign (oneself)",
    "syn": [
-    "reunite",
-    "make peace",
-    "settle",
-    "resolve"
+    "conciliate",
+    "mend fences"
    ],
    "ant": [
-    "estrange",
+    "antagonize",
     "alienate",
-    "antagonize"
+    "drive a wedge between"
    ],
    "phr": "reconcile the two friends",
    "ctx": [
@@ -388,38 +374,44 @@
   {
    "w": "shackle",
    "pos": "v./n.",
-   "def": "(v.) to put in chains; to keep from acting freely; (n.) a chain",
+   "def": "(v.) to put into chains; (n., usually pl.) a chain, fetter",
    "syn": [
-    "chain",
-    "restrain",
-    "hamper",
-    "fetter"
+    "manacle",
+    "enslave",
+    "handcuffs",
+    "bonds",
+    "irons"
    ],
    "ant": [
     "free",
-    "release",
+    "unfetter",
+    "emancipate",
     "liberate"
    ],
    "phr": "shackle the prisoner",
    "ctx": [
     "Fear of failure can ___ a person's creativity.",
     "The pirates would ___ their captives in the ship's hold."
+   ],
+   "psyn": [
+    "manacle",
+    "enslave"
    ]
   },
   {
    "w": "threadbare",
    "pos": "adj.",
-   "def": "worn out; shabby; overused",
+   "def": "shabby, old and worn",
    "syn": [
-    "worn",
-    "shabby",
+    "frayed",
+    "seedy",
     "ragged",
-    "frayed"
+    "shopworn"
    ],
    "ant": [
-    "new",
-    "fresh",
-    "brand-new"
+    "luxurious",
+    "costly",
+    "sumptuous"
    ],
    "phr": "a threadbare coat",
    "ctx": [
@@ -541,5 +533,6 @@
     }
    ]
   }
- ]
+ ],
+ "source": "Definitions, synonyms and antonyms from the Sadlier Level D book (Unit 14 pages 176-178); sentences and passages original"
 }
