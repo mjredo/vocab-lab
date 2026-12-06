@@ -7,61 +7,69 @@
    "pos": "v.",
    "def": "to lower in esteem, degrade; to humble",
    "syn": [
-    "degrade",
+    "lower",
     "humiliate",
-    "belittle",
-    "humble"
+    "prostrate",
+    "demean"
    ],
    "ant": [
     "elevate",
-    "honor",
+    "ennoble",
     "exalt"
    ],
    "phr": "abase himself before the king",
    "ctx": [
     "The bully tried to ___ the new student in front of everyone.",
     "The knight would not ___ himself by begging for mercy."
+   ],
+   "psyn": [
+    "humiliate",
+    "demean",
+    "lower"
    ]
   },
   {
    "w": "actuate",
    "pos": "v.",
-   "def": "to put into motion or action; to move to action",
+   "def": "to move to action; to impel",
    "syn": [
-    "activate",
-    "trigger",
-    "motivate",
-    "prompt"
+    "incite",
+    "instigate"
    ],
-   "ant": [
-    "stop",
-    "halt",
-    "shut off"
-   ],
+   "ant": [],
    "phr": "actuate the alarm",
    "ctx": [
     "Pressing this lever will ___ the water pump.",
     "Kindness, not money, seemed to ___ her generous act."
+   ],
+   "psyn": [
+    "incite",
+    "prompt"
    ]
   },
   {
    "w": "avert",
    "pos": "v.",
-   "def": "to turn away; to prevent, avoid",
+   "def": "to turn aside, turn away; to prevent, avoid",
    "syn": [
-    "prevent",
-    "avoid",
-    "ward off",
-    "turn aside"
+    "stop",
+    "deflect",
+    "ward off"
    ],
    "ant": [
     "invite",
-    "bring on"
+    "induce",
+    "provoke"
    ],
    "phr": "avert a disaster",
    "ctx": [
     "Quick thinking by the pilot helped ___ a crash.",
     "Please ___ your eyes during the scary part."
+   ],
+   "psyn": [
+    "ward off",
+    "prevent",
+    "stop"
    ]
   },
   {
@@ -69,15 +77,18 @@
    "pos": "adj.",
    "def": "rude, unrefined; clumsy",
    "syn": [
-    "rude",
+    "vulgar",
     "crude",
+    "uncouth",
     "ill-mannered",
-    "uncouth"
+    "gauche"
    ],
    "ant": [
-    "polite",
-    "refined",
-    "courteous"
+    "suave",
+    "urbane",
+    "polished",
+    "courtly",
+    "well-bred"
    ],
    "phr": "boorish manners",
    "ctx": [
@@ -88,55 +99,71 @@
   {
    "w": "brunt",
    "pos": "n.",
-   "def": "the main force or shock of a blow; the heaviest burden",
+   "def": "the main impact, force, or burden",
    "syn": [
-    "impact",
-    "force",
-    "shock",
-    "burden"
+    "blow",
+    "shock"
    ],
-   "ant": [],
+   "ant": [
+    "aftershock",
+    "aftermath",
+    "repercussion"
+   ],
    "phr": "bore the brunt of the storm",
    "ctx": [
     "The coastal towns took the ___ of the hurricane.",
     "As team captain, she bore the ___ of the criticism."
-   ]
+   ],
+   "psyn": [
+    "blow",
+    "main impact"
+   ],
+   "pant": []
   },
   {
    "w": "combatant",
    "pos": "n./adj.",
-   "def": "(n.) one who takes part in a fight; (adj.) fighting, ready to fight",
+   "def": "(n.) a fighter; (adj.) engaged in fighting",
    "syn": [
-    "fighter",
     "soldier",
+    "disputant",
     "warrior",
-    "contestant"
+    "hostile",
+    "battling"
    ],
    "ant": [
     "civilian",
-    "bystander",
-    "peacemaker"
+    "peaceful",
+    "neutral"
    ],
    "phr": "a fierce combatant",
    "ctx": [
     "Each ___ in the match bowed before the first round.",
     "The treaty protected both ___ nations' prisoners."
+   ],
+   "psyn": [
+    "soldier",
+    "warrior",
+    "fighter"
+   ],
+   "pant": [
+    "civilian"
    ]
   },
   {
    "w": "dormant",
    "pos": "adj.",
-   "def": "inactive, as if asleep",
+   "def": "inactive; in a state of suspension; sleeping",
    "syn": [
-    "inactive",
-    "sleeping",
     "resting",
-    "idle"
+    "still",
+    "quiescent"
    ],
    "ant": [
-    "active",
     "awake",
-    "lively"
+    "active",
+    "lively",
+    "productive"
    ],
    "phr": "a dormant volcano",
    "ctx": [
@@ -147,35 +174,43 @@
   {
    "w": "dubious",
    "pos": "adj.",
-   "def": "doubtful, uncertain; questionable",
+   "def": "causing uncertainty or suspicion; in a doubtful or uncertain state of mind, hesitant",
    "syn": [
-    "doubtful",
     "questionable",
-    "uncertain",
-    "suspicious"
+    "suspect",
+    "unsettled",
+    "undecided"
    ],
    "ant": [
     "certain",
-    "trustworthy",
+    "positive",
+    "indubitable",
     "reliable"
    ],
    "phr": "a dubious claim",
    "ctx": [
     "I was ___ about the website's promise of free money.",
     "The player made a ___ excuse for missing practice."
+   ],
+   "psyn": [
+    "questionable",
+    "suspect"
    ]
   },
   {
    "w": "harangue",
    "pos": "n./v.",
-   "def": "(n.) a loud, long speech, often scolding; (v.) to deliver such a speech",
+   "def": "(v.) to deliver a loud, ranting speech; (n.) a loud speech",
    "syn": [
     "rant",
     "lecture",
-    "tirade",
-    "scolding"
+    "diatribe"
    ],
-   "ant": [],
+   "ant": [
+    "whisper",
+    "murmur",
+    "undertone"
+   ],
    "phr": "a long harangue",
    "ctx": [
     "The coach's halftime ___ could be heard in the parking lot.",
@@ -185,18 +220,13 @@
   {
    "w": "harry",
    "pos": "v.",
-   "def": "to make raids or attacks; to harass, torment",
+   "def": "to make a destructive raid on; to torment, harass",
    "syn": [
-    "harass",
-    "pester",
-    "badger",
-    "raid"
+    "hound",
+    "pillage",
+    "ravage"
    ],
-   "ant": [
-    "aid",
-    "help",
-    "comfort"
-   ],
+   "ant": [],
    "phr": "harry the enemy",
    "ctx": [
     "Mosquitoes ___ campers all summer long.",
@@ -206,15 +236,16 @@
   {
    "w": "impenitent",
    "pos": "adj.",
-   "def": "not feeling sorry, without regret",
+   "def": "not feeling remorse or sorrow for errors or offenses",
    "syn": [
+    "remorseless",
     "unrepentant",
-    "unashamed",
-    "remorseless"
+    "incorrigible"
    ],
    "ant": [
-    "sorry",
-    "regretful",
+    "ashamed",
+    "remorseful",
+    "contrite",
     "apologetic"
    ],
    "phr": "an impenitent thief",
@@ -226,17 +257,13 @@
   {
    "w": "knave",
    "pos": "n.",
-   "def": "a dishonest person, villain; the jack in playing cards",
+   "def": "a tricky, unprincipled, or deceitful fellow",
    "syn": [
     "rascal",
     "rogue",
-    "scoundrel",
-    "villain"
+    "miscreant"
    ],
-   "ant": [
-    "hero",
-    "saint"
-   ],
+   "ant": [],
    "phr": "a sneaky knave",
    "ctx": [
     "The ___ tricked the old woman out of her savings.",
@@ -246,52 +273,65 @@
   {
    "w": "legion",
    "pos": "n./adj.",
-   "def": "(n.) a large army; a great number; (adj.) many, numerous",
+   "def": "(n.) a large military force; any large group or number; (adj.) many, numerous",
    "syn": [
     "multitude",
     "host",
-    "army",
-    "horde"
+    "throng",
+    "division",
+    "regiment"
    ],
    "ant": [
-    "handful",
-    "few"
+    "squad",
+    "platoon",
+    "few",
+    "sparse"
    ],
    "phr": "a legion of fans",
    "ctx": [
     "The singer has a ___ of loyal fans.",
     "A Roman ___ had thousands of soldiers."
-   ]
+   ],
+   "psyn": [
+    "multitude",
+    "host",
+    "throng"
+   ],
+   "pant": []
   },
   {
    "w": "liberality",
    "pos": "n.",
-   "def": "generosity; broad-mindedness",
+   "def": "generosity, generous act; breadth of mind or outlook",
    "syn": [
-    "generosity",
-    "charity",
-    "open-mindedness",
-    "bigheartedness"
+    "magnanimity",
+    "broad-mindedness"
    ],
    "ant": [
     "stinginess",
-    "selfishness",
+    "miserliness",
     "narrow-mindedness"
    ],
    "phr": "the liberality of the donors",
    "ctx": [
     "Thanks to the ___ of local businesses, the park was rebuilt.",
     "Her ___ toward people with different views impressed everyone."
+   ],
+   "psyn": [
+    "magnanimity",
+    "generosity"
+   ],
+   "pant": [
+    "stinginess",
+    "miserliness"
    ]
   },
   {
    "w": "plaintiff",
    "pos": "n.",
-   "def": "one who brings a lawsuit",
+   "def": "one who begins a lawsuit",
    "syn": [
-    "accuser",
-    "complainant",
-    "petitioner"
+    "complainant"
    ],
    "ant": [
     "defendant"
@@ -305,53 +345,58 @@
   {
    "w": "probe",
    "pos": "v./n.",
-   "def": "(v.) to investigate, examine thoroughly; (n.) an investigation; a device used to explore",
+   "def": "(v.) to examine, investigate thoroughly; (n.) an investigation; a device used to explore or examine",
    "syn": [
-    "investigate",
-    "examine",
     "explore",
-    "look into"
+    "inquiry",
+    "detector"
    ],
    "ant": [
-    "ignore",
-    "overlook"
+    "hide",
+    "cover-up",
+    "whitewash"
    ],
    "phr": "probe the mystery",
    "ctx": [
     "Detectives will ___ the cause of the fire.",
     "NASA sent a ___ to study the planet Jupiter."
-   ]
+   ],
+   "psyn": [
+    "explore",
+    "examine",
+    "investigate"
+   ],
+   "pant": []
   },
   {
-   "w": "protracted",
-   "pos": "adj.",
-   "def": "drawn out, prolonged",
+   "w": "protract",
+   "pos": "v.",
+   "def": "to draw out or lengthen in space or time",
    "syn": [
-    "prolonged",
-    "lengthy",
-    "drawn-out",
-    "extended"
+    "elongate",
+    "spin out"
    ],
    "ant": [
-    "brief",
-    "short",
-    "abbreviated"
+    "contract",
+    "compress",
+    "concentrate"
    ],
-   "phr": "a protracted argument",
+   "phr": "protract the meeting",
    "ctx": [
-    "After a ___ discussion, we finally picked a restaurant.",
-    "The ___ drought dried up the lake."
+    "The lawyer tried to ___ the trial with endless questions.",
+    "Please don't ___ your goodbyes; the bus is waiting."
    ]
   },
   {
    "w": "quarry",
    "pos": "n./v.",
-   "def": "(n.) an animal hunted; an open pit for stone; (v.) to dig out",
+   "def": "(v.) to cut or take from (or as if from) a quarry; (n.) a place from which stone is taken; something that is hunted or pursued",
    "syn": [
     "prey",
-    "target",
+    "game",
     "victim",
-    "game"
+    "excavation",
+    "mine"
    ],
    "ant": [
     "hunter",
@@ -361,22 +406,27 @@
    "ctx": [
     "The hawk circled above its ___ in the field.",
     "Workers ___ marble from the side of the mountain."
+   ],
+   "psyn": [
+    "prey",
+    "victim",
+    "game"
    ]
   },
   {
    "w": "spurn",
    "pos": "v.",
-   "def": "to refuse, reject scornfully",
+   "def": "to refuse with scorn, disdain",
    "syn": [
-    "reject",
-    "refuse",
-    "scorn",
-    "snub"
+    "turn down",
+    "decline",
+    "snub",
+    "repudiate"
    ],
    "ant": [
     "accept",
     "welcome",
-    "embrace"
+    "greet"
    ],
    "phr": "spurn the offer",
    "ctx": [
@@ -387,12 +437,12 @@
   {
    "w": "subterfuge",
    "pos": "n.",
-   "def": "a trick to hide something or escape",
+   "def": "an excuse or trick for escaping or hiding something",
    "syn": [
-    "trick",
-    "ruse",
+    "dodge",
+    "blind",
     "deception",
-    "scheme"
+    "artifice"
    ],
    "ant": [],
    "phr": "a clever subterfuge",
@@ -407,7 +457,7 @@
    "title": "The Mountain Wakes",
    "paras": [
     "For three hundred years, the volcano near the village had been **dormant**, and most people had forgotten it was a volcano at all.",
-    "When small earthquakes began, scientists arrived to **probe** the mountain with sensors and cameras. After a **protracted** debate, the town council agreed to evacuate, hoping to **avert** a tragedy.",
+    "When small earthquakes began, scientists arrived to **probe** the mountain with sensors and cameras. A few council members tried to **protract** the debate about leaving, but in the end the town agreed to evacuate, hoping to **avert** a tragedy.",
     "The eruption came two weeks later. The eastern farms took the **brunt** of the ash and lava, but because everyone had left, no one was hurt."
    ],
    "qs": [
@@ -515,5 +565,6 @@
     }
    ]
   }
- ]
+ ],
+ "source": "Definitions, synonyms and antonyms from the Sadlier Level D book (Unit 15 pages 186-188); sentences and passages original"
 }
