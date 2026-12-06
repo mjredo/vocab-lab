@@ -94,6 +94,7 @@
 <script>
 /* Unit data shape (one doc per unit in KV; Unit 7 is baked in as an offline fallback):
    {unit, name, words:[{w,pos,def,syn[],ant[],phr,ctx[]}], passages:[{title,paras:["... **word** or **shown form|word** ..."],qs:[{q,a,wrong:[3]}]}]}
+   psyn/pant = synonyms/antonyms for the sense used in the passage (Part I), when it differs from the book's full lists.
    avoid = terms never to use as distractors for this word (near-synonyms from other unit words).
    qs = reading-comprehension questions about the passage (asked in Part I after the vocabulary questions).
    phr = short phrase using the word ("a surly reply"), used for the Synonyms/Antonyms parts.
@@ -152,7 +153,7 @@ function boldWord(text,w){const r=new RegExp('\\b('+w+')\\b','i');if(r.test(text
 
 /* ---------- distractors ---------- */
 function distractorTerms(word,count){
-  const banned=new Set([...word.syn,...word.ant,...(word.avoid||[]),word.w].map(s=>s.toLowerCase()));
+  const banned=new Set([...word.syn,...word.ant,...(word.psyn||[]),...(word.pant||[]),...(word.avoid||[]),word.w].map(s=>s.toLowerCase()));
   const pool=[];W.forEach(o=>{if(o===word)return;[...o.syn,...o.ant].forEach(t=>{if(!banned.has(t.toLowerCase()))pool.push(t);});});
   const out=[],seen=new Set();for(const t of shuffle(pool)){const k=t.toLowerCase();if(seen.has(k))continue;seen.add(k);out.push(t);if(out.length===count)break;}return out;}
 function otherWords(word,count){return shuffle(W.filter(x=>x!==word)).slice(0,count).map(x=>x.w);}
@@ -183,7 +184,7 @@ function buildFullTest(){
     const paras=pg.paras.map(boldHtml);
     const pw=[];pg.paras.forEach((p,i)=>{for(const m of p.matchAll(BOLD)){const w=wordByName((m[2]||m[1]).toLowerCase());if(w&&!pw.some(x=>x.w===w))pw.push({w,shown:m[1],para:i+1});}});
     pw.forEach(({w,shown,para})=>{used.add(w.w);
-      const opp=w.ant.length&&Math.random()<0.35;const a=opp?rnd(w.ant):rnd(w.syn);
+      const pa=w.pant||w.ant,ps=w.psyn||w.syn;const opp=pa.length&&Math.random()<0.35;const a=opp?rnd(pa):rnd(ps);
       items.push({kind:'mc',section:'I',label:'Part I · Vocabulary in Context',passage:{title:pg.title,paras},word:w.w,type:opp?'pant':'pmean',
         text:(opp?'Which word means the <u>opposite</u> of <b>'+esc(shown)+'</b> as it is used in paragraph '+para+'?':'What is the meaning of <b>'+esc(shown)+'</b> as it is used in paragraph '+para+'?'),
         answer:a,choices:shuffle([a,...distractorTerms(w,3)])});});

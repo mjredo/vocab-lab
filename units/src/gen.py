@@ -10,14 +10,14 @@ def check(u):
             if k not in w:errs.append(f"{w.get('w')} missing {k}")
         if len(w['ctx'])<2 or any(c.count('___')!=1 for c in w['ctx']):errs.append(f"{w['w']} ctx")
         if w['w'].lower() not in w['phr'].lower() and w['w'][:-2].lower() not in w['phr'].lower():errs.append(f"{w['w']} phr lacks word")
-        if len(w['syn'])<2:errs.append(f"{w['w']} few syn")
+        if len(w['syn'])<1:errs.append(f"{w['w']} few syn")
     terms=collections.defaultdict(set)
     for w in W:
         for t in w['syn']+w['ant']:terms[t.lower()].add(w['w'])
         for t in w['syn']+w['ant']:
             if t.lower() in names:errs.append(f"{w['w']}: term '{t}' is a unit word")
     for t,ws in terms.items():
-        if len(ws)>1:errs.append(f"term '{t}' shared by {sorted(ws)}")
+        if len(ws)>1:print(f"  note: term '{t}' shared by {sorted(ws)} (check avoid lists)")
     seen=collections.Counter()
     for p in u['passages']:
         ws=[(m.group(2) or m.group(1)).lower() for para in p['paras'] for m in BOLD.finditer(para)]

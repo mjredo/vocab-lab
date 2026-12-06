@@ -5,113 +5,116 @@
   {
    "w": "assurance",
    "pos": "n.",
-   "def": "a pledge or guarantee; certainty, freedom from doubt; self-confidence",
+   "def": "a pledge; freedom from doubt, self-confidence",
    "syn": [
-    "guarantee",
-    "pledge",
-    "certainty",
-    "self-confidence"
+    "promise",
+    "sureness",
+    "poise",
+    "self-possession"
    ],
    "ant": [
-    "doubt",
     "uncertainty",
-    "timidity"
+    "doubt",
+    "insecurity"
    ],
    "phr": "gave her assurance",
    "ctx": [
     "The mechanic gave us his ___ that the car would be ready by Friday.",
     "She stepped onto the stage with the calm ___ of a seasoned performer."
+   ],
+   "psyn": [
+    "promise",
+    "pledge"
    ]
   },
   {
    "w": "asylum",
    "pos": "n.",
-   "def": "a place of safety, shelter; protection; an institution for the care of children, the elderly, or the sick",
+   "def": "an institution for the care of children, elderly people, etc.; a place of safety",
    "syn": [
-    "refuge",
-    "sanctuary",
-    "haven",
-    "shelter"
+    "sanatorium",
+    "sanctuary"
    ],
    "ant": [],
    "phr": "sought asylum in the embassy",
    "ctx": [
     "Fleeing the war, the family asked for political ___ in a neighboring country.",
     "During the storm, the old barn offered ___ to the frightened horses."
+   ],
+   "psyn": [
+    "sanctuary",
+    "refuge"
    ]
   },
   {
    "w": "console",
    "pos": "v./n.",
-   "def": "(v.) to comfort; (n.) a cabinet; a control panel",
+   "def": "(v.) to comfort; (n.) the keyboard of an organ; a control panel for an electrical or mechanical device",
    "syn": [
-    "comfort",
-    "cheer",
-    "soothe",
-    "reassure"
+    "solace",
+    "alleviate"
    ],
    "ant": [
-    "upset",
     "distress",
-    "trouble"
+    "aggravate",
+    "bother",
+    "vex",
+    "torment"
    ],
    "phr": "console the losing team",
    "ctx": [
     "Grandpa tried to ___ me after my hamster ran away.",
     "No words could ___ the fans after the heartbreaking loss."
+   ],
+   "psyn": [
+    "solace",
+    "comfort"
    ]
   },
   {
    "w": "dilate",
    "pos": "v.",
-   "def": "to make or become larger or wider",
+   "def": "to make or become larger or wider; to expand upon",
    "syn": [
-    "widen",
     "enlarge",
     "expand",
-    "swell"
+    "prolong"
    ],
    "ant": [
-    "contract",
-    "constrict",
-    "narrow"
+    "compress",
+    "constrict"
    ],
    "phr": "pupils that dilate in the dark",
-   "avoid": [
-    "diminish",
-    "wane",
-    "increase",
-    "grow",
-    "multiply",
-    "shrink"
-   ],
    "ctx": [
     "The eye doctor used drops to ___ my pupils before the exam.",
     "Blood vessels ___ when the body needs to release heat."
+   ],
+   "psyn": [
+    "enlarge",
+    "expand"
+   ],
+   "avoid": [
+    "decrease",
+    "shrink",
+    "fade",
+    "peter out",
+    "increase",
+    "swell",
+    "proliferate"
    ]
   },
   {
    "w": "dross",
    "pos": "n.",
-   "def": "waste product, rubbish; something worthless",
+   "def": "refuse, waste products",
    "syn": [
-    "rubbish",
     "trash",
-    "junk",
-    "refuse"
+    "detritus",
+    "dregs",
+    "scum"
    ],
-   "ant": [
-    "treasure",
-    "valuables",
-    "prize"
-   ],
+   "ant": [],
    "phr": "sift out the dross",
-   "avoid": [
-    "excellent",
-    "first-rate",
-    "worthless",
-    "inferior"
-   ],
    "ctx": [
     "Most of the yard sale was ___, but we found one valuable painting.",
     "The editor cut the ___ from the essay and kept only the strongest ideas."
@@ -120,47 +123,50 @@
   {
    "w": "dwindle",
    "pos": "v.",
-   "def": "to become smaller or less, diminish",
+   "def": "to lessen, diminish",
    "syn": [
-    "diminish",
+    "decrease",
     "shrink",
-    "wane",
-    "decrease"
+    "fade",
+    "peter out"
    ],
    "ant": [
     "increase",
-    "grow",
-    "multiply"
+    "enlarge",
+    "swell",
+    "proliferate"
    ],
    "phr": "watched our supplies dwindle",
-   "avoid": [
-    "widen",
-    "enlarge",
-    "expand",
-    "swell",
-    "contract",
-    "constrict",
-    "narrow"
-   ],
    "ctx": [
     "As the hike went on, our water supply began to ___.",
     "The crowd started to ___ once the rain began."
+   ],
+   "avoid": [
+    "compress",
+    "constrict",
+    "expand",
+    "prolong",
+    "retire",
+    "shrink from",
+    "shy away",
+    "withdraw"
    ]
   },
   {
    "w": "flippant",
    "pos": "adj.",
-   "def": "not serious enough about things that deserve respect; disrespectful, rude",
+   "def": "lacking in seriousness; disrespectful, saucy",
    "syn": [
     "frivolous",
-    "disrespectful",
-    "smart-alecky",
-    "glib"
+    "impudent",
+    "impertinent",
+    "insolent"
    ],
    "ant": [
     "serious",
-    "earnest",
-    "respectful"
+    "respectful",
+    "deferential",
+    "obsequious"
    ],
    "phr": "a flippant remark",
    "ctx": [
@@ -171,62 +177,71 @@
   {
    "w": "immunity",
    "pos": "n.",
-   "def": "resistance to disease; freedom from some burden or duty",
+   "def": "resistance to disease; freedom from some charge or obligation",
    "syn": [
-    "resistance",
     "exemption",
-    "protection"
+    "resistance"
    ],
    "ant": [
-    "susceptibility",
-    "vulnerability"
+    "vulnerability",
+    "exposure"
    ],
    "phr": "immunity to the flu",
    "ctx": [
     "Having chickenpox once usually gives a person ___ to it for life.",
     "The witness was granted ___ from prosecution in exchange for testimony."
+   ],
+   "psyn": [
+    "resistance"
    ]
   },
   {
    "w": "institute",
    "pos": "v./n.",
-   "def": "(v.) to establish, set up; (n.) an organization for the promotion of learning",
+   "def": "(v.) to establish, set up; (n.) organization that promotes learning",
    "syn": [
-    "establish",
     "found",
-    "start",
-    "launch"
+    "bring about",
+    "academy"
    ],
    "ant": [
-    "abolish",
-    "end",
-    "terminate"
+    "terminate",
+    "discontinue",
+    "demolish",
+    "raze"
    ],
    "phr": "institute a new rule",
    "ctx": [
     "The principal decided to ___ a phone-free lunch policy.",
     "She hopes to study at a famous technology ___ after high school."
+   ],
+   "psyn": [
+    "found",
+    "bring about",
+    "establish"
    ]
   },
   {
    "w": "liability",
    "pos": "n.",
-   "def": "a debt, obligation; something that works to one's disadvantage",
+   "def": "a debt; something disadvantageous",
    "syn": [
-    "responsibility",
-    "debt",
-    "drawback",
-    "handicap"
+    "difficulty",
+    "impediment"
    ],
    "ant": [
-    "asset",
     "advantage",
-    "benefit"
+    "asset"
    ],
    "phr": "a liability to the team",
    "ctx": [
     "His bad temper was a real ___ during the championship game.",
     "The company listed the unpaid loan as a ___ in its report."
+   ],
+   "avoid": [
+    "benefit",
+    "profit",
+    "satisfy"
    ]
   },
   {
@@ -234,15 +249,15 @@
    "pos": "adj.",
    "def": "ridiculous, senseless",
    "syn": [
+    "nonsensical",
     "absurd",
-    "ridiculous",
-    "ludicrous",
-    "outrageous"
+    "incredible"
    ],
    "ant": [
     "sensible",
     "reasonable",
-    "logical"
+    "realistic",
+    "plausible"
    ],
    "phr": "a preposterous excuse",
    "ctx": [
@@ -253,17 +268,16 @@
   {
    "w": "pugnacious",
    "pos": "adj.",
-   "def": "quarrelsome, inclined to fight",
+   "def": "quarrelsome, fond of fighting",
    "syn": [
     "combative",
-    "belligerent",
-    "aggressive",
-    "quarrelsome"
+    "belligerent"
    ],
    "ant": [
-    "peaceable",
-    "gentle",
-    "mild"
+    "peace-loving",
+    "friendly",
+    "amicable",
+    "congenial"
    ],
    "phr": "a pugnacious bulldog",
    "ctx": [
@@ -274,55 +288,61 @@
   {
    "w": "rabid",
    "pos": "adj.",
-   "def": "having an extreme or unreasonable feeling, fanatical; infected with rabies",
+   "def": "furious, violently intense, unreasonably extreme; mad; infected with rabies",
    "syn": [
-    "fanatical",
-    "extreme",
     "zealous",
-    "raving"
+    "raving",
+    "infuriated",
+    "berserk"
    ],
    "ant": [
-    "lukewarm",
-    "indifferent",
-    "moderate"
+    "moderate",
+    "blasé",
+    "indifferent"
    ],
    "phr": "rabid sports fans",
    "ctx": [
     "My uncle is a ___ baseball fan who has never missed an opening day.",
     "The animal-control officer captured a ___ raccoon near the school."
+   ],
+   "psyn": [
+    "zealous",
+    "raving"
    ]
   },
   {
    "w": "realm",
    "pos": "n.",
-   "def": "a kingdom; an area of activity or interest",
+   "def": "a kingdom; a region or field of study",
    "syn": [
-    "kingdom",
     "domain",
-    "field",
-    "sphere"
+    "duchy",
+    "bailiwick",
+    "jurisdiction"
    ],
    "ant": [],
    "phr": "the realm of science",
    "ctx": [
     "The king rode to the far edges of his ___ to meet his subjects.",
     "Time travel is still in the ___ of science fiction."
+   ],
+   "psyn": [
+    "domain",
+    "kingdom"
    ]
   },
   {
    "w": "rejuvenate",
    "pos": "v.",
-   "def": "to make young again; to restore",
+   "def": "to make young again; to make like new",
    "syn": [
-    "refresh",
-    "revive",
-    "restore",
     "renew"
    ],
    "ant": [
-    "age",
     "wear out",
-    "weaken"
+    "exhaust",
+    "enervate",
+    "debilitate"
    ],
    "phr": "rejuvenate the old park",
    "ctx": [
@@ -333,34 +353,43 @@
   {
    "w": "remunerate",
    "pos": "v.",
-   "def": "to pay for services; to reward",
+   "def": "to reward, pay, reimburse",
    "syn": [
-    "pay",
-    "compensate",
-    "reward",
-    "reimburse"
+    "satisfy",
+    "profit",
+    "benefit"
    ],
    "ant": [],
    "phr": "remunerate the workers",
    "ctx": [
     "The company will ___ employees for any travel costs.",
     "Neighbors offered to ___ us for shoveling their driveways."
+   ],
+   "psyn": [
+    "pay",
+    "reward"
+   ],
+   "avoid": [
+    "advantage",
+    "asset",
+    "difficulty",
+    "impediment"
    ]
   },
   {
    "w": "sparse",
    "pos": "adj.",
-   "def": "thinly scattered or distributed, not dense",
+   "def": "meager, scant; scattered",
    "syn": [
     "thin",
     "scanty",
-    "meager",
-    "scarce"
+    "few and far between"
    ],
    "ant": [
-    "dense",
-    "thick",
-    "abundant"
+    "plentiful",
+    "abundant",
+    "profuse",
+    "teeming"
    ],
    "phr": "sparse desert plants",
    "ctx": [
@@ -371,68 +400,87 @@
   {
    "w": "sterling",
    "pos": "adj.",
-   "def": "of the highest quality; made of sterling silver",
+   "def": "genuine, excellent; made of silver of standard fineness",
    "syn": [
-    "excellent",
     "first-rate",
-    "admirable",
-    "genuine"
+    "outstanding",
+    "worthy",
+    "pure"
    ],
    "ant": [
-    "worthless",
-    "inferior",
-    "poor"
+    "shoddy",
+    "second-rate",
+    "sham"
    ],
    "phr": "a sterling reputation",
-   "avoid": [
-    "rubbish",
-    "trash",
-    "junk",
-    "refuse",
-    "treasure",
-    "valuables",
-    "prize"
-   ],
    "ctx": [
     "The volunteer was honored for her ___ service to the community.",
     "Grandma's ___ silver spoons are only used on holidays."
+   ],
+   "avoid": [
+    "trash",
+    "detritus",
+    "dregs",
+    "scum"
    ]
   },
   {
    "w": "venture",
    "pos": "n./v.",
-   "def": "(n.) a risky or daring undertaking; (v.) to expose to risk; to dare to say or do",
+   "def": "(n.) a risky or daring undertaking; (v.) to expose to danger; to dare",
    "syn": [
-    "undertaking",
     "gamble",
-    "risk",
-    "dare"
+    "try",
+    "chance",
+    "undertake"
    ],
-   "ant": [],
+   "ant": [
+    "withdraw",
+    "retire",
+    "shrink from",
+    "shy away"
+   ],
    "phr": "a new business venture",
    "ctx": [
     "Opening a bakery was a bold ___ for the two friends.",
     "I would not ___ outside without a coat in this blizzard."
+   ],
+   "psyn": [
+    "gamble",
+    "risky undertaking"
+   ],
+   "pant": [],
+   "avoid": [
+    "decrease",
+    "fade",
+    "peter out",
+    "shrink"
    ]
   },
   {
    "w": "warp",
    "pos": "v./n.",
-   "def": "(v.) to bend or twist out of shape; to distort; (n.) a twist; the threads running lengthwise in a fabric",
+   "def": "(v.) to twist out of shape; (n.) an abnormality",
    "syn": [
     "bend",
-    "twist",
     "distort",
-    "contort"
+    "misshape",
+    "irregularity"
    ],
    "ant": [
     "straighten",
-    "unbend"
+    "unbend",
+    "rectify"
    ],
    "phr": "warp the wooden boards",
    "ctx": [
     "Leaving the record in the hot car caused it to ___.",
     "Gossip can ___ the truth until no one knows what really happened."
+   ],
+   "psyn": [
+    "bend",
+    "distort",
+    "misshape"
    ]
   }
  ],
@@ -549,5 +597,6 @@
     }
    ]
   }
- ]
+ ],
+ "source": "Definitions, synonyms and antonyms from the Sadlier Level D book (Unit 8 pages 100-102); sentences and passages original"
 }
