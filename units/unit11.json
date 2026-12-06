@@ -7,89 +7,94 @@
    "pos": "n.",
    "def": "shortness",
    "syn": [
-    "shortness",
-    "briefness",
-    "terseness"
+    "terseness",
+    "pithiness"
    ],
    "ant": [
-    "length",
-    "wordiness",
-    "long-windedness"
+    "verbosity",
+    "long-windedness",
+    "prolixity"
    ],
    "phr": "the brevity of the speech",
-   "avoid": [
-    "brief",
-    "short",
-    "succinct",
-    "to the point",
-    "wordy",
-    "long-winded",
-    "rambling"
-   ],
    "ctx": [
     "The ___ of the commercial made it easy to remember.",
     "Our teacher praised the ___ of my answer: just one clear sentence."
+   ],
+   "avoid": [
+    "brief",
+    "succinct",
+    "terse",
+    "pithy",
+    "to the point",
+    "wordy",
+    "verbose",
+    "long-winded",
+    "prolix"
    ]
   },
   {
    "w": "comport",
    "pos": "v.",
-   "def": "to behave or conduct oneself; to agree with",
+   "def": "to conduct or bear oneself, behave; to be in agreement",
    "syn": [
-    "behave",
-    "conduct oneself",
-    "act"
+    "agree",
+    "concur"
    ],
    "ant": [],
    "phr": "comport yourself with dignity",
    "ctx": [
     "Students are expected to ___ themselves politely on field trips.",
     "Her careless actions do not ___ with her promises."
+   ],
+   "psyn": [
+    "behave",
+    "conduct oneself"
    ]
   },
   {
    "w": "concise",
    "pos": "adj.",
-   "def": "expressing much in few words; brief",
+   "def": "expressing much in a few words",
    "syn": [
     "brief",
     "succinct",
-    "to the point",
-    "short"
+    "terse",
+    "pithy",
+    "to the point"
    ],
    "ant": [
     "wordy",
+    "verbose",
     "long-winded",
-    "rambling"
+    "prolix"
    ],
    "phr": "a concise summary",
-   "avoid": [
-    "shortness",
-    "briefness",
-    "terseness",
-    "length",
-    "wordiness",
-    "long-windedness"
-   ],
    "ctx": [
     "Write a ___ summary of the chapter in three sentences.",
     "The coach's ___ instructions were easy to follow."
+   ],
+   "avoid": [
+    "terseness",
+    "pithiness",
+    "verbosity",
+    "long-windedness",
+    "prolixity"
    ]
   },
   {
    "w": "demure",
    "pos": "adj.",
-   "def": "shy, modest; overly modest",
+   "def": "sober or serious in manner, modest",
    "syn": [
     "shy",
-    "modest",
-    "bashful",
-    "reserved"
+    "sedate",
+    "seemly",
+    "decorous"
    ],
    "ant": [
-    "bold",
-    "brash",
-    "outgoing"
+    "forward",
+    "assertive",
+    "immodest"
    ],
    "phr": "a demure smile",
    "ctx": [
@@ -100,73 +105,73 @@
   {
    "w": "depreciation",
    "pos": "n.",
-   "def": "a lessening in value",
+   "def": "a lessening in value; a belittling",
    "syn": [
-    "devaluation",
-    "drop in value",
-    "loss in value"
+    "cheapening",
+    "lowering"
    ],
    "ant": [
+    "increase",
     "appreciation",
-    "rise in value"
+    "enhancement"
    ],
    "phr": "depreciation of the car",
-   "avoid": [
-    "worsen",
-    "decay",
-    "crumble",
-    "degenerate",
-    "improve",
-    "flourish",
-    "strengthen"
-   ],
    "ctx": [
     "New cars suffer quick ___ as soon as they leave the lot.",
     "The ___ of the dollar made trips abroad more expensive."
+   ],
+   "avoid": [
+    "worsen",
+    "decline",
+    "degenerate",
+    "debase",
+    "fix up",
+    "enhance"
    ]
   },
   {
    "w": "deteriorate",
    "pos": "v.",
-   "def": "to make or become worse; to fall apart",
+   "def": "to lower in quality or value; to wear away",
    "syn": [
     "worsen",
-    "decay",
-    "crumble",
-    "degenerate"
+    "decline",
+    "degenerate",
+    "debase"
    ],
    "ant": [
-    "improve",
-    "flourish",
-    "strengthen"
+    "fix up",
+    "enhance"
    ],
    "phr": "watch the bridge deteriorate",
-   "avoid": [
-    "devaluation",
-    "drop in value",
-    "loss in value",
-    "appreciation",
-    "rise in value"
-   ],
    "ctx": [
     "Without repairs, the old barn will ___.",
     "His health began to ___ during the long winter."
+   ],
+   "avoid": [
+    "cheapening",
+    "lowering",
+    "increase",
+    "appreciation",
+    "enhancement"
    ]
   },
   {
    "w": "divulge",
    "pos": "v.",
-   "def": "to make known, reveal",
+   "def": "to tell, reveal; to make public",
    "syn": [
-    "reveal",
     "disclose",
-    "tell",
+    "impart",
+    "spill the beans",
     "leak"
    ],
    "ant": [
-    "conceal",
     "hide",
-    "keep secret"
+    "conceal",
+    "cover up",
+    "secrete",
+    "keep under wraps"
    ],
    "phr": "divulge the secret",
    "ctx": [
@@ -175,46 +180,47 @@
    ]
   },
   {
-   "w": "enlighten",
-   "pos": "v.",
-   "def": "to inform, give knowledge to",
+   "w": "enlightened",
+   "pos": "adj.",
+   "def": "free from ignorance and false ideas; possessing sound understanding",
    "syn": [
-    "inform",
-    "educate",
-    "teach",
-    "instruct"
+    "knowing",
+    "aware",
+    "cultivated"
    ],
    "ant": [
-    "confuse",
-    "mislead",
-    "puzzle"
+    "ignorant",
+    "unaware",
+    "untaught",
+    "benighted"
    ],
-   "phr": "enlighten the audience",
-   "avoid": [
-    "jumble",
-    "scramble",
-    "distort",
-    "muddle"
-   ],
+   "phr": "an enlightened society",
    "ctx": [
-    "The museum guide tried to ___ us about ancient Egypt.",
-    "Could someone please ___ me about the new schedule?"
+    "The museum tour left us ___ about life in ancient Egypt.",
+    "An ___ leader listens to facts instead of rumors."
+   ],
+   "psyn": [
+    "knowing",
+    "aware",
+    "informed"
    ]
   },
   {
    "w": "forestall",
    "pos": "v.",
-   "def": "to prevent, delay; to act ahead of",
+   "def": "to prevent by acting first",
    "syn": [
-    "prevent",
-    "head off",
     "hinder",
-    "preclude"
+    "thwart",
+    "preclude",
+    "ward off"
    ],
    "ant": [
-    "permit",
+    "welcome",
+    "accept",
     "allow",
-    "encourage"
+    "submit",
+    "abide by"
    ],
    "phr": "forestall an argument",
    "ctx": [
@@ -225,42 +231,45 @@
   {
    "w": "garble",
    "pos": "v.",
-   "def": "to distort, confuse; to mix up",
+   "def": "to distort in such a way as to make unintelligible",
    "syn": [
     "jumble",
-    "scramble",
-    "distort",
-    "muddle"
+    "confuse",
+    "misrepresent"
    ],
    "ant": [
-    "clarify",
-    "unscramble"
+    "elucidate",
+    "articulate"
    ],
    "phr": "garble the message",
-   "avoid": [
-    "confuse",
-    "mislead",
-    "puzzle"
-   ],
    "ctx": [
     "The bad phone connection would ___ every word she said.",
     "Nervous speakers sometimes ___ their lines."
+   ],
+   "avoid": [
+    "knowing",
+    "aware",
+    "cultivated",
+    "ignorant",
+    "unaware",
+    "untaught",
+    "benighted"
    ]
   },
   {
    "w": "proponent",
    "pos": "n.",
-   "def": "a person who makes a proposal; a supporter",
+   "def": "one who puts forward a proposal; one who supports a cause or belief",
    "syn": [
     "supporter",
     "advocate",
-    "champion",
-    "backer"
+    "exponent"
    ],
    "ant": [
     "opponent",
     "critic",
-    "foe"
+    "foe",
+    "adversary"
    ],
    "phr": "a proponent of recycling",
    "ctx": [
@@ -271,12 +280,12 @@
   {
    "w": "quaver",
    "pos": "v./n.",
-   "def": "(v.) to tremble, shake; (n.) a trembling sound",
+   "def": "to shake, tremble; to trill",
    "syn": [
-    "tremble",
-    "quiver",
-    "shake",
-    "waver"
+    "vibrate",
+    "shiver",
+    "quake",
+    "palpitate"
    ],
    "ant": [],
    "phr": "her voice began to quaver",
@@ -288,92 +297,111 @@
   {
    "w": "recoil",
    "pos": "v./n.",
-   "def": "(v.) to draw back; to spring back; (n.) a backward spring",
+   "def": "(v.) to spring back, shrink; (n.) the act of springing back",
    "syn": [
     "flinch",
-    "wince",
-    "shrink back",
-    "rebound"
+    "kickback"
    ],
    "ant": [
     "advance",
-    "approach"
+    "proceed",
+    "gain ground"
    ],
    "phr": "recoil in horror",
    "ctx": [
     "I ___ whenever I see a spider.",
     "The ___ of the cannon pushed it several feet backward."
+   ],
+   "psyn": [
+    "flinch",
+    "spring back"
    ]
   },
   {
    "w": "recoup",
    "pos": "v.",
-   "def": "to make up for; to regain",
+   "def": "to make up for, regain",
    "syn": [
     "recover",
-    "regain",
-    "retrieve",
-    "make up for"
+    "retrieve"
    ],
    "ant": [
     "lose",
-    "forfeit"
+    "default",
+    "forfeit",
+    "kiss good-bye"
    ],
    "phr": "recoup our losses",
    "ctx": [
     "The bake sale helped the club ___ the money it spent on supplies.",
     "After the flu, it took a week to ___ my strength."
+   ],
+   "avoid": [
+    "misspend",
+    "dissipate",
+    "save",
+    "economize",
+    "hoard",
+    "squirrel away"
    ]
   },
   {
    "w": "reek",
    "pos": "v./n.",
-   "def": "(v.) to give off a strong, unpleasant odor; (n.) a strong, unpleasant odor",
+   "def": "(n.) an unpleasant smell; (v.) to give off unpleasant smells; to give a strong impression",
    "syn": [
+    "stench",
     "stink",
-    "smell",
-    "stench"
+    "smell"
    ],
    "ant": [
+    "perfume",
     "fragrance",
-    "perfume"
+    "bouquet"
    ],
    "phr": "reek of garlic",
    "ctx": [
     "Our gym bags ___ after a week of practice.",
     "The ___ of the garbage truck filled the street."
-   ]
+   ],
+   "psyn": [
+    "stink",
+    "smell"
+   ],
+   "pant": []
   },
   {
    "w": "relentless",
    "pos": "adj.",
-   "def": "harsh, without pity; steady and persistent",
+   "def": "unyielding, harsh, without pity",
    "syn": [
-    "persistent",
-    "unrelenting",
-    "nonstop",
-    "unyielding"
+    "stern",
+    "merciless",
+    "persistent"
    ],
    "ant": [
     "merciful",
-    "lenient",
-    "gentle"
+    "accommodating",
+    "indulgent"
    ],
    "phr": "relentless rain",
    "ctx": [
     "The ___ heat made it hard to sleep.",
     "The reporter was ___ in her search for the truth."
-   ]
+   ],
+   "psyn": [
+    "persistent",
+    "unyielding"
+   ],
+   "pant": []
   },
   {
    "w": "rivulet",
    "pos": "n.",
    "def": "a small stream",
    "syn": [
-    "brook",
     "creek",
-    "stream",
-    "trickle"
+    "rill"
    ],
    "ant": [],
    "phr": "a rivulet of water",
@@ -387,36 +415,39 @@
    "pos": "v.",
    "def": "to spend foolishly, waste",
    "syn": [
-    "waste",
     "misspend",
-    "blow",
-    "fritter away"
+    "dissipate"
    ],
    "ant": [
     "save",
-    "conserve",
-    "hoard"
+    "economize",
+    "hoard",
+    "squirrel away"
    ],
    "phr": "squander your allowance",
    "ctx": [
     "Don't ___ your birthday money on junk food.",
     "The team would ___ its lead by playing carelessly."
+   ],
+   "avoid": [
+    "recover",
+    "retrieve",
+    "lose",
+    "default",
+    "forfeit",
+    "kiss good-bye"
    ]
   },
   {
    "w": "staccato",
    "pos": "adj.",
-   "def": "made up of short, distinct sounds; abrupt",
+   "def": "detached or disconnected in sound or style",
    "syn": [
-    "abrupt",
-    "choppy",
-    "clipped",
-    "disconnected"
+    "abrupt"
    ],
    "ant": [
-    "smooth",
-    "flowing",
-    "connected"
+    "continuous",
+    "flowing"
    ],
    "phr": "staccato notes",
    "ctx": [
@@ -429,10 +460,8 @@
    "pos": "n.",
    "def": "a law",
    "syn": [
-    "law",
     "rule",
-    "regulation",
-    "ordinance"
+    "enactment"
    ],
    "ant": [],
    "phr": "a new traffic statute",
@@ -448,7 +477,7 @@
    "paras": [
     "For years my grandmother refused to **divulge** the secret ingredient in her famous soup. When my cousin finally asked her over the phone, the bad connection would **garble** her answer into static.",
     "At Thanksgiving, my cousin Ana, usually **demure** at family dinners, surprised everyone by standing up and asking Grandma to tell us in person. Grandma's voice began to **quaver** with emotion as she explained that the recipe came from her own mother.",
-    "Then, at last, she agreed to **enlighten** us: the secret was a spoonful of smoked paprika."
+    "Then, at last, she shared it, and we all left the table **enlightened**: the secret was a spoonful of smoked paprika."
    ],
    "qs": [
     {
@@ -555,5 +584,6 @@
     }
    ]
   }
- ]
+ ],
+ "source": "Definitions, synonyms and antonyms from the Sadlier Level D book (Unit 11 pages 138-140); sentences and passages original"
 }
