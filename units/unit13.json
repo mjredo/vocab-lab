@@ -5,16 +5,18 @@
   {
    "w": "ad infinitum",
    "pos": "adv.",
-   "def": "endlessly, without limit",
+   "def": "endlessly",
    "syn": [
-    "endlessly",
     "forever",
-    "ceaselessly",
-    "on and on"
+    "unceasingly",
+    "incessantly",
+    "ceaselessly"
    ],
    "ant": [
-    "briefly",
-    "temporarily"
+    "succinctly",
+    "concisely",
+    "tersely",
+    "briefly"
    ],
    "phr": "repeat it ad infinitum",
    "ctx": [
@@ -29,13 +31,10 @@
    "syn": [
     "distribute",
     "allot",
-    "divide",
-    "share out"
+    "parcel out",
+    "allocate"
    ],
-   "ant": [
-    "withhold",
-    "keep"
-   ],
+   "ant": [],
    "phr": "apportion the profits",
    "ctx": [
     "The teacher will ___ the supplies equally among the groups.",
@@ -45,16 +44,18 @@
   {
    "w": "bona fide",
    "pos": "adj.",
-   "def": "genuine, sincere, in good faith",
+   "def": "genuine; sincere",
    "syn": [
-    "genuine",
     "authentic",
-    "real",
-    "legitimate"
+    "indisputable",
+    "legitimate",
+    "certified"
    ],
    "ant": [
+    "false",
     "fake",
-    "phony",
+    "bogus",
+    "spurious",
     "counterfeit"
    ],
    "phr": "a bona fide antique",
@@ -68,15 +69,14 @@
    "pos": "adj.",
    "def": "able to float easily; able to hold things up; cheerful, hopeful",
    "syn": [
-    "cheerful",
+    "jaunty",
     "lighthearted",
-    "upbeat",
-    "hopeful"
+    "animated"
    ],
    "ant": [
     "downcast",
     "gloomy",
-    "depressed"
+    "morose"
    ],
    "phr": "a buoyant mood",
    "ctx": [
@@ -89,9 +89,6 @@
    "pos": "n.",
    "def": "a small, exclusive group of people",
    "syn": [
-    "circle",
-    "crowd",
-    "gang",
     "inner circle"
    ],
    "ant": [],
@@ -106,15 +103,16 @@
    "pos": "v.",
    "def": "to admit as true; to yield, submit",
    "syn": [
-    "admit",
     "acknowledge",
     "grant",
-    "yield"
+    "allow",
+    "assent"
    ],
    "ant": [
-    "deny",
+    "contest",
     "dispute",
-    "contest"
+    "gainsay",
+    "challenge"
    ],
    "phr": "concede the election",
    "ctx": [
@@ -125,17 +123,16 @@
   {
    "w": "congenial",
    "pos": "adj.",
-   "def": "agreeable, pleasant; getting along well with others",
+   "def": "getting on well with others; agreeable, pleasant",
    "syn": [
-    "friendly",
-    "agreeable",
-    "pleasant",
-    "sociable"
+    "sociable",
+    "amiable",
+    "compatible"
    ],
    "ant": [
-    "unfriendly",
     "disagreeable",
-    "cold"
+    "cold",
+    "standoffish"
    ],
    "phr": "a congenial host",
    "ctx": [
@@ -146,33 +143,50 @@
   {
    "w": "lofty",
    "pos": "adj.",
-   "def": "very high; noble; proud",
+   "def": "very high; noble",
    "syn": [
-    "towering",
-    "high",
     "elevated",
-    "soaring"
+    "exalted",
+    "grand"
    ],
    "ant": [
-    "low",
+    "base",
     "petty",
-    "base"
+    "low",
+    "despicable"
    ],
    "phr": "lofty branches",
    "ctx": [
     "Eagles build nests on ___ cliffs.",
     "She has ___ goals, like curing a disease."
+   ],
+   "psyn": [
+    "elevated",
+    "high"
+   ],
+   "pant": [
+    "low"
+   ],
+   "avoid": [
+    "filthy",
+    "squalid",
+    "base",
+    "vile",
+    "seedy",
+    "sleazy",
+    "pure",
+    "noble",
+    "opulent",
+    "lavish"
    ]
   },
   {
    "w": "migration",
    "pos": "n.",
-   "def": "a movement from one place to another",
+   "def": "a movement from one country or region to another",
    "syn": [
-    "movement",
-    "relocation",
-    "journey",
-    "trek"
+    "population shift",
+    "mass movement"
    ],
    "ant": [],
    "phr": "the migration of geese",
@@ -184,38 +198,42 @@
   {
    "w": "perceive",
    "pos": "v.",
-   "def": "to be aware of through the senses; to grasp mentally",
+   "def": "to be aware of through the senses, observe; to grasp mentally",
    "syn": [
     "notice",
-    "detect",
-    "sense",
-    "observe"
+    "discern",
+    "understand"
    ],
    "ant": [
-    "overlook",
     "miss",
-    "ignore"
+    "overlook",
+    "be blind to"
    ],
    "phr": "perceive a faint sound",
    "ctx": [
     "Dogs can ___ sounds that humans cannot hear.",
     "I began to ___ that something was wrong."
+   ],
+   "psyn": [
+    "notice",
+    "discern",
+    "detect"
    ]
   },
   {
    "w": "perverse",
    "pos": "adj.",
-   "def": "stubborn, contrary; turned away from what is good and proper",
+   "def": "inclined to go against what is expected; stubborn; turned away from what is good and proper",
    "syn": [
-    "contrary",
-    "stubborn",
     "obstinate",
-    "wayward"
+    "contrary",
+    "mulish"
    ],
    "ant": [
-    "cooperative",
-    "reasonable",
-    "obliging"
+    "tractable",
+    "docile",
+    "amenable",
+    "yielding"
    ],
    "phr": "a perverse refusal",
    "ctx": [
@@ -226,17 +244,17 @@
   {
    "w": "prelude",
    "pos": "n.",
-   "def": "an introduction; a piece of music that opens a larger work",
+   "def": "an introduction; that which comes before or leads off",
    "syn": [
-    "introduction",
-    "opening",
     "preface",
+    "overture",
+    "prologue",
     "curtain-raiser"
    ],
    "ant": [
-    "finale",
-    "conclusion",
-    "ending"
+    "epilogue",
+    "postlude",
+    "aftermath"
    ],
    "phr": "a prelude to the main event",
    "ctx": [
@@ -249,44 +267,47 @@
    "pos": "adj.",
    "def": "stale, spoiled",
    "syn": [
-    "spoiled",
-    "rotten",
+    "foul",
+    "rank",
+    "fetid",
     "sour",
-    "rank"
+    "rotten",
+    "putrid"
    ],
    "ant": [
-    "fresh",
-    "sweet"
+    "wholesome",
+    "fresh"
    ],
    "phr": "rancid butter",
-   "avoid": [
-    "shameful",
-    "vile",
-    "disgraceful",
-    "dishonorable",
-    "clean",
-    "honorable",
-    "decent"
-   ],
    "ctx": [
     "The milk had turned ___ in the warm car.",
     "A ___ smell came from the back of the refrigerator."
+   ],
+   "avoid": [
+    "filthy",
+    "squalid",
+    "base",
+    "vile",
+    "seedy",
+    "sleazy",
+    "pure",
+    "noble",
+    "opulent",
+    "lavish"
    ]
   },
   {
    "w": "rustic",
    "pos": "adj./n.",
-   "def": "(adj.) of the country; simple, plain; (n.) a person from the country",
+   "def": "(adj.) country-like; simple, plain; awkward; (n.) one who lives in the country",
    "syn": [
-    "rural",
-    "country",
-    "simple",
-    "plain"
+    "rough",
+    "unsophisticated",
+    "countrified"
    ],
    "ant": [
     "urban",
-    "sophisticated",
-    "citified"
+    "sophisticated"
    ],
    "phr": "a rustic cabin",
    "ctx": [
@@ -297,67 +318,88 @@
   {
    "w": "sever",
    "pos": "v.",
-   "def": "to cut off; to separate; to break off",
+   "def": "to separate, divide into parts",
    "syn": [
-    "cut",
-    "split",
-    "separate",
-    "break off"
+    "cut off",
+    "amputate",
+    "dissolve"
    ],
    "ant": [
-    "join",
-    "connect",
-    "unite"
+    "unite",
+    "weld together"
    ],
    "phr": "sever the rope",
    "ctx": [
     "The storm caused a tree to ___ the power line.",
     "The two countries decided to ___ relations."
+   ],
+   "psyn": [
+    "cut off",
+    "dissolve"
    ]
   },
   {
    "w": "sordid",
    "pos": "adj.",
-   "def": "dirty, filthy; wretched, miserable; morally low",
+   "def": "wretchedly poor; run-down; mean or selfish",
    "syn": [
-    "shameful",
+    "filthy",
+    "squalid",
+    "base",
     "vile",
-    "disgraceful",
-    "dishonorable"
+    "seedy",
+    "sleazy"
    ],
    "ant": [
-    "honorable",
-    "decent",
-    "noble"
+    "pure",
+    "noble",
+    "opulent",
+    "lavish"
    ],
    "phr": "a sordid scandal",
-   "avoid": [
-    "spoiled",
-    "rotten",
-    "sour",
-    "rank",
-    "fresh",
-    "sweet"
-   ],
    "ctx": [
     "The newspaper exposed the ___ details of the bribery scheme.",
     "The family lived in a ___ apartment with broken windows."
+   ],
+   "psyn": [
+    "base",
+    "vile",
+    "sleazy"
+   ],
+   "pant": [
+    "pure",
+    "noble"
+   ],
+   "avoid": [
+    "elevated",
+    "exalted",
+    "grand",
+    "base",
+    "petty",
+    "low",
+    "despicable",
+    "foul",
+    "rank",
+    "fetid",
+    "sour",
+    "rotten",
+    "putrid",
+    "wholesome",
+    "fresh"
    ]
   },
   {
    "w": "untenable",
    "pos": "adj.",
-   "def": "unable to be held or defended",
+   "def": "not capable of being held or defended; impossible to maintain",
    "syn": [
     "indefensible",
-    "weak",
-    "flawed",
-    "shaky"
+    "insupportable"
    ],
    "ant": [
-    "sound",
-    "solid",
-    "defensible"
+    "irrefutable",
+    "impregnable",
+    "incontestable"
    ],
    "phr": "an untenable argument",
    "ctx": [
@@ -368,16 +410,16 @@
   {
    "w": "versatile",
    "pos": "adj.",
-   "def": "able to do many things well",
+   "def": "able to do many things well; capable of many uses",
    "syn": [
-    "all-around",
     "adaptable",
-    "flexible",
-    "multitalented"
+    "all-around",
+    "many-sided"
    ],
    "ant": [
     "limited",
-    "specialized"
+    "specialized",
+    "restricted"
    ],
    "phr": "a versatile athlete",
    "ctx": [
@@ -388,38 +430,45 @@
   {
    "w": "vindicate",
    "pos": "v.",
-   "def": "to clear from hint of guilt; to justify",
+   "def": "to clear from hint or charge of wrongdoing; to defend successfully against opposition; to justify",
    "syn": [
-    "clear",
-    "justify",
     "acquit",
-    "support"
+    "absolve",
+    "exonerate",
+    "advocate"
    ],
    "ant": [
-    "blame",
-    "accuse",
+    "implicate",
+    "incriminate",
+    "condemn",
     "convict"
    ],
    "phr": "vindicate the accused",
    "ctx": [
     "New DNA evidence helped ___ the innocent man.",
     "The test results will ___ the scientist's theory."
+   ],
+   "psyn": [
+    "acquit",
+    "absolve",
+    "exonerate"
    ]
   },
   {
    "w": "wane",
    "pos": "v./n.",
-   "def": "(v.) to grow smaller or less; to lose power; (n.) a decrease",
+   "def": "to lose size, strength, or power",
    "syn": [
-    "fade",
-    "shrink",
     "diminish",
-    "decline"
+    "decline",
+    "subside"
    ],
    "ant": [
     "grow",
-    "increase",
-    "wax"
+    "wax",
+    "amplify",
+    "balloon",
+    "increase"
    ],
    "phr": "watch the moon wane",
    "ctx": [
@@ -541,5 +590,6 @@
     }
    ]
   }
- ]
+ ],
+ "source": "Definitions, synonyms and antonyms from the Sadlier Level D book (Unit 13 pages 166-168; lofty's antonym 'sordid' left out since sordid is itself a unit word); sentences and passages original"
 }
