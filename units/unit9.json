@@ -8,9 +8,8 @@
    "def": "(adj.) giving assistance or support; (n.) a helper, aid",
    "syn": [
     "additional",
-    "backup",
-    "supplementary",
-    "reserve"
+    "reserve",
+    "accessory"
    ],
    "ant": [
     "main",
@@ -21,6 +20,10 @@
    "ctx": [
     "When the power failed, the hospital switched to its ___ generator.",
     "The library's ___ volunteers help shelve books on weekends."
+   ],
+   "psyn": [
+    "additional",
+    "supporting"
    ]
   },
   {
@@ -28,20 +31,24 @@
    "pos": "adj.",
    "def": "frank, sincere; impartial; unposed",
    "syn": [
-    "frank",
-    "honest",
     "forthright",
-    "outspoken"
+    "plainspoken",
+    "unbiased"
    ],
    "ant": [
     "insincere",
     "evasive",
-    "misleading"
+    "misleading",
+    "artful"
    ],
    "phr": "a candid opinion",
    "ctx": [
     "I asked my best friend for her ___ opinion of my essay.",
     "The photographer took ___ shots of the guests laughing."
+   ],
+   "psyn": [
+    "forthright",
+    "plainspoken"
    ]
   },
   {
@@ -49,16 +56,20 @@
    "pos": "n.",
    "def": "a small room or compartment",
    "syn": [
-    "compartment",
-    "booth",
-    "stall",
-    "cell"
+    "hole-in-the-wall"
    ],
-   "ant": [],
+   "ant": [
+    "vast hall",
+    "auditorium"
+   ],
    "phr": "a tiny office cubicle",
    "ctx": [
     "Dad works in a gray ___ with a small window.",
     "Each student studied in a private ___ at the library."
+   ],
+   "psyn": [
+    "small compartment",
+    "hole-in-the-wall"
    ]
   },
   {
@@ -67,14 +78,15 @@
    "def": "work that is hard and tiresome",
    "syn": [
     "toil",
-    "grind",
     "labor",
-    "chores"
+    "grind"
    ],
    "ant": [
-    "fun",
+    "play",
+    "frolic",
+    "amusement",
     "recreation",
-    "play"
+    "fun"
    ],
    "phr": "the drudgery of chores",
    "ctx": [
@@ -85,12 +97,11 @@
   {
    "w": "envoy",
    "pos": "n.",
-   "def": "a representative or messenger",
+   "def": "a representative or messenger (as of a government)",
    "syn": [
     "ambassador",
-    "delegate",
     "emissary",
-    "messenger"
+    "minister"
    ],
    "ant": [],
    "phr": "the king's envoy",
@@ -104,41 +115,48 @@
    "pos": "v.",
    "def": "to elevate; to increase in intensity",
    "syn": [
-    "intensify",
-    "heighten",
-    "step up",
+    "raise",
+    "ascend",
     "mount"
    ],
    "ant": [
     "decrease",
-    "diminish",
-    "lessen"
+    "lessen",
+    "descend",
+    "deflate"
    ],
    "phr": "escalate the argument",
    "ctx": [
     "Shouting will only ___ the disagreement.",
     "Prices began to ___ as the holiday rush approached."
+   ],
+   "psyn": [
+    "mount",
+    "intensify"
    ]
   },
   {
    "w": "expedient",
    "pos": "adj./n.",
-   "def": "(adj.) useful, advantageous; (n.) a means to an end",
+   "def": "(n.) a means to an end; (adj.) advantageous, useful",
    "syn": [
-    "convenient",
-    "practical",
-    "useful",
-    "handy"
+    "contrivance",
+    "device",
+    "serviceable"
    ],
    "ant": [
-    "impractical",
-    "useless",
-    "inconvenient"
+    "inconvenient",
+    "untimely",
+    "disadvantageous"
    ],
    "phr": "an expedient solution",
    "ctx": [
     "Taking the shortcut was the most ___ way to get home before dark.",
     "Using tape as a quick ___, she fixed the torn map."
+   ],
+   "psyn": [
+    "serviceable",
+    "advantageous"
    ]
   },
   {
@@ -146,10 +164,10 @@
    "pos": "v.",
    "def": "to pretend",
    "syn": [
-    "pretend",
     "fake",
     "sham",
-    "put on"
+    "affect",
+    "simulate"
    ],
    "ant": [],
    "phr": "feign illness",
@@ -161,16 +179,17 @@
   {
    "w": "flair",
    "pos": "n.",
-   "def": "a natural talent; a distinctive quality, style",
+   "def": "a natural quality, talent, or skill; a distinctive style",
    "syn": [
+    "bent",
     "knack",
     "gift",
-    "talent",
-    "style"
+    "style",
+    "panache"
    ],
    "ant": [
     "inability",
-    "ineptitude"
+    "incapacity"
    ],
    "phr": "a flair for drama",
    "ctx": [
@@ -183,20 +202,26 @@
    "pos": "adj.",
    "def": "causing sorrow or pain; serious",
    "syn": [
-    "severe",
     "painful",
-    "serious",
-    "harsh"
+    "heartrending",
+    "onerous",
+    "flagrant"
    ],
    "ant": [
-    "minor",
-    "trivial",
-    "slight"
+    "joyful",
+    "uplifting",
+    "cheery",
+    "upbeat",
+    "comforting"
    ],
    "phr": "a grievous error",
    "ctx": [
     "Forgetting the team's equipment was a ___ mistake.",
     "The soldier suffered a ___ wound in the battle."
+   ],
+   "psyn": [
+    "painful",
+    "serious"
    ]
   },
   {
@@ -204,15 +229,14 @@
    "pos": "adj.",
    "def": "composed of different kinds, diverse",
    "syn": [
+    "miscellaneous",
     "mixed",
-    "varied",
-    "diverse",
-    "assorted"
+    "variegated"
    ],
    "ant": [
     "uniform",
     "homogeneous",
-    "alike"
+    "of a piece"
    ],
    "phr": "a heterogeneous group",
    "ctx": [
@@ -223,16 +247,17 @@
   {
    "w": "horde",
    "pos": "n.",
-   "def": "a vast number; a throng",
+   "def": "a vast number (as of people); a throng",
    "syn": [
     "crowd",
-    "throng",
-    "mob",
+    "mass",
+    "multitude",
+    "host",
     "swarm"
    ],
    "ant": [
-    "handful",
-    "few"
+    "few",
+    "handful"
    ],
    "phr": "a horde of shoppers",
    "ctx": [
@@ -245,15 +270,17 @@
    "pos": "v.",
    "def": "to force, drive forward",
    "syn": [
-    "compel",
-    "propel",
+    "urge",
     "push",
-    "urge"
+    "spur",
+    "propel",
+    "incite"
    ],
    "ant": [
+    "discourage",
+    "check",
     "restrain",
-    "curb",
-    "deter"
+    "curb"
    ],
    "phr": "impel us to act",
    "ctx": [
@@ -266,15 +293,12 @@
    "pos": "adj.",
    "def": "disbelieving, skeptical",
    "syn": [
-    "doubtful",
-    "skeptical",
-    "unconvinced",
-    "disbelieving"
+    "mistrustful",
+    "doubting"
    ],
    "ant": [
     "believing",
-    "convinced",
-    "gullible"
+    "trustful"
    ],
    "phr": "an incredulous stare",
    "ctx": [
@@ -285,51 +309,54 @@
   {
    "w": "inscribe",
    "pos": "v.",
-   "def": "to write or engrave; to enter a name on a list; to dedicate",
+   "def": "to write or engrave; to enter a name on a list",
    "syn": [
-    "engrave",
-    "carve",
-    "write",
-    "enroll"
+    "enroll",
+    "enlist"
    ],
    "ant": [
     "erase",
-    "delete"
+    "rub out",
+    "delete",
+    "efface",
+    "obliterate"
    ],
    "phr": "inscribe the trophy",
    "ctx": [
     "The jeweler will ___ our initials inside the ring.",
     "The author agreed to ___ a copy of her book for my mom."
+   ],
+   "psyn": [
+    "engrave",
+    "write"
    ]
   },
   {
    "w": "monologue",
    "pos": "n.",
-   "def": "a long speech by one person",
+   "def": "a speech by one actor; a long talk by one person",
    "syn": [
-    "speech",
-    "soliloquy",
-    "address",
-    "lecture"
+    "soliloquy"
    ],
    "ant": [
-    "dialogue",
-    "conversation"
+    "conversation",
+    "colloquy"
    ],
    "phr": "a dull monologue",
    "ctx": [
     "The actor delivered a moving ___ alone on the stage.",
     "Uncle Ray's ___ about fishing lasted the whole dinner."
+   ],
+   "psyn": [
+    "long talk",
+    "soliloquy"
    ]
   },
   {
    "w": "prognosis",
    "pos": "n.",
-   "def": "a forecast of the probable course or outcome of a disease or situation",
+   "def": "a forecast of the probable course and outcome of a disease or situation",
    "syn": [
-    "forecast",
-    "prediction",
-    "outlook",
     "projection"
    ],
    "ant": [],
@@ -337,81 +364,91 @@
    "ctx": [
     "The vet's ___ for our injured cat was very good.",
     "Economists gave a gloomy ___ for the coming year."
+   ],
+   "psyn": [
+    "forecast",
+    "projection"
    ]
   },
   {
    "w": "rasping",
    "pos": "adj.",
-   "def": "with a harsh, grating sound; irritating",
+   "def": "(adj.) with a harsh, grating sound; (n.) a harsh sound",
    "syn": [
-    "grating",
-    "scratchy",
-    "hoarse",
-    "raspy"
+    "scraping",
+    "abrasive",
+    "gravelly"
    ],
    "ant": [
-    "soothing",
-    "mellow",
-    "melodious"
+    "smooth",
+    "satiny",
+    "silky"
    ],
    "phr": "a rasping voice",
-   "avoid": [
-    "offensive",
-    "disgusting",
-    "revolting",
-    "gross"
-   ],
    "ctx": [
     "The old door opened with a ___ squeal.",
     "After cheering all night, the coach spoke in a ___ whisper."
+   ],
+   "avoid": [
+    "hateful",
+    "odious",
+    "revolting",
+    "repulsive"
    ]
   },
   {
    "w": "repugnant",
    "pos": "adj.",
-   "def": "offensive, disgusting, distasteful",
+   "def": "offensive, disagreeable, distasteful",
    "syn": [
-    "disgusting",
+    "hateful",
+    "odious",
     "revolting",
-    "offensive",
-    "gross"
+    "repulsive"
    ],
    "ant": [
     "pleasing",
     "attractive",
-    "agreeable"
+    "tempting",
+    "wholesome"
    ],
    "phr": "a repugnant odor",
-   "avoid": [
-    "grating",
-    "scratchy",
-    "hoarse",
-    "raspy",
-    "harsh"
-   ],
    "ctx": [
     "The smell of rotten eggs was ___ to everyone in the lab.",
     "Cheating on the test seemed ___ to her."
+   ],
+   "avoid": [
+    "scraping",
+    "abrasive",
+    "gravelly"
    ]
   },
   {
    "w": "scuttle",
    "pos": "v.",
-   "def": "to sink a ship by cutting holes in it; to get rid of; to run hurriedly",
+   "def": "(v.) to sink a ship by cutting holes in it; to get rid of something in a decisive way; to run hastily, scurry; (n.) a pail",
    "syn": [
-    "scrap",
     "abandon",
-    "cancel",
-    "sink"
+    "discard",
+    "scrap",
+    "ditch",
+    "dump"
    ],
    "ant": [
-    "keep",
+    "keep afloat",
+    "salvage",
+    "rescue",
     "preserve"
    ],
    "phr": "scuttle the plan",
    "ctx": [
     "The storm forced us to ___ our plans for a picnic.",
     "The crabs ___ sideways across the sand when we come near."
+   ],
+   "psyn": [
+    "abandon",
+    "scrap",
+    "ditch"
    ]
   }
  ],
@@ -528,5 +565,6 @@
     }
    ]
   }
- ]
+ ],
+ "source": "Definitions, synonyms and antonyms from the Sadlier Level D book (Unit 9 pages 110-112); sentences and passages original"
 }
