@@ -7,59 +7,75 @@
    "pos": "adj./n.",
    "def": "(adj.) thoroughly skilled; (n.) an expert",
    "syn": [
-    "skillful",
-    "expert",
-    "proficient",
-    "accomplished"
+    "masterful",
+    "proficient"
    ],
    "ant": [
     "clumsy",
-    "inept",
-    "unskilled"
+    "unskilled",
+    "maladroit",
+    "novice"
    ],
    "phr": "an adept juggler",
-   "avoid": [
-    "careful",
-    "meticulous",
-    "precise",
-    "neat"
-   ],
    "ctx": [
     "She is ___ at solving puzzles in just a few minutes.",
     "The ___ chef chopped onions faster than I could watch."
+   ],
+   "pant": [
+    "clumsy",
+    "unskilled",
+    "maladroit"
+   ],
+   "avoid": [
+    "messy",
+    "untidy",
+    "slovenly",
+    "slapdash",
+    "cursory",
+    "tidy",
+    "neat",
+    "orderly",
+    "careful",
+    "painstaking"
    ]
   },
   {
    "w": "aspire",
    "pos": "v.",
-   "def": "to have great hopes; to aim at a goal",
+   "def": "to have ambitious hopes or plans, strive toward a higher goal, desire earnestly; to ascend",
    "syn": [
-    "aim",
-    "strive",
-    "seek",
-    "hope"
+    "yearn",
+    "aim for",
+    "soar"
    ],
    "ant": [],
    "phr": "aspire to be a pilot",
    "ctx": [
     "Many young athletes ___ to play in the Olympics.",
     "I ___ to write a novel someday."
+   ],
+   "psyn": [
+    "aim for",
+    "yearn"
    ]
   },
   {
    "w": "bleak",
    "pos": "adj.",
-   "def": "bare and cold; cheerless; not promising",
+   "def": "bare, dreary, dismal",
    "syn": [
-    "dreary",
+    "grim",
+    "cheerless",
     "gloomy",
     "desolate",
-    "grim"
+    "barren"
    ],
    "ant": [
+    "rosy",
     "cheerful",
+    "sunny",
     "promising",
-    "bright"
+    "encouraging"
    ],
    "phr": "a bleak winter day",
    "ctx": [
@@ -70,17 +86,18 @@
   {
    "w": "chide",
    "pos": "v.",
-   "def": "to scold mildly",
+   "def": "to blame; scold",
    "syn": [
-    "scold",
+    "upbraid",
     "reprimand",
     "rebuke",
-    "reproach"
+    "chastise"
    ],
    "ant": [
+    "approve",
     "praise",
     "compliment",
-    "commend"
+    "pat on the back"
    ],
    "phr": "chide the puppy",
    "ctx": [
@@ -91,17 +108,17 @@
   {
    "w": "despicable",
    "pos": "adj.",
-   "def": "deserving to be despised; contemptible",
+   "def": "worthy of scorn, contemptible",
    "syn": [
-    "contemptible",
-    "hateful",
-    "vile",
-    "shameful"
+    "low",
+    "cheap",
+    "sordid",
+    "detestable"
    ],
    "ant": [
-    "admirable",
-    "honorable",
-    "noble"
+    "praiseworthy",
+    "commendable",
+    "meritorious"
    ],
    "phr": "a despicable trick",
    "ctx": [
@@ -112,17 +129,18 @@
   {
    "w": "diminutive",
    "pos": "adj.",
-   "def": "below average in size; small",
+   "def": "small, smaller than most others of the same type",
    "syn": [
-    "tiny",
-    "small",
+    "undersized",
     "miniature",
-    "petite"
+    "tiny",
+    "compact"
    ],
    "ant": [
-    "enormous",
+    "oversized",
+    "gigantic",
     "huge",
-    "gigantic"
+    "enormous"
    ],
    "phr": "a diminutive puppy",
    "ctx": [
@@ -133,17 +151,17 @@
   {
    "w": "emancipate",
    "pos": "v.",
-   "def": "to free from slavery or control",
+   "def": "to free from slavery; to release or liberate",
    "syn": [
-    "free",
-    "liberate",
-    "release",
-    "unchain"
+    "set loose",
+    "unchain",
+    "unfetter"
    ],
    "ant": [
     "enslave",
-    "imprison",
-    "confine"
+    "snare",
+    "chain",
+    "shackle"
    ],
    "phr": "emancipate the prisoners",
    "ctx": [
@@ -154,17 +172,17 @@
   {
    "w": "erroneous",
    "pos": "adj.",
-   "def": "mistaken, wrong",
+   "def": "incorrect, containing mistakes",
    "syn": [
-    "incorrect",
     "mistaken",
-    "false",
-    "inaccurate"
+    "fallacious",
+    "all wrong"
    ],
    "ant": [
-    "correct",
     "accurate",
-    "right"
+    "correct",
+    "exact",
+    "unerring"
    ],
    "phr": "an erroneous answer",
    "ctx": [
@@ -175,34 +193,34 @@
   {
    "w": "exploit",
    "pos": "n./v.",
-   "def": "(n.) a notable deed, feat; (v.) to use selfishly or unfairly",
+   "def": "(v.) to make use of, develop; to make improper use of for personal profit; (n.) a feat, deed",
    "syn": [
-    "feat",
-    "deed",
-    "adventure",
-    "achievement"
+    "turn to advantage",
+    "misuse"
    ],
    "ant": [],
    "phr": "the hero's daring exploit",
    "ctx": [
     "The explorer's greatest ___ was crossing Antarctica on foot.",
     "Some companies ___ workers by paying them too little."
+   ],
+   "psyn": [
+    "feat",
+    "deed"
    ]
   },
   {
    "w": "extemporaneous",
    "pos": "adj.",
-   "def": "unrehearsed, made up on the spot",
+   "def": "made or delivered on the spur of the moment",
    "syn": [
-    "improvised",
-    "unrehearsed",
     "spontaneous",
     "off-the-cuff"
    ],
    "ant": [
-    "rehearsed",
+    "planned",
     "prepared",
-    "planned"
+    "practiced"
    ],
    "phr": "an extemporaneous speech",
    "ctx": [
@@ -213,63 +231,72 @@
   {
    "w": "impair",
    "pos": "v.",
-   "def": "to make worse; to weaken",
+   "def": "to make imperfect, damage, harm",
    "syn": [
-    "damage",
-    "weaken",
-    "harm",
-    "hurt"
+    "injure",
+    "disable",
+    "cripple",
+    "enervate"
    ],
    "ant": [
     "improve",
     "strengthen",
-    "enhance"
+    "promote",
+    "advance"
    ],
    "phr": "impair your hearing",
    "ctx": [
     "Loud music can ___ your hearing over time.",
     "Lack of sleep will ___ your ability to focus."
+   ],
+   "psyn": [
+    "damage",
+    "harm",
+    "injure"
    ]
   },
   {
    "w": "invincible",
    "pos": "adj.",
-   "def": "not able to be defeated",
+   "def": "not able to be defeated, unbeatable",
    "syn": [
-    "unbeatable",
     "unconquerable",
-    "indestructible"
+    "indomitable",
+    "insuperable"
    ],
    "ant": [
-    "beatable",
     "vulnerable",
-    "conquerable"
+    "conquerable",
+    "surmountable"
    ],
    "phr": "an invincible army",
-   "avoid": [
-    "tough",
-    "sturdy",
-    "rough"
-   ],
    "ctx": [
     "After ten wins in a row, the team felt ___.",
     "The ancient fortress was thought to be ___."
+   ],
+   "avoid": [
+    "rocky",
+    "blunt",
+    "harsh",
+    "hardy",
+    "tough"
    ]
   },
   {
    "w": "languid",
    "pos": "adj.",
-   "def": "drooping, weak; without energy; sluggish",
+   "def": "drooping; without energy, sluggish",
    "syn": [
-    "listless",
-    "sluggish",
     "lazy",
+    "listless",
+    "slack",
     "lethargic"
    ],
    "ant": [
-    "energetic",
     "lively",
-    "vigorous"
+    "energetic",
+    "vigorous",
+    "enlivening"
    ],
    "phr": "a languid afternoon",
    "ctx": [
@@ -280,12 +307,11 @@
   {
    "w": "mire",
    "pos": "n./v.",
-   "def": "(n.) wet, swampy ground; deep mud; (v.) to involve in difficulties",
+   "def": "(n.) mud; wet, swampy ground; a tough situation; (v.) to get stuck",
    "syn": [
     "swamp",
     "bog",
-    "mud",
-    "marsh"
+    "slough"
    ],
    "ant": [],
    "phr": "stuck in the mire",
@@ -297,17 +323,16 @@
   {
    "w": "obtrusive",
    "pos": "adj.",
-   "def": "undesirably noticeable; pushy, forward",
+   "def": "forward; undesirably prominent; thrust out",
    "syn": [
+    "brash",
     "conspicuous",
-    "pushy",
-    "intrusive",
-    "blatant"
+    "protruding"
    ],
    "ant": [
-    "inconspicuous",
-    "unnoticeable",
-    "modest"
+    "reserved",
+    "deferential",
+    "recessed"
    ],
    "phr": "an obtrusive billboard",
    "ctx": [
@@ -320,15 +345,14 @@
    "pos": "n.",
    "def": "an introduction to a speech or piece of writing",
    "syn": [
-    "introduction",
-    "preface",
+    "opening",
     "prologue",
-    "foreword"
+    "preliminary"
    ],
    "ant": [
-    "conclusion",
-    "epilogue",
-    "ending"
+    "ending",
+    "closing",
+    "epilogue"
    ],
    "phr": "the preamble to the Constitution",
    "ctx": [
@@ -339,55 +363,72 @@
   {
    "w": "render",
    "pos": "v.",
-   "def": "to cause to become; to give; to perform",
+   "def": "to cause to become; to perform; to deliver officially; to process, extract",
    "syn": [
-    "give",
-    "provide",
-    "deliver",
-    "perform"
+    "present",
+    "furnish",
+    "submit",
+    "make",
+    "effect"
    ],
    "ant": [],
    "phr": "render a verdict",
    "ctx": [
     "The jury will ___ its verdict tomorrow.",
     "The choir will ___ a beautiful version of the anthem."
+   ],
+   "psyn": [
+    "furnish",
+    "present"
    ]
   },
   {
    "w": "rugged",
    "pos": "adj.",
-   "def": "rough, jagged; strong, sturdy; harsh",
+   "def": "rough, irregular; severe, stern; strong; stormy",
    "syn": [
-    "rough",
-    "jagged",
-    "sturdy",
+    "rocky",
+    "blunt",
+    "harsh",
+    "hardy",
     "tough"
    ],
    "ant": [
     "smooth",
-    "delicate",
-    "fragile"
+    "flat",
+    "soft",
+    "mild",
+    "tender",
+    "delicate"
    ],
    "phr": "rugged mountains",
    "ctx": [
     "The ___ coastline is full of sharp rocks.",
     "We bought a ___ phone case that survives any fall."
+   ],
+   "psyn": [
+    "rocky",
+    "rough"
+   ],
+   "avoid": [
+    "unconquerable",
+    "indomitable",
+    "insuperable"
    ]
   },
   {
    "w": "skeptical",
    "pos": "adj.",
-   "def": "doubting, questioning",
+   "def": "inclined to doubt; slow to accept something as true",
    "syn": [
-    "doubtful",
     "suspicious",
-    "unconvinced",
-    "questioning"
+    "incredulous"
    ],
    "ant": [
-    "convinced",
     "believing",
-    "trusting"
+    "credulous",
+    "gullible",
+    "ingenuous"
    ],
    "phr": "a skeptical look",
    "ctx": [
@@ -398,31 +439,33 @@
   {
    "w": "slipshod",
    "pos": "adj.",
-   "def": "untidy in dress, careless, sloppy",
+   "def": "untidy in dress, personal habits, etc.; careless, sloppy",
    "syn": [
-    "sloppy",
-    "careless",
     "messy",
-    "lax"
+    "untidy",
+    "slovenly",
+    "slapdash",
+    "cursory"
    ],
    "ant": [
-    "careful",
+    "tidy",
     "neat",
-    "meticulous"
+    "orderly",
+    "careful",
+    "painstaking"
    ],
    "phr": "slipshod work",
-   "avoid": [
-    "skillful",
-    "expert",
-    "proficient",
-    "accomplished",
-    "clumsy",
-    "inept",
-    "unskilled"
-   ],
    "ctx": [
     "The ___ paint job left streaks on every wall.",
     "Rushing through homework leads to ___ mistakes."
+   ],
+   "avoid": [
+    "masterful",
+    "proficient",
+    "clumsy",
+    "unskilled",
+    "maladroit",
+    "novice"
    ]
   }
  ],
@@ -539,5 +582,6 @@
     }
    ]
   }
- ]
+ ],
+ "source": "Definitions, synonyms and antonyms from the Sadlier Level D book (Unit 10 pages 128-130); sentences and passages original"
 }
