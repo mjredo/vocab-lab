@@ -1,0 +1,72 @@
+U = {"unit": 14, "name": "Unit 14", "words": [
+ {"w":"annex","pos":"v./n.","def":"(v.) to add or attach; to take possession of; (n.) an addition to a building","syn":["add","attach","acquire","take over"],"ant":["detach","give up"],"phr":"annex the territory",
+  "ctx":["The city voted to ___ the small village next to it.","The school built an ___ to hold the new science labs."]},
+ {"w":"cleave","pos":"v.","def":"to split or cut apart; to cling to","syn":["split","chop","cut apart","divide"],"ant":["join","unite"],"phr":"cleave the log",
+  "ctx":["The butcher used a heavy knife to ___ the bone.","Lightning can ___ a tree right down the middle."]},
+ {"w":"cordial","pos":"adj./n.","def":"(adj.) warm and friendly, sincere; (n.) a fruit-flavored drink","syn":["friendly","warm","gracious","hearty"],"ant":["cold","unfriendly","hostile"],"phr":"a cordial welcome",
+  "ctx":["The hosts gave us a ___ welcome at the door.","The two rivals shook hands in a ___ way."]},
+ {"w":"cornerstone","pos":"n.","def":"the starting point or foundation; a basic principle","syn":["foundation","basis","keystone","bedrock"],"ant":[],"phr":"the cornerstone of democracy",
+  "ctx":["Free speech is a ___ of democracy.","Trust is the ___ of any friendship."]},
+ {"w":"debacle","pos":"n.","def":"a complete failure, disaster","syn":["disaster","fiasco","catastrophe","flop"],"ant":["success","triumph","victory"],"phr":"the opening-night debacle",
+  "ctx":["The picnic was a ___ once the thunderstorm hit.","After the 0–10 ___, the coach changed the whole lineup."]},
+ {"w":"devitalize","pos":"v.","def":"to make weak or lifeless","syn":["weaken","exhaust","drain","sap"],"ant":["energize","invigorate","revitalize"],"phr":"devitalize the team",
+  "ctx":["Weeks of drought can ___ even the hardiest plants.","Constant criticism can ___ a person's spirit."]},
+ {"w":"embroil","pos":"v.","def":"to involve in conflict or difficulties; to throw into confusion","syn":["entangle","involve","mix up","drag into"],"ant":["extricate","disentangle"],"phr":"embroil the class in a fight",
+  "ctx":["Don't ___ me in your argument with your brother.","The rumor managed to ___ the whole team in drama."]},
+ {"w":"exonerate","pos":"v.","def":"to free from blame","syn":["clear","acquit","pardon","absolve"],"ant":["blame","convict","accuse"],"phr":"exonerate the suspect",
+  "ctx":["The security video helped ___ the student who was blamed.","New evidence may ___ the prisoner."]},
+ {"w":"glib","pos":"adj.","def":"ready and smooth but insincere or shallow","syn":["slick","smooth-talking","superficial","shallow"],"ant":["sincere","thoughtful","earnest"],"phr":"a glib salesman",
+  "ctx":["The ___ salesman had an answer for everything but explained nothing.","Her ___ apology made it clear she wasn't really sorry."]},
+ {"w":"haphazard","pos":"adj.","def":"by chance, unplanned, random","syn":["random","careless","disorganized","aimless"],"ant":["planned","organized","systematic"],"phr":"a haphazard pile","avoid":["ad-lib","invent","make do","wing it","plan","rehearse","prepare"],
+  "ctx":["Books were stacked in a ___ way all over the floor.","His ___ study habits led to poor grades."]},
+ {"w":"improvise","pos":"v.","def":"to make up on the spot","syn":["ad-lib","invent","make do","wing it"],"ant":["plan","rehearse","prepare"],"phr":"improvise a song","avoid":["random","careless","disorganized","aimless","planned","organized","systematic"],
+  "ctx":["When the lights went out, we had to ___ with flashlights.","Jazz musicians often ___ solos during a performance."]},
+ {"w":"incite","pos":"v.","def":"to stir up, provoke","syn":["provoke","stir up","arouse","prompt"],"ant":["calm","discourage","deter"],"phr":"incite a riot",
+  "ctx":["The fan's insults seemed to ___ the crowd.","A good speech can ___ people to take action."]},
+ {"w":"influx","pos":"n.","def":"a flowing in","syn":["inflow","inrush","flood","arrival"],"ant":["exodus","outflow"],"phr":"an influx of tourists",
+  "ctx":["The beach town sees an ___ of tourists every summer.","The ___ of new students crowded the hallways."]},
+ {"w":"pallor","pos":"n.","def":"lack of color, paleness","syn":["paleness","whiteness","wanness"],"ant":["rosiness","ruddiness","flush"],"phr":"a sickly pallor",
+  "ctx":["The nurse noticed the ___ of the boy's face.","After the scary movie, a ___ came over my sister."]},
+ {"w":"pedigree","pos":"n.","def":"a line of ancestors; a record of ancestry","syn":["ancestry","lineage","family tree","background"],"ant":[],"phr":"a dog with a fine pedigree",
+  "ctx":["The champion horse had a long, impressive ___.","She traced her family's ___ back to Ireland."]},
+ {"w":"precipitous","pos":"adj.","def":"extremely steep; hasty","syn":["steep","sheer","abrupt","perpendicular"],"ant":["gradual","gentle","slow"],"phr":"a precipitous cliff",
+  "ctx":["The trail ended at a ___ drop to the river.","The store saw a ___ fall in sales."]},
+ {"w":"profuse","pos":"adj.","def":"plentiful, abundant; generous","syn":["abundant","plentiful","lavish","generous"],"ant":["scanty","meager","skimpy"],"phr":"profuse apologies",
+  "ctx":["He offered ___ apologies for breaking the vase.","The garden was full of ___ blooms in May."]},
+ {"w":"reconcile","pos":"v.","def":"to restore to friendship; to settle; to make agree","syn":["reunite","make peace","settle","resolve"],"ant":["estrange","alienate","antagonize"],"phr":"reconcile the two friends",
+  "ctx":["The counselor helped ___ the two friends after their fight.","It's hard to ___ his words with his actions."]},
+ {"w":"shackle","pos":"v./n.","def":"(v.) to put in chains; to keep from acting freely; (n.) a chain","syn":["chain","restrain","hamper","fetter"],"ant":["free","release","liberate"],"phr":"shackle the prisoner",
+  "ctx":["Fear of failure can ___ a person's creativity.","The pirates would ___ their captives in the ship's hold."]},
+ {"w":"threadbare","pos":"adj.","def":"worn out; shabby; overused","syn":["worn","shabby","ragged","frayed"],"ant":["new","fresh","brand-new"],"phr":"a threadbare coat",
+  "ctx":["The old sofa was so ___ that the stuffing showed.","His ___ excuse about traffic fooled no one."]}
+],
+"passages":[
+ {"title":"Opening Night","paras":[
+  "Our class play was supposed to be the highlight of the year, but opening night was a **debacle**. The painted backdrop fell over in the first scene, and the steps up to the stage were so **precipitous** that two actors tripped on the way up.",
+  "The props had been stored in a **haphazard** pile backstage, so no one could find the crown or the sword when they were needed.",
+  "Luckily, my friend Dev knew how to **improvise**. He invented new lines on the spot and used a broom as a sword. A **glib** reporter from the school paper called it \"a comedy by accident,\" but the audience gave us a standing ovation."],
+  "qs":[
+   {"q":"Why were the props hard to find?","a":"They had been piled backstage with no organization.","wrong":["Someone stole them before the show.","They were left at school.","The stage lights were too dark."]},
+   {"q":"How did Dev save the play?","a":"He made up lines and used substitute props.","wrong":["He fixed the fallen backdrop.","He sold more tickets.","He wrote a new script before the show."]}]},
+ {"title":"The Fence Feud","paras":[
+  "For ten years, the Parkers and the Lees argued about the fence between their yards. Every summer the dispute would **embroil** the whole street, as neighbors took sides.",
+  "A few people seemed to enjoy trying to **incite** new arguments, taping angry notes to the mailboxes.",
+  "Finally, the Lees' teenage daughter invited both families to a barbecue. The conversation began stiffly but grew **cordial**, and by dessert the two fathers had agreed to split the cost of a new fence. The barbecue helped **reconcile** neighbors who had not spoken in years, and Mrs. Lee later said that small kindnesses are the **cornerstone** of a good neighborhood."],
+  "qs":[
+   {"q":"What ended the feud between the two families?","a":"A barbecue that brought both families together","wrong":["A judge's ruling","One family moving away","A storm knocking down the fence"]},
+   {"q":"What did the notes on the mailboxes do?","a":"They stirred up more conflict.","wrong":["They invited people to the barbecue.","They apologized for the feud.","They announced the new fence."]}]},
+ {"title":"Through the Golden Door","paras":[
+  "Between 1892 and 1954, about twelve million immigrants passed through Ellis Island in New York Harbor. The **influx** was greatest in the early 1900s, when thousands of people could arrive in a single day.",
+  "Many newcomers wore **threadbare** coats and carried everything they owned in one bag. Doctors watched each person climb the stairs, and a sickly **pallor** could mean a closer medical exam.",
+  "Most immigrants had no famous **pedigree** and no fortune, only hope. Many sent home letters full of **profuse** praise for their new country and urged their relatives to follow."],
+  "qs":[
+   {"q":"Why might doctors examine some immigrants more closely?","a":"A pale, sickly look could be a sign of illness.","wrong":["They wore old coats.","They carried too many bags.","They came from famous families."]},
+   {"q":"What does the passage suggest about most immigrants?","a":"They arrived poor but hopeful.","wrong":["They were wealthy.","They planned to return home quickly.","They came from famous families."]}]},
+ {"title":"The Missing Ax","paras":[
+  "At summer camp, a counselor showed us how to **cleave** a log with a single swing of an ax. That night, the ax disappeared from the woodpile.",
+  "Suspicion fell on Ryan, who had joked about borrowing it. The rumors seemed to **shackle** him; he barely spoke for two days, and the worry would **devitalize** him so much that he skipped swimming.",
+  "Then a counselor found the ax in an old barn the camp had recently **annexed|annex** for storage, where the cook had left it by mistake. The discovery helped **exonerate** Ryan, and everyone apologized to him."],
+  "qs":[
+   {"q":"Where was the missing ax found?","a":"In the storage barn, where the cook left it by mistake","wrong":["In Ryan's cabin","At the bottom of the lake","Under the woodpile"]},
+   {"q":"How did the rumors affect Ryan?","a":"They made him quiet and worn out.","wrong":["They made him more popular.","They made him angry at the cook.","They had no effect on him."]}]}
+]}

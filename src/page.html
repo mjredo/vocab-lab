@@ -93,14 +93,16 @@
 
 <script>
 /* Unit data shape (one doc per unit in KV; Unit 7 is baked in as an offline fallback):
-   {unit, name, words:[{w,pos,def,syn[],ant[],phr,ctx[]}], passages:[{title,paras:["... **word** ..."]}]}
+   {unit, name, words:[{w,pos,def,syn[],ant[],phr,ctx[]}], passages:[{title,paras:["... **word** or **shown form|word** ..."],qs:[{q,a,wrong:[3]}]}]}
+   avoid = terms never to use as distractors for this word (near-synonyms from other unit words).
+   qs = reading-comprehension questions about the passage (asked in Part I after the vocabulary questions).
    phr = short phrase using the word ("a surly reply"), used for the Synonyms/Antonyms parts.
    passages = original reading passages with unit words in **bold**, used for Part I. */
 const BUILTIN_UNITS = /*__BUILTIN_UNITS__*/;
 
 const STUDENTS = ["Avi","Raya"];
 let UNITS = Object.assign({}, BUILTIN_UNITS);
-let UNIT = 7;
+let UNIT = 8;
 try{const u=+localStorage.getItem('vocab_unit');if(u&&UNITS[u])UNIT=u;}catch(e){}
 let W = UNITS[UNIT].words;
 function unitName(){return UNITS[UNIT].name||('Unit '+UNIT);}
@@ -142,12 +144,15 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function wordByName(n){return W.find(x=>x.w===n);}
-function boldWord(text,w){return text.replace(new RegExp('\\b('+w+')\\b','i'),'<b>$1</b>');}
 function phrase(w){return w.phr||w.w;}
+const BOLD=/\*\*([^*|]+)(?:\|([^*]+))?\*\*/g;
+function boldHtml(t){return esc(t).replace(BOLD,'<b>$1</b>');}
+function stem(w){return w.length>5?w.slice(0,w.length-2):w;}
+function boldWord(text,w){const r=new RegExp('\\b('+w+')\\b','i');if(r.test(text))return text.replace(r,'<b>$1</b>');return text.replace(new RegExp('\\b('+stem(w)+'\\w*)','i'),'<b>$1</b>');}
 
 /* ---------- distractors ---------- */
 function distractorTerms(word,count){
-  const banned=new Set([...word.syn,...word.ant,word.w].map(s=>s.toLowerCase()));
+  const banned=new Set([...word.syn,...word.ant,...(word.avoid||[]),word.w].map(s=>s.toLowerCase()));
   const pool=[];W.forEach(o=>{if(o===word)return;[...o.syn,...o.ant].forEach(t=>{if(!banned.has(t.toLowerCase()))pool.push(t);});});
   const out=[],seen=new Set();for(const t of shuffle(pool)){const k=t.toLowerCase();if(seen.has(k))continue;seen.add(k);out.push(t);if(out.length===count)break;}return out;}
 function otherWords(word,count){return shuffle(W.filter(x=>x!==word)).slice(0,count).map(x=>x.w);}
@@ -174,14 +179,15 @@ function buildFullTest(){
   const unit=UNITS[UNIT];const items=[];
   let used=new Set();
   if(unit.passages&&unit.passages.length){
-    const pg=rnd(unit.passages);
-    const paras=pg.paras.map(p=>esc(p).replace(/\*\*(\w+)\*\*/g,'<b>$1</b>'));
-    const pw=[];pg.paras.forEach((p,i)=>{for(const m of p.matchAll(/\*\*(\w+)\*\*/g)){const w=wordByName(m[1]);if(w&&!pw.some(x=>x.w===w))pw.push({w,para:i+1});}});
-    pw.forEach(({w,para})=>{used.add(w.w);
+    const pi=Math.floor(Math.random()*unit.passages.length);const pg=unit.passages[pi];
+    const paras=pg.paras.map(boldHtml);
+    const pw=[];pg.paras.forEach((p,i)=>{for(const m of p.matchAll(BOLD)){const w=wordByName((m[2]||m[1]).toLowerCase());if(w&&!pw.some(x=>x.w===w))pw.push({w,shown:m[1],para:i+1});}});
+    pw.forEach(({w,shown,para})=>{used.add(w.w);
       const opp=w.ant.length&&Math.random()<0.35;const a=opp?rnd(w.ant):rnd(w.syn);
       items.push({kind:'mc',section:'I',label:'Part I · Vocabulary in Context',passage:{title:pg.title,paras},word:w.w,type:opp?'pant':'pmean',
-        text:(opp?'Which word means the <u>opposite</u> of <b>'+w.w+'</b> as it is used in paragraph '+para+'?':'What is the meaning of <b>'+w.w+'</b> as it is used in paragraph '+para+'?'),
+        text:(opp?'Which word means the <u>opposite</u> of <b>'+esc(shown)+'</b> as it is used in paragraph '+para+'?':'What is the meaning of <b>'+esc(shown)+'</b> as it is used in paragraph '+para+'?'),
         answer:a,choices:shuffle([a,...distractorTerms(w,3)])});});
+    (pg.qs||[]).forEach((c,qi)=>items.push(compItem(pg,pi,qi,paras)));
   }
   let rest=shuffle(W.filter(w=>!used.has(w.w)));
   // Part IV first so antonym-capable words are reserved for it
@@ -194,9 +200,12 @@ function buildFullTest(){
   synW.forEach(w=>{const a=rnd(w.syn);items.push({kind:'mc',section:'III',label:'Part III · Synonyms',instr:'Choose the item that means the same as the boldface word.',word:w.w,type:'syn',text:boldWord(esc(phrase(w)),w.w),answer:a,choices:shuffle([a,...distractorTerms(w,3)])});});
   antW.forEach(w=>{const a=rnd(w.ant);items.push({kind:'mc',section:'IV',label:'Part IV · Antonyms',instr:'Choose the item that means the opposite of the boldface word.',word:w.w,type:'ant',text:boldWord(esc(phrase(w)),w.w),answer:a,choices:shuffle([a,...distractorTerms(w,3)])});});
   return items;}
+function compItem(pg,pi,qi,paras){const c=pg.qs[qi];
+  return {kind:'mc',section:'I',label:'Part I · Reading Comprehension',passage:{title:pg.title,paras:paras||pg.paras.map(boldHtml)},word:null,comp:[pi,qi],type:'comp',text:esc(c.q),answer:c.a,choices:shuffle([c.a,...c.wrong])};}
 function buildRetest(missed){
-  const seen=new Set();const ws=missed.filter(m=>{if(seen.has(m.word))return false;seen.add(m.word);return true;});
-  return shuffle(ws).map(m=>{const w=wordByName(m.word);if(!w)return null;const base={pmean:'syn',pant:'ant',match:'def'}[m.type]||m.type;const opts=typesFor(w).filter(t=>t!==base);return makeQ(w,rnd(opts.length?opts:typesFor(w)));}).filter(Boolean);}
+  const seen=new Set();const ws=missed.filter(m=>{const k=m.comp?'c'+m.comp.join('_'):m.word;if(seen.has(k))return false;seen.add(k);return true;});
+  return shuffle(ws).map(m=>{if(m.comp){const pg=(UNITS[UNIT].passages||[])[m.comp[0]];return pg&&pg.qs&&pg.qs[m.comp[1]]?compItem(pg,m.comp[0],m.comp[1]):null;}const w=wordByName(m.word);if(!w)return null;const base={pmean:'syn',pant:'ant',match:'def'}[m.type]||m.type;const opts=typesFor(w).filter(t=>t!==base);return makeQ(w,rnd(opts.length?opts:typesFor(w)));}).filter(Boolean);}
+function nMiss(ms){return new Set(ms.map(m=>m.comp?'c'+m.comp.join('_'):m.word)).size;}
 const countOf=it=>it.kind==='match'?it.pairs.length:1;
 const totalOf=qs=>qs.reduce((n,it)=>n+countOf(it),0);
 
@@ -220,19 +229,19 @@ function home(){
   const missedWords=Object.entries(d.miss).filter(([w,c])=>c>0).sort((a,b)=>b[1]-a[1]);
   const hasPassages=!!(UNITS[UNIT].passages&&UNITS[UNIT].passages.length);
   let next='';
-  if(last&&last.kind==='full'&&last.score<last.total){next='<div class="banner warn">Last full test: '+last.score+'/'+last.total+'. Retest the '+(last.total-last.score)+' missed first, then take Version '+(d.version+1)+'.</div><button class="btn big" onclick="startRetest()">Retest my missed words ('+new Set(last.missed.map(m=>m.word)).size+')</button><button class="btn secondary big" onclick="startFull()">Skip to Version '+(d.version+1)+' full test</button>';}
-  else if(last&&last.kind==='retest'&&last.score<last.total){next='<div class="banner warn">Still missed '+(last.total-last.score)+' on the retest. Go again until it\'s clean.</div><button class="btn big" onclick="startRetest()">Retest again ('+new Set(last.missed.map(m=>m.word)).size+')</button><button class="btn secondary big" onclick="startFull()">Take Version '+(d.version+1)+' full test</button>';}
+  if(last&&last.kind==='full'&&last.score<last.total){next='<div class="banner warn">Last full test: '+last.score+'/'+last.total+'. Retest the '+(last.total-last.score)+' missed first, then take Version '+(d.version+1)+'.</div><button class="btn big" onclick="startRetest()">Retest my missed words ('+nMiss(last.missed)+')</button><button class="btn secondary big" onclick="startFull()">Skip to Version '+(d.version+1)+' full test</button>';}
+  else if(last&&last.kind==='retest'&&last.score<last.total){next='<div class="banner warn">Still missed '+(last.total-last.score)+' on the retest. Go again until it\'s clean.</div><button class="btn big" onclick="startRetest()">Retest again ('+nMiss(last.missed)+')</button><button class="btn secondary big" onclick="startFull()">Take Version '+(d.version+1)+' full test</button>';}
   else if(last&&last.kind==='retest'){next='<div class="banner ok">Retest was clean! Now the real check: Version '+(d.version+1)+', aiming for 100% first try.</div><button class="btn big" onclick="startFull()">Start Version '+(d.version+1)+' full test</button>';}
   else if(masteredNow){next='<div class="banner ok">🏆 '+student+' scored 100% on a full test. '+esc(unitName())+' is mastered! Take another version anytime to stay sharp.</div><button class="btn big" onclick="startFull()">Take Version '+(d.version+1)+' (practice)</button>';}
-  else next='<button class="btn big" onclick="startFull()">Start Version '+(d.version+1)+' full test ('+W.length+' questions)</button>';
+  else next='<button class="btn big" onclick="startFull()">Start Version '+(d.version+1)+' full test</button>';
   app.innerHTML='<div class="card"><h2>Hi '+student+'! <span class="muted" style="font-size:16px;font-weight:600">— '+esc(unitName())+'</span></h2>'+
     '<p class="muted">Goal: score <b>100% on a full test on the first try</b>. Each version is laid out like the real unit test:</p>'+
-    (hasPassages?'<div class="parts"><div><b>Part I</b>Vocabulary in Context<br>reading passage · 5 Qs</div><div><b>Part II</b>Definitions<br>match 4 words</div><div><b>Part III</b>Synonyms<br>7 Qs</div><div><b>Part IV</b>Antonyms<br>4 Qs</div></div>':'')+
+    (hasPassages?'<div class="parts"><div><b>Part I</b>Vocabulary in Context<br>reading passage · 5 Qs + reading comprehension</div><div><b>Part II</b>Definitions<br>match 4 words</div><div><b>Part III</b>Synonyms<br>7 Qs</div><div><b>Part IV</b>Antonyms<br>4 Qs</div></div>':'')+
     next+'<button class="btn ghost" onclick="study()">📖 Study all '+W.length+' words</button><div class="muted" style="font-size:12px;margin-top:10px">'+(SYNC.state==='synced'?'☁️ Progress synced across devices':SYNC.state==='error'?'⚠️ Offline — progress saved on this device only':'Saving on this device')+'</div></div>'+
     '<div class="card"><h3>Units</h3><div class="units">'+unitList().map(n=>'<button class="'+(n===UNIT?'cur ':'')+(isMastered(n)?'done':'')+'" onclick="setUnit('+n+')">'+esc(UNITS[n].name||'Unit '+n)+(isMastered(n)?' ✓':'')+'</button>').join('')+'</div></div>'+
     '<div class="card"><h3>Progress</h3><div class="stats"><div class="stat"><b>'+full.length+'</b><small>full tests</small></div><div class="stat"><b>'+(full.length?Math.max(...full.map(t=>Math.round(100*t.score/t.total)))+'%':'—')+'</b><small>best score</small></div><div class="stat"><b>'+missedWords.length+'</b><small>words to fix</small></div></div>'+
     (missedWords.length?'<p class="muted" style="margin-top:12px">Words missed (most to least):</p><div class="chips">'+missedWords.map(([w,c])=>'<span class="chip">'+esc(w)+' ×'+c+'</span>').join('')+'</div>':'')+
-    (d.tests.length?'<h3 style="margin-top:16px">History</h3><table class="hist"><tr><th>Test</th><th>Score</th><th>Missed</th></tr>'+d.tests.slice().reverse().map(t=>'<tr><td>'+(t.kind==='full'?'Version '+t.version:'Retest')+'<br><small class="muted">'+t.date+'</small></td><td><span class="pill '+(t.score===t.total?'ok':(t.score/t.total>=.8?'warn':'bad'))+'">'+t.score+'/'+t.total+'</span></td><td><small>'+esc([...new Set(t.missed.map(m=>m.word))].join(', ')||'—')+'</small></td></tr>').join('')+'</table>':'')+
+    (d.tests.length?'<h3 style="margin-top:16px">History</h3><table class="hist"><tr><th>Test</th><th>Score</th><th>Missed</th></tr>'+d.tests.slice().reverse().map(t=>'<tr><td>'+(t.kind==='full'?'Version '+t.version:'Retest')+'<br><small class="muted">'+t.date+'</small></td><td><span class="pill '+(t.score===t.total?'ok':(t.score/t.total>=.8?'warn':'bad'))+'">'+t.score+'/'+t.total+'</span></td><td><small>'+esc([...new Set(t.missed.map(m=>m.comp?'reading Q':m.word))].join(', ')||'—')+'</small></td></tr>').join('')+'</table>':'')+
     (d.tests.length?'<p style="margin-top:12px"><button class="btn ghost" onclick="resetStudent()">Reset '+student+'\'s '+esc(unitName())+' progress</button></p>':'')+'</div>';
   window.scrollTo(0,0);}
 function resetStudent(){if(state.confirmReset){save({tests:[],miss:{},version:0});state={screen:'home'};render();}else{state.confirmReset=true;alertBox('Tap "Reset" again to confirm clearing '+student+'\'s history for this unit.');}}
@@ -241,7 +250,7 @@ function alertBox(msg){const b=document.createElement('div');b.className='banner
 function study(){
   const u=UNITS[UNIT];
   app.innerHTML='<div class="card"><h2>'+esc(unitName())+' — all '+W.length+' words</h2><p class="muted">Read each card out loud: word, meaning, synonyms, antonyms.</p><div class="grid">'+W.map(wordCard).join('')+'</div>'+
-    (u.passages&&u.passages.length?'<h3 style="margin-top:18px">Reading passages</h3><p class="muted">One of these appears in Part I of each test. Read them once; the bold words are from this unit.</p>'+u.passages.map(p=>passageHtml({title:p.title,paras:p.paras.map(x=>esc(x).replace(/\*\*(\w+)\*\*/g,'<b>$1</b>'))},true)).join(''):'')+
+    (u.passages&&u.passages.length?'<h3 style="margin-top:18px">Reading passages</h3><p class="muted">One of these appears in Part I of each test. Read them once; the bold words are from this unit.</p>'+u.passages.map(p=>passageHtml({title:p.title,paras:p.paras.map(boldHtml)},true)).join(''):'')+
     '<p style="margin-top:14px"><button class="btn" onclick="startFull()">I\'m ready — start the test</button><button class="btn ghost" onclick="goHome()">Back</button></p></div>';
   window.scrollTo(0,0);}
 function passageHtml(p,open){return '<details class="passage" '+(open?'open':'')+'><summary>📖 '+esc(p.title)+' <span class="muted" style="font-weight:600;font-size:13px">(tap to show / hide)</span></summary>'+p.paras.map((t,i)=>'<p><span class="pn">'+(i+1)+'</span>'+t+'</p>').join('')+'</details>';}
@@ -262,7 +271,7 @@ function test(){
   }
   app.innerHTML='<div class="card"><div class="muted" style="display:flex;justify-content:space-between"><span>'+(state.kind==='full'?'Version '+state.version+' — full test':'Retest of missed words')+'</span><span>'+(done+1)+(it.kind==='match'?'–'+(done+countOf(it)):'')+' / '+tot+'</span></div><div class="progress"><i style="width:'+(100*done/tot)+'%"></i></div>'+
     '<span class="qtype">'+esc(it.label)+'</span>'+(it.instr?'<p class="instr">'+esc(it.instr)+'</p>':'')+
-    (it.passage?passageHtml(it.passage,firstOfSection):'')+
+    (it.passage?passageHtml(it.passage,firstOfSection||(it.type==='comp'&&state.qs[state.i-1].type!=='comp')):'')+
     (it.text?'<div class="question">'+it.text+'</div>':'')+body+
     '<div class="nav"><button class="btn ghost" onclick="prevQ()" '+(state.i===0?'disabled style="opacity:.4"':'')+'>← Back</button><button class="btn" onclick="nextQ()" '+(answered(it,a)?'':'disabled style="opacity:.4"')+'>'+(state.i===n-1?'Finish test ✓':'Next →')+'</button></div></div>';
   if(firstOfSection)window.scrollTo(0,0);}
@@ -275,18 +284,18 @@ function finish(){
   const d=load();const missed=[];let score=0;
   state.qs.forEach((it,i)=>{const a=state.answers[i];
     if(it.kind==='match'){it.pairs.forEach((p,k)=>{if(a[k]===p.word)score++;else missed.push({word:p.word,type:'match',you:a[k]||'—',ans:p.word,text:'Part II · Definitions: <i>'+esc(p.def)+'</i>'});});}
-    else{if(a===it.answer)score++;else missed.push({word:it.word,type:it.type,you:a,ans:it.answer,text:(it.section?it.label.replace(' · ',' · ')+': ':'')+it.text});}});
+    else{if(a===it.answer)score++;else missed.push({word:it.word,type:it.type,comp:it.comp,you:a,ans:it.answer,text:(it.section?it.label.replace(' · ',' · ')+': ':'')+it.text});}});
   const total=totalOf(state.qs);
   if(state.kind==='full'){d.version=state.version;const hit=new Set(missed.map(m=>m.word));W.forEach(w=>{if(hit.has(w.w))d.miss[w.w]=(d.miss[w.w]||0)+1;else d.miss[w.w]=0;});}
   const rec={kind:state.kind,version:state.version,score,total,missed,date:new Date().toLocaleDateString()+' '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
   d.tests.push(rec);save(d);state={screen:'results',rec,d};render();}
 
 function results(){
-  const r=state.rec;const pct=Math.round(100*r.score/r.total);const nMissed=new Set(r.missed.map(m=>m.word)).size;
+  const r=state.rec;const pct=Math.round(100*r.score/r.total);const nMissed=nMiss(r.missed);
   let banner,actions;
   if(r.score===r.total&&r.kind==='full'){banner='<div class="banner ok">🏆 100% on Version '+r.version+' — first try! '+student+' has mastered '+esc(unitName())+'.</div>';actions='<button class="btn" onclick="startFull()">Take another version for practice</button><button class="btn ghost" onclick="goHome()">Home</button>';}
   else if(r.score===r.total){banner='<div class="banner ok">✅ Clean retest! Now take Version '+(state.d.version+1)+' — the goal is 100% on the first try.</div>';actions='<button class="btn" onclick="startFull()">Start Version '+(state.d.version+1)+' full test</button><button class="btn ghost" onclick="goHome()">Home</button>';}
-  else{banner='<div class="banner '+(pct>=80?'warn':'bad')+'">'+(r.kind==='full'?'Version '+r.version:'Retest')+': '+r.score+'/'+r.total+'. Review the '+nMissed+' word'+(nMissed>1?'s':'')+' below, then retest just those.</div>';actions='<button class="btn" onclick="startRetest()">Retest the '+nMissed+' I missed</button><button class="btn secondary" onclick="startFull()">New full test instead</button><button class="btn ghost" onclick="goHome()">Home</button>';}
+  else{banner='<div class="banner '+(pct>=80?'warn':'bad')+'">'+(r.kind==='full'?'Version '+r.version:'Retest')+': '+r.score+'/'+r.total+'. Review the '+nMissed+' miss'+(nMissed>1?'es':'')+' below, then retest just those.</div>';actions='<button class="btn" onclick="startRetest()">Retest the '+nMissed+' I missed</button><button class="btn secondary" onclick="startFull()">New full test instead</button><button class="btn ghost" onclick="goHome()">Home</button>';}
   app.innerHTML='<div class="card" style="text-align:center"><div class="muted">'+(r.kind==='full'?'Version '+r.version:'Retest')+'</div><div class="score">'+pct+'%</div><div class="muted">'+r.score+' of '+r.total+' correct</div>'+banner+'<div>'+actions+'</div></div>'+
     (r.missed.length?'<div class="card"><h3>Review what you missed</h3>'+r.missed.map(m=>'<div class="miss"><div class="q">'+m.text+'<br><span class="you">You said: '+esc(cap(String(m.you)))+'</span> &nbsp;·&nbsp; <span class="ans">Answer: '+esc(cap(m.ans))+'</span></div>'+(wordByName(m.word)?wordCard(wordByName(m.word)):'')+'</div>').join('')+'</div>':'');
   window.scrollTo(0,0);}

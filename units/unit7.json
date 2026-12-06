@@ -403,6 +403,26 @@
     "Last spring, my cousin and I decided to hike to the abandoned mill at the far end of the valley. The trail was not a straight line; it would **meander** along the creek, loop around boulders, and double back on itself before finally climbing the ridge. Our map warned that the last stretch, a narrow ledge above the water, could be **perilous** after rain.",
     "Halfway up, we stopped at a small stand where an old man sold lemonade. He was **surly** at first, grumbling that hikers never cleaned up after themselves, but he softened when we offered to carry down a bag of trash. The lemonade, however, cost an **exorbitant** six dollars a cup.",
     "When we reached the mill, the ruined wheel still stood in the stream. A faded sign explained that the **advent** of electric power in the 1920s had put the mill out of business within a few years. We sat on the stone wall for a long time before heading back."
+   ],
+   "qs": [
+    {
+     "q": "Why did the old man's attitude change?",
+     "a": "The hikers offered to carry down a bag of trash.",
+     "wrong": [
+      "The hikers paid extra for lemonade.",
+      "It started to rain on the trail.",
+      "He recognized the narrator's cousin."
+     ]
+    },
+    {
+     "q": "According to the passage, why did the mill go out of business?",
+     "a": "Electric power arrived and replaced it.",
+     "wrong": [
+      "A flood destroyed the wheel.",
+      "Hikers stopped visiting the valley.",
+      "The trail became too dangerous."
+     ]
+    }
    ]
   },
   {
@@ -411,6 +431,26 @@
     "In 1998, the small town where my grandmother grew up became, for one week, the busiest place in the state. Days of heavy rain caused the river to **inundate** the lower streets, and television crews arrived from the **metropolis** two hours away to report on the flood.",
     "My grandmother says the most **momentous** moment came on the third night, when volunteers formed a chain to pass sandbags to the levee. She still grows **pensive** when she talks about it, staring out the window as if she can see the water again.",
     "Not everyone behaved well. A man selling \"flood insurance\" door to door turned out to be a fraud, and his **bogus** policies were worth nothing. But the town rebuilt, and every year it holds a picnic on the levee to remember the week the river rose."
+   ],
+   "qs": [
+    {
+     "q": "What is the main idea of the passage?",
+     "a": "A town came together to get through a serious flood and still remembers it.",
+     "wrong": [
+      "A television crew moved permanently to the small town.",
+      "A con man's insurance policies saved the town.",
+      "The grandmother left town during the flood."
+     ]
+    },
+    {
+     "q": "Why does the town hold a picnic on the levee every year?",
+     "a": "To remember the week of the flood",
+     "wrong": [
+      "To sell flood insurance",
+      "To celebrate the end of a drought",
+      "To welcome reporters from the city"
+     ]
+    }
    ]
   },
   {
@@ -419,6 +459,26 @@
     "When Mr. Ortiz broke his leg in October, the school hired an **interim** music teacher named Ms. Bell to lead the band until he returned. The class had a reputation for being **obstreperous**, and on her first day the trumpets were so loud and disorganized that the principal came down the hall to check.",
     "Ms. Bell did not launch into a **tirade**. Instead, she stood quietly until the room went silent, then asked the band to play the piece again, slowly. By the end of the week the music sounded **sprightly** and alive, and even the drummers were smiling.",
     "The only problem was the equipment. Several of the school's music stands were so **shoddy** that they collapsed when anyone bumped them. Ms. Bell wrote a letter to the district, and by the time Mr. Ortiz came back, the band had new stands and a new attitude."
+   ],
+   "qs": [
+    {
+     "q": "How did Ms. Bell handle the noisy band on her first day?",
+     "a": "She waited quietly until the room was silent.",
+     "wrong": [
+      "She shouted until they stopped.",
+      "She sent the trumpets to the principal.",
+      "She canceled band practice."
+     ]
+    },
+    {
+     "q": "What can you infer about Ms. Bell?",
+     "a": "She is calm and gets results without yelling.",
+     "wrong": [
+      "She does not care about music.",
+      "She wanted Mr. Ortiz to stay away.",
+      "She was afraid of the students."
+     ]
+    }
    ]
   },
   {
@@ -427,6 +487,26 @@
     "My uncle spent one summer traveling the country by bus, and he wrote to us every week. In his first letter he described saying **adieu** to his roommates at the station and feeling, for the first time, completely free. He had no plan, and he admitted that some people would call him a **vagrant**.",
     "The letters got longer as he went. He wrote about standing at the **apex** of a lookout tower in the Rockies, and about how long it took him to **assimilate** into a small town in Kansas where everyone already knew everyone else.",
     "Not every story was happy. In one town a shopkeeper tried to **malign** him to the police, claiming he had stolen from the store, until a customer spoke up for him. By September he was home, thinner, sunburned, and full of stories that we still hear at every holiday dinner."
+   ],
+   "qs": [
+    {
+     "q": "What is the passage mostly about?",
+     "a": "An uncle's summer of bus travel, told through his letters",
+     "wrong": [
+      "A shopkeeper who was arrested for theft",
+      "How to plan a trip to the Rockies",
+      "Life in a small Kansas town"
+     ]
+    },
+    {
+     "q": "What happened when the shopkeeper accused the uncle of stealing?",
+     "a": "A customer spoke up and defended him.",
+     "wrong": [
+      "The uncle was sent to jail.",
+      "The uncle left town that night.",
+      "The police ignored the shopkeeper."
+     ]
+    }
    ]
   }
  ]

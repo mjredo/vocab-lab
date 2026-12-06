@@ -1,8 +1,8 @@
-// Builds index.html from src/page.html + units/unit7.json (baked-in offline fallback).  node build.js
+// Builds index.html from src/page.html + every units/unit<N>.json (baked-in offline fallback; KV copies override).  node build.js
 const fs=require("fs"),path=require("path");
-const root=__dirname;
-const u7=JSON.parse(fs.readFileSync(path.join(root,"units/unit7.json"),"utf8"));
+const root=__dirname;const units={};
+for(const f of fs.readdirSync(path.join(root,"units"))){const m=/^unit(\d+)\.json$/.exec(f);if(m)units[m[1]]=JSON.parse(fs.readFileSync(path.join(root,"units",f),"utf8"));}
 const page=fs.readFileSync(path.join(root,"src/page.html"),"utf8");
-const out=page.replace("/*__BUILTIN_UNITS__*/",JSON.stringify({7:u7}));
+const out=page.replace("/*__BUILTIN_UNITS__*/",JSON.stringify(units));
 fs.writeFileSync(path.join(root,"index.html"),out);
-console.log("index.html",out.length,"chars");
+console.log("index.html",out.length,"chars; units",Object.keys(units).join(","));

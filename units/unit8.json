@@ -1,0 +1,553 @@
+{
+ "unit": 8,
+ "name": "Unit 8",
+ "words": [
+  {
+   "w": "assurance",
+   "pos": "n.",
+   "def": "a pledge or guarantee; certainty, freedom from doubt; self-confidence",
+   "syn": [
+    "guarantee",
+    "pledge",
+    "certainty",
+    "self-confidence"
+   ],
+   "ant": [
+    "doubt",
+    "uncertainty",
+    "timidity"
+   ],
+   "phr": "gave her assurance",
+   "ctx": [
+    "The mechanic gave us his ___ that the car would be ready by Friday.",
+    "She stepped onto the stage with the calm ___ of a seasoned performer."
+   ]
+  },
+  {
+   "w": "asylum",
+   "pos": "n.",
+   "def": "a place of safety, shelter; protection; an institution for the care of children, the elderly, or the sick",
+   "syn": [
+    "refuge",
+    "sanctuary",
+    "haven",
+    "shelter"
+   ],
+   "ant": [],
+   "phr": "sought asylum in the embassy",
+   "ctx": [
+    "Fleeing the war, the family asked for political ___ in a neighboring country.",
+    "During the storm, the old barn offered ___ to the frightened horses."
+   ]
+  },
+  {
+   "w": "console",
+   "pos": "v./n.",
+   "def": "(v.) to comfort; (n.) a cabinet; a control panel",
+   "syn": [
+    "comfort",
+    "cheer",
+    "soothe",
+    "reassure"
+   ],
+   "ant": [
+    "upset",
+    "distress",
+    "trouble"
+   ],
+   "phr": "console the losing team",
+   "ctx": [
+    "Grandpa tried to ___ me after my hamster ran away.",
+    "No words could ___ the fans after the heartbreaking loss."
+   ]
+  },
+  {
+   "w": "dilate",
+   "pos": "v.",
+   "def": "to make or become larger or wider",
+   "syn": [
+    "widen",
+    "enlarge",
+    "expand",
+    "swell"
+   ],
+   "ant": [
+    "contract",
+    "constrict",
+    "narrow"
+   ],
+   "phr": "pupils that dilate in the dark",
+   "avoid": [
+    "diminish",
+    "wane",
+    "increase",
+    "grow",
+    "multiply",
+    "shrink"
+   ],
+   "ctx": [
+    "The eye doctor used drops to ___ my pupils before the exam.",
+    "Blood vessels ___ when the body needs to release heat."
+   ]
+  },
+  {
+   "w": "dross",
+   "pos": "n.",
+   "def": "waste product, rubbish; something worthless",
+   "syn": [
+    "rubbish",
+    "trash",
+    "junk",
+    "refuse"
+   ],
+   "ant": [
+    "treasure",
+    "valuables",
+    "prize"
+   ],
+   "phr": "sift out the dross",
+   "avoid": [
+    "excellent",
+    "first-rate",
+    "worthless",
+    "inferior"
+   ],
+   "ctx": [
+    "Most of the yard sale was ___, but we found one valuable painting.",
+    "The editor cut the ___ from the essay and kept only the strongest ideas."
+   ]
+  },
+  {
+   "w": "dwindle",
+   "pos": "v.",
+   "def": "to become smaller or less, diminish",
+   "syn": [
+    "diminish",
+    "shrink",
+    "wane",
+    "decrease"
+   ],
+   "ant": [
+    "increase",
+    "grow",
+    "multiply"
+   ],
+   "phr": "watched our supplies dwindle",
+   "avoid": [
+    "widen",
+    "enlarge",
+    "expand",
+    "swell",
+    "contract",
+    "constrict",
+    "narrow"
+   ],
+   "ctx": [
+    "As the hike went on, our water supply began to ___.",
+    "The crowd started to ___ once the rain began."
+   ]
+  },
+  {
+   "w": "flippant",
+   "pos": "adj.",
+   "def": "not serious enough about things that deserve respect; disrespectful, rude",
+   "syn": [
+    "frivolous",
+    "disrespectful",
+    "smart-alecky",
+    "glib"
+   ],
+   "ant": [
+    "serious",
+    "earnest",
+    "respectful"
+   ],
+   "phr": "a flippant remark",
+   "ctx": [
+    "The teacher frowned at the ___ answer to her serious question.",
+    "It is unkind to be ___ when a friend shares a real worry."
+   ]
+  },
+  {
+   "w": "immunity",
+   "pos": "n.",
+   "def": "resistance to disease; freedom from some burden or duty",
+   "syn": [
+    "resistance",
+    "exemption",
+    "protection"
+   ],
+   "ant": [
+    "susceptibility",
+    "vulnerability"
+   ],
+   "phr": "immunity to the flu",
+   "ctx": [
+    "Having chickenpox once usually gives a person ___ to it for life.",
+    "The witness was granted ___ from prosecution in exchange for testimony."
+   ]
+  },
+  {
+   "w": "institute",
+   "pos": "v./n.",
+   "def": "(v.) to establish, set up; (n.) an organization for the promotion of learning",
+   "syn": [
+    "establish",
+    "found",
+    "start",
+    "launch"
+   ],
+   "ant": [
+    "abolish",
+    "end",
+    "terminate"
+   ],
+   "phr": "institute a new rule",
+   "ctx": [
+    "The principal decided to ___ a phone-free lunch policy.",
+    "She hopes to study at a famous technology ___ after high school."
+   ]
+  },
+  {
+   "w": "liability",
+   "pos": "n.",
+   "def": "a debt, obligation; something that works to one's disadvantage",
+   "syn": [
+    "responsibility",
+    "debt",
+    "drawback",
+    "handicap"
+   ],
+   "ant": [
+    "asset",
+    "advantage",
+    "benefit"
+   ],
+   "phr": "a liability to the team",
+   "ctx": [
+    "His bad temper was a real ___ during the championship game.",
+    "The company listed the unpaid loan as a ___ in its report."
+   ]
+  },
+  {
+   "w": "preposterous",
+   "pos": "adj.",
+   "def": "ridiculous, senseless",
+   "syn": [
+    "absurd",
+    "ridiculous",
+    "ludicrous",
+    "outrageous"
+   ],
+   "ant": [
+    "sensible",
+    "reasonable",
+    "logical"
+   ],
+   "phr": "a preposterous excuse",
+   "ctx": [
+    "The claim that the dog did my homework sounded ___ to the teacher.",
+    "Charging fifty dollars for a bottle of water is ___."
+   ]
+  },
+  {
+   "w": "pugnacious",
+   "pos": "adj.",
+   "def": "quarrelsome, inclined to fight",
+   "syn": [
+    "combative",
+    "belligerent",
+    "aggressive",
+    "quarrelsome"
+   ],
+   "ant": [
+    "peaceable",
+    "gentle",
+    "mild"
+   ],
+   "phr": "a pugnacious bulldog",
+   "ctx": [
+    "The ___ player got a red card for shoving an opponent.",
+    "Our ___ rooster chases anyone who comes near the henhouse."
+   ]
+  },
+  {
+   "w": "rabid",
+   "pos": "adj.",
+   "def": "having an extreme or unreasonable feeling, fanatical; infected with rabies",
+   "syn": [
+    "fanatical",
+    "extreme",
+    "zealous",
+    "raving"
+   ],
+   "ant": [
+    "lukewarm",
+    "indifferent",
+    "moderate"
+   ],
+   "phr": "rabid sports fans",
+   "ctx": [
+    "My uncle is a ___ baseball fan who has never missed an opening day.",
+    "The animal-control officer captured a ___ raccoon near the school."
+   ]
+  },
+  {
+   "w": "realm",
+   "pos": "n.",
+   "def": "a kingdom; an area of activity or interest",
+   "syn": [
+    "kingdom",
+    "domain",
+    "field",
+    "sphere"
+   ],
+   "ant": [],
+   "phr": "the realm of science",
+   "ctx": [
+    "The king rode to the far edges of his ___ to meet his subjects.",
+    "Time travel is still in the ___ of science fiction."
+   ]
+  },
+  {
+   "w": "rejuvenate",
+   "pos": "v.",
+   "def": "to make young again; to restore",
+   "syn": [
+    "refresh",
+    "revive",
+    "restore",
+    "renew"
+   ],
+   "ant": [
+    "age",
+    "wear out",
+    "weaken"
+   ],
+   "phr": "rejuvenate the old park",
+   "ctx": [
+    "A week at the beach helped ___ my tired parents.",
+    "Volunteers worked all summer to ___ the run-down playground."
+   ]
+  },
+  {
+   "w": "remunerate",
+   "pos": "v.",
+   "def": "to pay for services; to reward",
+   "syn": [
+    "pay",
+    "compensate",
+    "reward",
+    "reimburse"
+   ],
+   "ant": [],
+   "phr": "remunerate the workers",
+   "ctx": [
+    "The company will ___ employees for any travel costs.",
+    "Neighbors offered to ___ us for shoveling their driveways."
+   ]
+  },
+  {
+   "w": "sparse",
+   "pos": "adj.",
+   "def": "thinly scattered or distributed, not dense",
+   "syn": [
+    "thin",
+    "scanty",
+    "meager",
+    "scarce"
+   ],
+   "ant": [
+    "dense",
+    "thick",
+    "abundant"
+   ],
+   "phr": "sparse desert plants",
+   "ctx": [
+    "Grass was ___ on the rocky hillside.",
+    "Attendance was ___ at the early-morning concert."
+   ]
+  },
+  {
+   "w": "sterling",
+   "pos": "adj.",
+   "def": "of the highest quality; made of sterling silver",
+   "syn": [
+    "excellent",
+    "first-rate",
+    "admirable",
+    "genuine"
+   ],
+   "ant": [
+    "worthless",
+    "inferior",
+    "poor"
+   ],
+   "phr": "a sterling reputation",
+   "avoid": [
+    "rubbish",
+    "trash",
+    "junk",
+    "refuse",
+    "treasure",
+    "valuables",
+    "prize"
+   ],
+   "ctx": [
+    "The volunteer was honored for her ___ service to the community.",
+    "Grandma's ___ silver spoons are only used on holidays."
+   ]
+  },
+  {
+   "w": "venture",
+   "pos": "n./v.",
+   "def": "(n.) a risky or daring undertaking; (v.) to expose to risk; to dare to say or do",
+   "syn": [
+    "undertaking",
+    "gamble",
+    "risk",
+    "dare"
+   ],
+   "ant": [],
+   "phr": "a new business venture",
+   "ctx": [
+    "Opening a bakery was a bold ___ for the two friends.",
+    "I would not ___ outside without a coat in this blizzard."
+   ]
+  },
+  {
+   "w": "warp",
+   "pos": "v./n.",
+   "def": "(v.) to bend or twist out of shape; to distort; (n.) a twist; the threads running lengthwise in a fabric",
+   "syn": [
+    "bend",
+    "twist",
+    "distort",
+    "contort"
+   ],
+   "ant": [
+    "straighten",
+    "unbend"
+   ],
+   "phr": "warp the wooden boards",
+   "ctx": [
+    "Leaving the record in the hot car caused it to ___.",
+    "Gossip can ___ the truth until no one knows what really happened."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "title": "The Garden at Gull Point",
+   "paras": [
+    "When Mrs. Okafor took over the community garden at Gull Point, the vegetable beds were a sad sight. Weeds had choked most of the rows, and the few tomato plants that survived were **sparse** and yellowing. The number of volunteers had **dwindled|dwindle** from thirty to just four, and the town council was talking about paving the lot for parking.",
+    "Mrs. Okafor refused to give up. She hauled in compost, fixed the leaky hose, and invited the middle school science club to help. Within one season, the students had **rejuvenated|rejuvenate** the tired soil, and the beds burst with beans, squash, and sunflowers.",
+    "Not everything went smoothly. A late frost killed the first crop of peppers, and one seventh grader cried over her ruined plants. Mrs. Okafor tried to **console** her by explaining that every gardener loses a crop now and then. By autumn the club had earned a **sterling** reputation around town, and the council voted to keep the garden open for good."
+   ],
+   "qs": [
+    {
+     "q": "Which sentence best states the main idea of the passage?",
+     "a": "A determined leader and student volunteers brought a failing garden back to life.",
+     "wrong": [
+      "The town council paved the garden to make a parking lot.",
+      "A late frost destroyed the entire garden.",
+      "Mrs. Okafor ran the garden all by herself."
+     ]
+    },
+    {
+     "q": "Why did the town council most likely decide to keep the garden?",
+     "a": "The garden had become successful and well respected.",
+     "wrong": [
+      "The students paid the council to keep it.",
+      "A parking lot would have cost too much.",
+      "Mrs. Okafor gave the council her peppers."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tryouts",
+   "paras": [
+    "Marcus had never played soccer before seventh grade, so trying out for the school team was a real **venture** for him. His older sister gave him her **assurance** that the coach cared more about effort than experience.",
+    "At the first practice, a boy named Trey made a **flippant** comment about Marcus's old cleats, and the whole bench laughed. Trey was a talented striker, but he was also **pugnacious**, always ready to argue with referees and shove opponents after the whistle.",
+    "When the roster was posted, Trey's name was missing. He called the decision **preposterous**, but the coach explained that a player who keeps picking fights hurts the whole team. Marcus, who had hustled through every drill, made the team as a defender."
+   ],
+   "qs": [
+    {
+     "q": "Why did Trey most likely not make the team?",
+     "a": "His aggressive behavior hurt the team.",
+     "wrong": [
+      "He was not a skilled player.",
+      "He missed the first practice.",
+      "He laughed at the coach."
+     ]
+    },
+    {
+     "q": "What lesson does the passage suggest?",
+     "a": "Attitude and effort can matter as much as talent.",
+     "wrong": [
+      "Only experienced players should try out.",
+      "New cleats are needed to succeed.",
+      "Older siblings decide who makes the team."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Safe Within the Walls",
+   "paras": [
+    "In the Middle Ages, a castle was more than a home for a lord. When raiders swept across the countryside, villagers fled inside its walls seeking **asylum**. The lord who ruled the **realm** was expected to protect the people who farmed his land.",
+    "That protection was not free. Many lords would **institute** a system in which peasants paid with grain, labor, or service as soldiers. Skilled workers such as blacksmiths and stonemasons were usually **remunerated|remunerate** with food, lodging, or a few coins.",
+    "A weak castle was a serious **liability**. If its walls crumbled, the lord could lose both his land and the loyalty of his people, so repairs never really stopped."
+   ],
+   "qs": [
+    {
+     "q": "What is the main purpose of the passage?",
+     "a": "To explain how castles protected people and how that protection was paid for",
+     "wrong": [
+      "To give step-by-step directions for building a castle wall",
+      "To argue that all medieval lords were cruel",
+      "To compare castles in different countries"
+     ]
+    },
+    {
+     "q": "According to the passage, how were skilled workers like blacksmiths paid?",
+     "a": "With food, lodging, or coins",
+     "wrong": [
+      "With land of their own",
+      "They were not paid at all",
+      "With titles of nobility"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Science Fair Day",
+   "paras": [
+    "For the science fair, Priya studied how the human eye reacts to light. Her charts showed that pupils **dilate** in a dim room to let in more light, then become small again in bright sunlight.",
+    "Her friend Leo built a display about vaccines, which help the body build **immunity** to diseases such as measles. Leo was a **rabid** fan of medical shows and had watched every episode of three different series.",
+    "Not every project went well. Sam's bridge made of craft sticks began to **warp** under the hot gym lights, and it sagged before the judges arrived. After the fair, the janitor swept up the **dross**: broken sticks, dried glue, and torn paper. Sam was disappointed, but he took notes on what went wrong and sketched a stronger design for next year."
+   ],
+   "qs": [
+    {
+     "q": "What caused Sam's bridge to fail?",
+     "a": "Heat from the gym lights bent the sticks.",
+     "wrong": [
+      "The judges knocked it over.",
+      "Leo borrowed some of its sticks.",
+      "It was built from metal instead of wood."
+     ]
+    },
+    {
+     "q": "Which statement about Leo is best supported by the passage?",
+     "a": "He is very enthusiastic about medicine.",
+     "wrong": [
+      "He dislikes science fairs.",
+      "He built a craft-stick bridge.",
+      "He studied how the eye reacts to light."
+     ]
+    }
+   ]
+  }
+ ]
+}
