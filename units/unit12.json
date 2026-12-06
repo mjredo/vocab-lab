@@ -5,38 +5,47 @@
   {
    "w": "appreciable",
    "pos": "adj.",
-   "def": "enough to be noticed or measured",
+   "def": "sufficient to be noticed or measured",
    "syn": [
-    "noticeable",
-    "considerable",
-    "perceptible",
-    "measurable"
+    "detectable",
+    "considerable"
    ],
    "ant": [
     "slight",
-    "negligible",
-    "trivial"
+    "trivial",
+    "inconsequential",
+    "negligible"
    ],
    "phr": "an appreciable difference",
    "ctx": [
     "The new glasses made an ___ difference in my reading.",
     "There was an ___ drop in temperature after sunset."
+   ],
+   "avoid": [
+    "broad-shouldered",
+    "strapping",
+    "burly",
+    "slight",
+    "frail",
+    "puny"
    ]
   },
   {
    "w": "autocratic",
    "pos": "adj.",
-   "def": "having unlimited power; domineering",
+   "def": "absolute in power or authority",
    "syn": [
+    "domineering",
     "dictatorial",
     "tyrannical",
-    "bossy",
-    "domineering"
+    "bossy"
    ],
    "ant": [
     "democratic",
+    "egalitarian",
+    "lenient",
     "permissive",
-    "lenient"
+    "indulgent"
    ],
    "phr": "an autocratic ruler",
    "ctx": [
@@ -47,15 +56,17 @@
   {
    "w": "blanch",
    "pos": "v.",
-   "def": "to make or turn pale; to parboil",
+   "def": "to remove the color from; to make or turn pale; to parboil",
    "syn": [
-    "whiten",
-    "pale",
     "bleach",
-    "fade"
+    "drain",
+    "wash out",
+    "go white"
    ],
    "ant": [
     "color",
+    "dye",
+    "infuse",
     "blush",
     "flush"
    ],
@@ -63,6 +74,14 @@
    "ctx": [
     "I saw her face ___ when the lights went out.",
     "Chefs ___ almonds in boiling water to remove the skins."
+   ],
+   "psyn": [
+    "go white",
+    "turn pale"
+   ],
+   "pant": [
+    "blush",
+    "flush"
    ]
   },
   {
@@ -70,28 +89,29 @@
    "pos": "n.",
    "def": "an act, utterance, or writing showing contempt for something sacred",
    "syn": [
-    "sacrilege",
+    "curse",
     "profanity",
-    "desecration"
+    "imprecation"
    ],
    "ant": [
-    "reverence",
+    "veneration",
     "devotion",
-    "veneration"
+    "respect"
    ],
    "phr": "an act of blasphemy",
-   "avoid": [
-    "disrespectful",
-    "rude",
-    "impudent",
-    "mocking",
-    "respectful",
-    "reverent",
-    "polite"
-   ],
    "ctx": [
     "In the old kingdom, insulting the gods was punished as ___.",
     "To my grandfather, cheering for the rival team is pure ___."
+   ],
+   "avoid": [
+    "profane",
+    "impious",
+    "sacrilegious",
+    "awed",
+    "respectful",
+    "devout",
+    "pious",
+    "deferential"
    ]
   },
   {
@@ -99,20 +119,27 @@
    "pos": "adj.",
    "def": "strong, muscular",
    "syn": [
-    "muscular",
-    "burly",
-    "husky",
-    "strapping"
+    "broad-shouldered",
+    "strapping",
+    "burly"
    ],
    "ant": [
+    "slight",
     "frail",
-    "puny",
-    "scrawny"
+    "puny"
    ],
    "phr": "a brawny lumberjack",
    "ctx": [
     "Two ___ movers carried the piano up the stairs.",
     "The ___ wrestler lifted his opponent with ease."
+   ],
+   "avoid": [
+    "detectable",
+    "considerable",
+    "slight",
+    "trivial",
+    "inconsequential",
+    "negligible"
    ]
   },
   {
@@ -120,15 +147,14 @@
    "pos": "adj.",
    "def": "planned or performed in cooperation with others",
    "syn": [
-    "joint",
     "cooperative",
-    "united",
-    "combined"
+    "combined",
+    "consolidated"
    ],
    "ant": [
-    "individual",
-    "separate",
-    "solo"
+    "unorganized",
+    "unilateral",
+    "diffused"
    ],
    "phr": "a concerted effort",
    "ctx": [
@@ -141,20 +167,25 @@
    "pos": "v.",
    "def": "to fight, struggle; to compete; to argue",
    "syn": [
-    "struggle",
-    "cope",
-    "compete",
-    "battle"
+    "battle",
+    "vie",
+    "maintain",
+    "assert"
    ],
    "ant": [
     "yield",
-    "surrender",
-    "give up"
+    "acquiesce",
+    "submit",
+    "relinquish"
    ],
    "phr": "contend for the title",
    "ctx": [
     "Farmers must ___ with droughts and floods.",
     "Eight teams will ___ for the championship."
+   ],
+   "psyn": [
+    "battle",
+    "struggle"
    ]
   },
   {
@@ -162,35 +193,37 @@
    "pos": "adj.",
    "def": "kind, merciful",
    "syn": [
-    "kind",
-    "merciful",
+    "sympathetic",
     "compassionate",
-    "gentle"
+    "kindhearted"
    ],
    "ant": [
     "cruel",
+    "merciless",
+    "unfeeling",
     "brutal",
-    "inhumane"
+    "heartless"
    ],
    "phr": "humane treatment of animals",
-   "avoid": [
-    "abuse",
-    "mistreat",
-    "harm",
-    "bully",
-    "pamper",
-    "protect",
-    "care for",
-    "harmless",
-    "nontoxic",
-    "poisonous",
-    "toxic",
-    "deadly",
-    "lethal"
-   ],
    "ctx": [
     "The shelter is known for its ___ care of stray dogs.",
     "It is ___ to give injured animals pain medicine."
+   ],
+   "avoid": [
+    "misuse",
+    "mistreat",
+    "harm",
+    "coddle",
+    "pamper",
+    "indulge",
+    "nasty",
+    "malicious",
+    "virulent",
+    "malevolent",
+    "harmless",
+    "innocuous",
+    "benign",
+    "poisonous"
    ]
   },
   {
@@ -198,15 +231,16 @@
    "pos": "adj.",
    "def": "very famous, distinguished",
    "syn": [
-    "famous",
-    "distinguished",
-    "celebrated",
-    "renowned"
+    "eminent",
+    "renowned",
+    "prominent",
+    "celebrated"
    ],
    "ant": [
     "unknown",
     "obscure",
-    "undistinguished"
+    "nameless",
+    "anonymous"
    ],
    "phr": "an illustrious career",
    "ctx": [
@@ -219,19 +253,21 @@
    "pos": "adj.",
    "def": "unbearable",
    "syn": [
-    "unbearable",
-    "unendurable",
-    "insufferable"
+    "insufferable",
+    "outrageous"
    ],
    "ant": [
-    "bearable",
-    "tolerable",
-    "acceptable"
+    "pleasant",
+    "pleasing"
    ],
    "phr": "intolerable heat",
    "ctx": [
     "The noise from the construction was ___.",
     "The ___ heat forced us to stay indoors."
+   ],
+   "psyn": [
+    "unbearable",
+    "insufferable"
    ]
   },
   {
@@ -239,51 +275,47 @@
    "pos": "adj.",
    "def": "disrespectful",
    "syn": [
-    "disrespectful",
-    "impudent",
-    "mocking",
-    "rude"
+    "profane",
+    "impious",
+    "sacrilegious"
    ],
    "ant": [
+    "awed",
     "respectful",
-    "reverent",
-    "polite"
+    "devout",
+    "pious",
+    "deferential"
    ],
    "phr": "an irreverent joke",
-   "avoid": [
-    "sacrilege",
-    "profanity",
-    "desecration",
-    "reverence",
-    "devotion",
-    "veneration"
-   ],
    "ctx": [
     "The comedian was known for ___ jokes about politicians.",
     "It was ___ to giggle during the moment of silence."
+   ],
+   "avoid": [
+    "curse",
+    "profanity",
+    "imprecation",
+    "veneration",
+    "devotion",
+    "respect"
    ]
   },
   {
    "w": "laborious",
    "pos": "adj.",
-   "def": "requiring hard work; hardworking",
+   "def": "not easy, requiring hard work; hardworking",
    "syn": [
+    "arduous",
     "difficult",
     "strenuous",
-    "tiring",
-    "hardworking"
+    "wearisome"
    ],
    "ant": [
     "easy",
     "effortless",
-    "simple"
+    "facile"
    ],
    "phr": "a laborious task",
-   "avoid": [
-    "naive",
-    "simple-minded",
-    "innocent"
-   ],
    "ctx": [
     "Copying books by hand was a ___ job.",
     "Building the stone wall was slow and ___."
@@ -292,17 +324,16 @@
   {
    "w": "lithe",
    "pos": "adj.",
-   "def": "bending easily; limber, flexible",
+   "def": "bending easily, limber",
    "syn": [
     "flexible",
-    "limber",
-    "supple",
-    "agile"
+    "pliant",
+    "lissome"
    ],
    "ant": [
-    "stiff",
     "rigid",
-    "clumsy"
+    "inflexible",
+    "taut"
    ],
    "phr": "a lithe gymnast",
    "ctx": [
@@ -313,31 +344,31 @@
   {
    "w": "maltreat",
    "pos": "v.",
-   "def": "to treat badly, abuse",
+   "def": "to abuse, use roughly or crudely",
    "syn": [
-    "abuse",
+    "misuse",
     "mistreat",
-    "harm",
-    "bully"
+    "harm"
    ],
    "ant": [
+    "coddle",
     "pamper",
-    "protect",
-    "care for"
+    "indulge"
    ],
    "phr": "maltreat an animal",
-   "avoid": [
-    "kind",
-    "merciful",
-    "compassionate",
-    "gentle",
-    "cruel",
-    "brutal",
-    "inhumane"
-   ],
    "ctx": [
     "Anyone who would ___ a pet should not be allowed to own one.",
     "The law protects workers whom bosses ___."
+   ],
+   "avoid": [
+    "sympathetic",
+    "compassionate",
+    "kindhearted",
+    "cruel",
+    "merciless",
+    "unfeeling",
+    "brutal",
+    "heartless"
    ]
   },
   {
@@ -345,15 +376,10 @@
    "pos": "v.",
    "def": "to consider carefully, reflect on",
    "syn": [
-    "consider",
-    "contemplate",
-    "think over",
-    "weigh"
+    "ruminate",
+    "contemplate"
    ],
-   "ant": [
-    "ignore",
-    "disregard"
-   ],
+   "ant": [],
    "phr": "ponder the question",
    "ctx": [
     "Take a moment to ___ the question before you answer.",
@@ -363,17 +389,15 @@
   {
    "w": "subversive",
    "pos": "adj./n.",
-   "def": "(adj.) intended to undermine or overthrow; (n.) one who tries to undermine",
+   "def": "(adj.) intended to undermine or overthrow; (n.) one who advocates or attempts to undermine a political system",
    "syn": [
-    "rebellious",
-    "disruptive",
-    "treasonous",
-    "seditious"
+    "traitorous",
+    "revolutionary"
    ],
    "ant": [
+    "patriotic",
     "loyal",
-    "supportive",
-    "patriotic"
+    "true-blue"
    ],
    "phr": "subversive activities",
    "ctx": [
@@ -384,17 +408,14 @@
   {
    "w": "synthetic",
    "pos": "adj./n.",
-   "def": "(adj.) artificial, man-made; (n.) a man-made material",
+   "def": "(adj.) made or put together by people; (n.) something artificial",
    "syn": [
     "artificial",
-    "man-made",
-    "fake",
-    "imitation"
+    "ersatz"
    ],
    "ant": [
     "natural",
-    "genuine",
-    "real"
+    "genuine"
    ],
    "phr": "synthetic fabric",
    "ctx": [
@@ -405,17 +426,18 @@
   {
    "w": "temperate",
    "pos": "adj.",
-   "def": "mild; not extreme",
+   "def": "mild, moderate",
    "syn": [
-    "mild",
-    "moderate",
-    "calm",
-    "restrained"
+    "composed",
+    "balanced",
+    "mellow",
+    "fair"
    ],
    "ant": [
+    "immoderate",
     "extreme",
-    "harsh",
-    "severe"
+    "excessive",
+    "harsh"
    ],
    "phr": "a temperate climate",
    "ctx": [
@@ -428,51 +450,52 @@
    "pos": "adj.",
    "def": "poisonous; spiteful, mean",
    "syn": [
-    "poisonous",
-    "toxic",
-    "deadly",
-    "lethal"
+    "nasty",
+    "malicious",
+    "virulent",
+    "malevolent"
    ],
    "ant": [
     "harmless",
-    "nontoxic"
+    "innocuous",
+    "benign"
    ],
    "phr": "a venomous snake",
-   "avoid": [
-    "kind",
-    "merciful",
-    "compassionate",
-    "gentle",
-    "cruel",
-    "brutal",
-    "inhumane"
-   ],
    "ctx": [
     "A ___ spider bite can be very dangerous.",
     "She wrote a ___ review of the restaurant."
+   ],
+   "psyn": [
+    "poisonous",
+    "virulent"
+   ],
+   "avoid": [
+    "sympathetic",
+    "compassionate",
+    "kindhearted",
+    "cruel",
+    "merciless",
+    "unfeeling",
+    "brutal",
+    "heartless"
    ]
   },
   {
    "w": "wily",
    "pos": "adj.",
-   "def": "clever, crafty, sly",
+   "def": "sly, shrewd, cunning",
    "syn": [
-    "sly",
-    "crafty",
-    "cunning",
-    "tricky"
+    "tricky",
+    "artful",
+    "foxy",
+    "cagey"
    ],
    "ant": [
-    "naive",
-    "simple-minded",
-    "innocent"
+    "dull-witted",
+    "dense",
+    "straightforward"
    ],
    "phr": "a wily fox",
-   "avoid": [
-    "easy",
-    "effortless",
-    "simple"
-   ],
    "ctx": [
     "The ___ raccoon figured out how to open the trash can.",
     "The ___ chess player set a trap three moves ahead."
@@ -592,5 +615,6 @@
     }
    ]
   }
- ]
+ ],
+ "source": "Definitions, synonyms and antonyms from the Sadlier Level D book (Unit 12 pages 148-150); sentences and passages original"
 }
